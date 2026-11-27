@@ -14,6 +14,7 @@ const options = {
       { name: 'Auth', description: 'Inscription et connexion (JWT)' },
       { name: 'Ksour', description: 'Gestion des ksour' },
       { name: 'Circuits', description: 'Circuits composés de ksour ordonnés' },
+      { name: 'Guides', description: 'Guides locaux (lecture publique, gestion admin)' },
     ],
     components: {
       schemas: {
