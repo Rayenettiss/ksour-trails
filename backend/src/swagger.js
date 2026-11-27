@@ -11,6 +11,7 @@ const options = {
     },
     servers: [{ url: 'http://localhost:5000', description: 'Local / Docker' }],
     tags: [
+      { name: 'Auth', description: 'Inscription et connexion (JWT)' },
       { name: 'Ksour', description: 'Gestion des ksour' },
       { name: 'Circuits', description: 'Circuits composés de ksour ordonnés' },
     ],

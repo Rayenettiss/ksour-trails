@@ -1,5 +1,6 @@
 const express = require('express');
 const pool = require('../db/pool');
+const { authentifier, exigerRole } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -190,6 +191,8 @@ router.get('/:id', async (req, res) => {
  * /circuits:
  *   post:
  *     tags: [Circuits]
+ *     security:
+ *       - bearerAuth: []
  *     summary: Créer un circuit
  *     description: >
  *       Crée un circuit avec une liste ordonnée d'ids de ksour. Règle métier : au moins 2 ksour,
@@ -208,6 +211,16 @@ router.get('/:id', async (req, res) => {
  *             distance_km: 42.5
  *             ksour: [3, 1, 2]
  *     responses:
+ *       401:
+ *         description: Jeton absent ou invalide
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *       403:
+ *         description: Réservé au rôle admin
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
  *       201:
  *         description: Circuit créé, avec ses étapes
  *         content:
@@ -220,7 +233,7 @@ router.get('/:id', async (req, res) => {
  *             schema: { $ref: '#/components/schemas/Error' }
  *             example: { message: un circuit doit contenir au moins 2 ksour }
  */
-router.post('/', async (req, res) => {
+router.post('/', authentifier, exigerRole('admin'), async (req, res) => {
   const errors = validate(req.body);
   if (errors.length) return res.status(400).json({ message: errors.join(', ') });
   const { titre, description = '', difficulte = 'facile', prix_par_personne = 0, duree_minutes = 60, distance_km = 0, ksour } = req.body;
@@ -248,6 +261,8 @@ router.post('/', async (req, res) => {
  * /circuits/{id}:
  *   put:
  *     tags: [Circuits]
+ *     security:
+ *       - bearerAuth: []
  *     summary: Modifier un circuit
  *     description: Remplace les informations du circuit et toutes ses étapes. Mêmes règles que la création.
  *     parameters:
@@ -269,6 +284,16 @@ router.post('/', async (req, res) => {
  *             distance_km: 30
  *             ksour: [2, 3]
  *     responses:
+ *       401:
+ *         description: Jeton absent ou invalide
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *       403:
+ *         description: Réservé au rôle admin
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
  *       200:
  *         description: Circuit modifié, avec ses nouvelles étapes
  *         content:
@@ -287,7 +312,7 @@ router.post('/', async (req, res) => {
  *             schema: { $ref: '#/components/schemas/Error' }
  *             example: { message: "Circuit introuvable" }
  */
-router.put('/:id', async (req, res) => {
+router.put('/:id', authentifier, exigerRole('admin'), async (req, res) => {
   const errors = validate(req.body);
   if (errors.length) return res.status(400).json({ message: errors.join(', ') });
   const { titre, description = '', difficulte = 'facile', prix_par_personne = 0, duree_minutes = 60, distance_km = 0, ksour } = req.body;
@@ -320,6 +345,8 @@ router.put('/:id', async (req, res) => {
  * /circuits/{id}:
  *   delete:
  *     tags: [Circuits]
+ *     security:
+ *       - bearerAuth: []
  *     summary: Supprimer un circuit
  *     description: Supprime le circuit et ses étapes. Les ksour eux-mêmes ne sont pas supprimés.
  *     parameters:
@@ -329,6 +356,16 @@ router.put('/:id', async (req, res) => {
  *         schema: { type: integer }
  *         description: Identifiant du circuit
  *     responses:
+ *       401:
+ *         description: Jeton absent ou invalide
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *       403:
+ *         description: Réservé au rôle admin
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
  *       204:
  *         description: Circuit supprimé
  *       404:
@@ -338,7 +375,7 @@ router.put('/:id', async (req, res) => {
  *             schema: { $ref: '#/components/schemas/Error' }
  *             example: { message: "Circuit introuvable" }
  */
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authentifier, exigerRole('admin'), async (req, res) => {
   const { rowCount } = await pool.query('DELETE FROM circuits WHERE id = $1', [req.params.id]);
   if (rowCount === 0) return res.status(404).json({ message: 'Circuit introuvable' });
   res.status(204).end();

@@ -13,6 +13,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
+app.use('/auth', require('./routes/auth'));
 app.use('/ksour', require('./routes/ksour'));
 app.use('/circuits', require('./routes/circuits'));
 
