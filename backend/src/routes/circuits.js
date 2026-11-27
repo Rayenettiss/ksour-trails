@@ -5,6 +5,49 @@ const router = express.Router();
 
 const DIFFICULTES = ['facile', 'moyen', 'difficile'];
 
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     Etape:
+ *       type: object
+ *       description: Une étape du circuit, à une position donnée.
+ *       properties:
+ *         ordre: { type: integer, minimum: 1, example: 1 }
+ *         ksar: { $ref: '#/components/schemas/Ksar' }
+ *     Circuit:
+ *       type: object
+ *       properties:
+ *         id: { type: integer, example: 1 }
+ *         titre: { type: string, example: Boucle des ksour de Tataouine }
+ *         description: { type: string, example: Trois ksour du Sud-Est en une demi-journée. }
+ *         difficulte: { type: string, enum: [facile, moyen, difficile], example: moyen }
+ *         prix_par_personne: { type: number, description: Prix en TND, example: 85 }
+ *         duree_minutes: { type: integer, example: 240 }
+ *         distance_km: { type: number, example: 42.5 }
+ *         cree_le: { type: string, format: date-time }
+ *         etapes:
+ *           type: array
+ *           description: Étapes triées par ordre, avec les infos du ksar.
+ *           items: { $ref: '#/components/schemas/Etape' }
+ *     CircuitInput:
+ *       type: object
+ *       required: [titre, ksour]
+ *       properties:
+ *         titre: { type: string, minLength: 2, example: Boucle des ksour de Tataouine }
+ *         description: { type: string, example: Trois ksour du Sud-Est en une demi-journée. }
+ *         difficulte: { type: string, enum: [facile, moyen, difficile], default: facile }
+ *         prix_par_personne: { type: number, minimum: 0, default: 0, example: 85 }
+ *         duree_minutes: { type: integer, minimum: 1, default: 60, example: 240 }
+ *         distance_km: { type: number, minimum: 0, default: 0, example: 42.5 }
+ *         ksour:
+ *           type: array
+ *           description: Ids des ksour dans l'ordre de visite (au moins 2, sans doublon).
+ *           minItems: 2
+ *           items: { type: integer }
+ *           example: [3, 1, 2]
+ */
+
 // Un identifiant qui n'est pas un entier ne peut correspondre à aucun circuit.
 router.param('id', (req, res, next, id) => {
   if (!/^\d+$/.test(id)) return res.status(404).json({ message: 'Circuit introuvable' });
@@ -72,7 +115,32 @@ function erreurEcriture(err, res) {
   throw err;
 }
 
-// GET /circuits : liste, avec filtres ?difficulte= et ?duree_max= (minutes)
+/**
+ * @openapi
+ * /circuits:
+ *   get:
+ *     tags: [Circuits]
+ *     summary: Lister les circuits
+ *     description: Renvoie tous les circuits avec leurs étapes, filtrables par difficulté et par durée maximale.
+ *     parameters:
+ *       - in: query
+ *         name: difficulte
+ *         schema: { type: string, enum: [facile, moyen, difficile] }
+ *         description: Ne garder que les circuits de cette difficulté
+ *       - in: query
+ *         name: duree_max
+ *         schema: { type: integer }
+ *         description: Durée maximale en minutes
+ *         example: 300
+ *     responses:
+ *       200:
+ *         description: Liste des circuits (vide si aucun ne correspond)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items: { $ref: '#/components/schemas/Circuit' }
+ */
 router.get('/', async (req, res) => {
   const { difficulte, duree_max } = req.query;
   const { rows } = await pool.query(
@@ -85,14 +153,73 @@ router.get('/', async (req, res) => {
   res.json(rows);
 });
 
-// GET /circuits/:id : un circuit avec ses étapes
+/**
+ * @openapi
+ * /circuits/{id}:
+ *   get:
+ *     tags: [Circuits]
+ *     summary: Détail d'un circuit
+ *     description: Renvoie un circuit avec ses étapes dans l'ordre de visite, chaque étape contenant les infos du ksar.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du circuit
+ *     responses:
+ *       200:
+ *         description: Le circuit demandé
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Circuit' }
+ *       404:
+ *         description: Circuit introuvable
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *             example: { message: "Circuit introuvable" }
+ */
 router.get('/:id', async (req, res) => {
   const circuit = await trouverCircuit(req.params.id);
   if (!circuit) return res.status(404).json({ message: 'Circuit introuvable' });
   res.json(circuit);
 });
 
-// POST /circuits : crée un circuit et ses étapes
+/**
+ * @openapi
+ * /circuits:
+ *   post:
+ *     tags: [Circuits]
+ *     summary: Créer un circuit
+ *     description: >
+ *       Crée un circuit avec une liste ordonnée d'ids de ksour. Règle métier : au moins 2 ksour,
+ *       sans doublon, et chaque ksar doit exister.
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema: { $ref: '#/components/schemas/CircuitInput' }
+ *           example:
+ *             titre: Boucle des ksour de Tataouine
+ *             description: Trois ksour du Sud-Est en une demi-journée.
+ *             difficulte: moyen
+ *             prix_par_personne: 85
+ *             duree_minutes: 240
+ *             distance_km: 42.5
+ *             ksour: [3, 1, 2]
+ *     responses:
+ *       201:
+ *         description: Circuit créé, avec ses étapes
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Circuit' }
+ *       400:
+ *         description: Données invalides (titre manquant, moins de 2 ksour, doublon, ksar inexistant)
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *             example: { message: un circuit doit contenir au moins 2 ksour }
+ */
 router.post('/', async (req, res) => {
   const errors = validate(req.body);
   if (errors.length) return res.status(400).json({ message: errors.join(', ') });
@@ -116,7 +243,50 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT /circuits/:id : modifie un circuit et remplace ses étapes
+/**
+ * @openapi
+ * /circuits/{id}:
+ *   put:
+ *     tags: [Circuits]
+ *     summary: Modifier un circuit
+ *     description: Remplace les informations du circuit et toutes ses étapes. Mêmes règles que la création.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du circuit
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema: { $ref: '#/components/schemas/CircuitInput' }
+ *           example:
+ *             titre: Boucle des ksour de Tataouine
+ *             difficulte: facile
+ *             prix_par_personne: 70
+ *             duree_minutes: 180
+ *             distance_km: 30
+ *             ksour: [2, 3]
+ *     responses:
+ *       200:
+ *         description: Circuit modifié, avec ses nouvelles étapes
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Circuit' }
+ *       400:
+ *         description: Données invalides (moins de 2 ksour, doublon, ksar inexistant...)
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *             example: { message: un ksar ne peut apparaître qu'une seule fois dans un circuit }
+ *       404:
+ *         description: Circuit introuvable
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *             example: { message: "Circuit introuvable" }
+ */
 router.put('/:id', async (req, res) => {
   const errors = validate(req.body);
   if (errors.length) return res.status(400).json({ message: errors.join(', ') });
@@ -145,7 +315,29 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /circuits/:id : supprime un circuit (ses étapes partent avec lui)
+/**
+ * @openapi
+ * /circuits/{id}:
+ *   delete:
+ *     tags: [Circuits]
+ *     summary: Supprimer un circuit
+ *     description: Supprime le circuit et ses étapes. Les ksour eux-mêmes ne sont pas supprimés.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du circuit
+ *     responses:
+ *       204:
+ *         description: Circuit supprimé
+ *       404:
+ *         description: Circuit introuvable
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *             example: { message: "Circuit introuvable" }
+ */
 router.delete('/:id', async (req, res) => {
   const { rowCount } = await pool.query('DELETE FROM circuits WHERE id = $1', [req.params.id]);
   if (rowCount === 0) return res.status(404).json({ message: 'Circuit introuvable' });
