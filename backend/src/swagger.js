@@ -10,7 +10,10 @@ const options = {
         'API REST de Ksour Trails : circuits patrimoniaux dans les ksour du Sud tunisien.',
     },
     servers: [{ url: 'http://localhost:5000', description: 'Local / Docker' }],
-    tags: [{ name: 'Ksour', description: 'Gestion des ksour' }],
+    tags: [
+      { name: 'Ksour', description: 'Gestion des ksour' },
+      { name: 'Circuits', description: 'Circuits composés de ksour ordonnés' },
+    ],
     components: {
       schemas: {
         Error: {

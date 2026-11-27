@@ -234,11 +234,22 @@ router.put('/:id', async (req, res) => {
  *         content:
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
+ *       409:
+ *         description: Ksar utilisé dans un circuit
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
  */
 router.delete('/:id', async (req, res) => {
-  const { rowCount } = await pool.query('DELETE FROM ksour WHERE id = $1', [req.params.id]);
-  if (rowCount === 0) return res.status(404).json({ message: 'Ksar introuvable' });
-  res.status(204).end();
+  try {
+    const { rowCount } = await pool.query('DELETE FROM ksour WHERE id = $1', [req.params.id]);
+    if (rowCount === 0) return res.status(404).json({ message: 'Ksar introuvable' });
+    res.status(204).end();
+  } catch (err) {
+    // Le ksar est utilisé comme étape d'un circuit
+    if (err.code === '23503') return res.status(409).json({ message: 'Ce ksar est utilisé dans un circuit' });
+    throw err;
+  }
 });
 
 module.exports = router;
