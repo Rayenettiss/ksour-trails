@@ -1,5 +1,6 @@
 const express = require('express');
 const pool = require('../db/pool');
+const { authentifier, exigerRole } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -117,6 +118,8 @@ router.get('/:id', async (req, res) => {
  * /ksour:
  *   post:
  *     tags: [Ksour]
+ *     security:
+ *       - bearerAuth: []
  *     summary: Créer un ksar
  *     description: Ajoute un ksar. Le nom doit être unique.
  *     requestBody:
@@ -125,6 +128,16 @@ router.get('/:id', async (req, res) => {
  *         application/json:
  *           schema: { $ref: '#/components/schemas/KsarInput' }
  *     responses:
+ *       401:
+ *         description: Jeton absent ou invalide
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *       403:
+ *         description: Réservé au rôle admin
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
  *       201:
  *         description: Ksar créé
  *         content:
@@ -141,7 +154,7 @@ router.get('/:id', async (req, res) => {
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.post('/', async (req, res) => {
+router.post('/', authentifier, exigerRole('admin'), async (req, res) => {
   const errors = validate(req.body);
   if (errors.length) return res.status(400).json({ message: errors.join(', ') });
   const { nom, description = '', latitude, longitude, photo_url, periode, ville } = req.body;
@@ -163,6 +176,8 @@ router.post('/', async (req, res) => {
  * /ksour/{id}:
  *   put:
  *     tags: [Ksour]
+ *     security:
+ *       - bearerAuth: []
  *     summary: Modifier un ksar
  *     parameters:
  *       - in: path
@@ -175,6 +190,16 @@ router.post('/', async (req, res) => {
  *         application/json:
  *           schema: { $ref: '#/components/schemas/KsarInput' }
  *     responses:
+ *       401:
+ *         description: Jeton absent ou invalide
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *       403:
+ *         description: Réservé au rôle admin
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
  *       200:
  *         description: Ksar modifié
  *         content:
@@ -196,7 +221,7 @@ router.post('/', async (req, res) => {
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.put('/:id', async (req, res) => {
+router.put('/:id', authentifier, exigerRole('admin'), async (req, res) => {
   const errors = validate(req.body);
   if (errors.length) return res.status(400).json({ message: errors.join(', ') });
   const { nom, description = '', latitude, longitude, photo_url, periode, ville } = req.body;
@@ -220,6 +245,8 @@ router.put('/:id', async (req, res) => {
  * /ksour/{id}:
  *   delete:
  *     tags: [Ksour]
+ *     security:
+ *       - bearerAuth: []
  *     summary: Supprimer un ksar
  *     parameters:
  *       - in: path
@@ -227,6 +254,16 @@ router.put('/:id', async (req, res) => {
  *         required: true
  *         schema: { type: integer }
  *     responses:
+ *       401:
+ *         description: Jeton absent ou invalide
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ *       403:
+ *         description: Réservé au rôle admin
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
  *       204:
  *         description: Ksar supprimé
  *       404:
@@ -240,7 +277,7 @@ router.put('/:id', async (req, res) => {
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authentifier, exigerRole('admin'), async (req, res) => {
   try {
     const { rowCount } = await pool.query('DELETE FROM ksour WHERE id = $1', [req.params.id]);
     if (rowCount === 0) return res.status(404).json({ message: 'Ksar introuvable' });
