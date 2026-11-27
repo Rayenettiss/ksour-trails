@@ -1,0 +1,25 @@
+const express = require('express');
+const cors = require('cors');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./swagger');
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+// Documentation Swagger UI
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
+
+app.use('/ksour', require('./routes/ksour'));
+
+// 404 puis gestion centralisée des erreurs
+app.use((req, res) => res.status(404).json({ message: 'Route introuvable' }));
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ message: 'Erreur interne du serveur' });
+});
+
+module.exports = app;
