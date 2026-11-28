@@ -34,4 +34,4 @@ Table `departs` (circuit_id, guide_id, date_heure, places_max, statut). Règles 
 
 ## Verdict du reviewer
 
-À ajouter par le parent après la revue.
+Agent reviewer : **OK**, aucun problème bloquant. Remarques mineures : corps absent (corrigé : `req.body ?? {}` au POST), guide désactivé non bloqué (laissé tel quel), helpers partagés via le routeur (à expliquer en soutenance), places restantes provisoires en attendant le prompt 011.

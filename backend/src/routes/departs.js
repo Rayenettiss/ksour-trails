@@ -239,6 +239,7 @@ router.get('/:id', async (req, res) => {
  *             schema: { $ref: '#/components/schemas/Error' }
  */
 router.post('/', authentifier, exigerRole('guide', 'admin'), async (req, res) => {
+  req.body = req.body ?? {};
   const errors = validate(req.body);
   if (req.utilisateur.role === 'admin' && !Number.isInteger(req.body.guide_id)) {
     errors.push('guide_id est obligatoire pour un admin (entier)');
@@ -344,6 +345,7 @@ router.put('/:id', authentifier, exigerRole('guide', 'admin'), async (req, res) 
   const existant = await pool.query('SELECT * FROM departs WHERE id = $1', [req.params.id]);
   if (existant.rows.length === 0) return res.status(404).json({ message: 'Départ introuvable' });
   const actuel = existant.rows[0];
+  req.body = req.body ?? {};
 
   if (req.utilisateur.role === 'guide') {
     const profil = await profilGuide(req.utilisateur.id);
