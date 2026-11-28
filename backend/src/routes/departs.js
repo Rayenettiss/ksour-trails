@@ -7,17 +7,16 @@ const router = express.Router();
 
 const STATUTS = ['ouvert', 'complet', 'annule'];
 
-// Nombre de personnes déjà réservées sur un départ.
-// La table reservations arrive au prompt 011 : il suffira alors de remplacer '0' par
-// (SELECT COALESCE(SUM(nb_personnes), 0) FROM reservations r
-//   WHERE r.depart_id = d.id AND r.statut <> 'annulee').
-const PLACES_RESERVEES = '0';
+// Nombre de personnes déjà réservées sur un départ : somme des réservations actives
+// (en attente ou confirmées ; les annulées et refusées libèrent leurs places).
+const PLACES_RESERVEES = `(SELECT COALESCE(SUM(r.nb_personnes), 0) FROM reservations r
+   WHERE r.depart_id = d.id AND r.statut IN ('en_attente', 'confirmee'))`;
 
 // Requête commune : un départ avec son circuit, son guide et ses places restantes.
 const SELECT_DEPART = `
   SELECT d.id, d.circuit_id, c.titre AS circuit_titre, c.duree_minutes,
          d.guide_id, u.nom AS guide_nom, d.date_heure, d.places_max,
-         GREATEST(0, d.places_max - (${PLACES_RESERVEES}))::int AS places_restantes,
+         GREATEST(0, d.places_max - ${PLACES_RESERVEES})::int AS places_restantes,
          d.statut, d.cree_le
   FROM departs d
   JOIN circuits c ON c.id = d.circuit_id
