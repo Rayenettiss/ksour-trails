@@ -6,8 +6,8 @@ const {
   messageCapacite,
   annulationPossible,
   statutDepart,
-} = require('./reservations');
-const { estDatePassee } = require('./departs');
+} = require('../../src/rules/reservations');
+const { estDatePassee } = require('../../src/rules/departs');
 
 test('capacité : une demande qui rentre est acceptée', () => {
   assert.strictEqual(capaciteSuffisante(5, 3), true);

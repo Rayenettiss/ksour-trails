@@ -6,7 +6,7 @@ const {
   estDatePassee,
   avertissementChaleur,
   placesRestantes,
-} = require('./departs');
+} = require('../../src/rules/departs');
 
 const a = { debut: '2030-05-10T08:00:00Z', dureeMinutes: 240 };
 
