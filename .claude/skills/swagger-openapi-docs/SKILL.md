@@ -12,7 +12,7 @@ La consigne du cours exige que **chaque endpoint** ait : description, paramètre
 - Un `tags: [Nom]` par ressource, déclaré dans `src/swagger.js`.
 - Schémas réutilisables dans `components.schemas` : `Ressource` (lecture), `RessourceInput` (écriture, avec `required`), et `Error` (déjà défini).
 - Chaque route contient : `summary` (court), `description` (règles métier incluses), `parameters` (chemin et query avec type et description), `requestBody` (avec `required: true` et exemple), `responses` pour **tous** les codes possibles avec leur schéma.
-- Routes protégées : ajouter `security: [{ bearerAuth: [] }]` et documenter 401 et 403. Le schéma `bearerAuth` (http, bearer, JWT) est déclaré dans `components.securitySchemes`.
+- Routes protégées : ajouter `security: [{ bearerAuth: [] }]` et documenter 401 et 403. Le schéma `bearerAuth` (http, bearer, JWT) se déclare dans `components.securitySchemes` de `src/swagger.js` ; l'ajouter s'il n'existe pas encore.
 - Ajouter des `example` réalistes (ksour de Tataouine, dates futures).
 - Décrire les règles métier dans la description (« refusé avec 409 si le guide a déjà un départ à ce moment »).
 
