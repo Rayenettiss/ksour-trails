@@ -16,6 +16,7 @@ const options = {
       { name: 'Circuits', description: 'Circuits composés de ksour ordonnés' },
       { name: 'Guides', description: 'Guides locaux (lecture publique, gestion admin)' },
       { name: 'Départs', description: 'Départs des circuits (gestion par le guide propriétaire ou l\'admin)' },
+      { name: 'Réservations', description: 'Réservations de places sur un départ (voyageur, guide du départ, admin)' },
     ],
     components: {
       securitySchemes: {

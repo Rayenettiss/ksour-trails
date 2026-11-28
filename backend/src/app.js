@@ -18,6 +18,7 @@ app.use('/ksour', require('./routes/ksour'));
 app.use('/circuits', require('./routes/circuits'));
 app.use('/guides', require('./routes/guides'));
 app.use('/departs', require('./routes/departs'));
+app.use('/reservations', require('./routes/reservations'));
 
 // 404 puis gestion centralisée des erreurs
 app.use((req, res) => res.status(404).json({ message: 'Route introuvable' }));
