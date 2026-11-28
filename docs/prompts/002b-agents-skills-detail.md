@@ -10,7 +10,7 @@ Développe en détail les agents et les skills du projet, car le professeur veut
 
 ## Résultat
 
-6 agents (`backend`, `frontend`, `docker`, `tests`, `docs`, `reviewer`), 15 skills dans `.claude/skills/`, `docs/agents-et-skills.md` et un renvoi dans `CLAUDE.md`.
+6 agents (`backend`, `frontend`, `docker`, `tests`, `docs`, `reviewer`), 17 skills dans `.claude/skills/`, `docs/agents-et-skills.md` et un renvoi dans `CLAUDE.md`.
 
 ## Ce que j'ai compris / modifié
 

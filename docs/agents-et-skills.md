@@ -18,7 +18,7 @@ Ce document décrit comment le projet Ksour Trails est réalisé avec des agents
 | `frontend` | Application Angular | `frontend/` | 014 à 023 | angular-feature, angular-reactive-forms, angular-signals-store, angular-guards-interceptors |
 | `docker` | Conteneurisation et vérification à froid | fichiers Docker | 013, 025, 026, 030 | docker-compose-deploy |
 | `tests` | Tests unitaires | `backend/test/`, `*.spec.ts` | 012, 024 | api-testing, angular-testing, business-rules |
-| `docs` | README, rapport, présentation | `README.md`, `docs/`, `rapport/`, `presentation/` | 027 à 031 | readme-report, prompt-journal |
+| `docs` | README, rapport, présentation | `README.md`, `docs/`, `rapport/`, `presentation/` | 027 à 031 | readme-report, rapport-guide-projet, presentation-site, prompt-journal |
 | `reviewer` | Relecture indépendante, lecture seule | tout le dépôt | après chaque PR | git-pr-workflow, swagger-openapi-docs, business-rules |
 
 Tous les agents utilisent aussi `git-pr-workflow`, `prompt-journal` et `kanban-issues`.
@@ -40,7 +40,9 @@ Tous les agents utilisent aussi `git-pr-workflow`, `prompt-journal` et `kanban-i
 | `docker-compose-deploy` | Dockerfiles, compose, vérification depuis un clone propre |
 | `git-pr-workflow` | Branches, commits, Pull Requests, identité de l'auteur |
 | `prompt-journal` | Format du journal de chaque prompt |
-| `readme-report` | Structure du README et du rapport |
+| `readme-report` | Structure du README |
+| `rapport-guide-projet` | Rapport en guide du projet : utilisation par rôle, architecture, installation vérifiée |
+| `presentation-site` | Présentation de soutenance centrée sur la démonstration du site |
 | `kanban-issues` | Issues liées aux prompts, commentaires d'avancement, blocages |
 
 ## 4. Garde-fous

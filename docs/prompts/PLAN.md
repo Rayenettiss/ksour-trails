@@ -157,13 +157,13 @@ README : présentation, fonctionnalités par rôle, stack, prérequis, commande 
 
 ## E12 — Jeudi soir : Rapport
 
-### Prompt 028 — Rapport (`feature/rapport`)
-Rédige `rapport/rapport.md` puis exporte `rapport/rapport.pdf` : contexte, analyse des besoins, conception (entités, API, écrans), réalisation Angular (principe par principe avec l'endroit dans le code), Docker, tests, gestion de projet (Kanban, branches, PR, journal des prompts), limites et évolutions. Terminé quand : le PDF est généré et lisible.
+### Prompt 028 — Rapport : guide du projet (`feature/rapport`)
+Applique le skill `rapport-guide-projet`. Rédige `rapport/rapport.md` puis exporte `rapport/rapport.pdf` comme un guide du projet en trois parties : (1) guide d'utilisation par rôle avec captures et comptes de démonstration, (2) architecture (schéma des 3 conteneurs, flux d'une requête, modèle de données, API, structure Angular, sécurité, Docker, choix techniques justifiés), (3) guide d'installation vérifié depuis un clone propre (prérequis, `docker compose up --build`, URLs, lancement sans Docker, tests, dépannage). Ajoute la réalisation Angular principe par principe, les tests, la gestion de projet (Kanban, PR, journal, agents et skills) et les limites. Terminé quand : le PDF est généré et relu, et chaque commande du guide d'installation a été exécutée.
 
 ## E13 — Vendredi matin : Présentation et dernière vérification
 
-### Prompt 029 — Support de présentation (`feature/presentation`)
-Crée un support de 10 diapositives dans `presentation/` : problème, solution, rôles, démonstration, architecture, principes Angular, Docker, gestion de projet, difficultés, évolutions. Ajoute `presentation/demo.md` : le scénario de démonstration pas à pas. Terminé quand : le fichier s'ouvre et le scénario est complet.
+### Prompt 029 — Présentation du site (`feature/presentation`)
+Applique le skill `presentation-site`. Crée la présentation de soutenance qui présente le site : 12 diapositives maximum (problème, solution, utilisateurs, aperçu avec captures réelles, démonstration, architecture simple, principes Angular, API et Swagger, Docker, gestion de projet et agents, limites) avec notes d'orateur, dans `presentation/ksour-trails.pptx` et un PDF de secours. Ajoute `presentation/demo.md` : scénario de démonstration minuté (visiteur, constructeur, réservation, annulation, guide, admin) et plan B. Terminé quand : le fichier s'ouvre, les captures viennent de l'application lancée avec Docker et le scénario a été rejoué une fois.
 
 ### Prompt 030 — Contrôle final (`fix/final-check`)
 Reprends le prompt 026 : clone propre, `docker compose up --build`, parcours complet de la démonstration, corrige les défauts bloquants. Vérifie qu'aucun secret n'est dans le dépôt. Terminé quand : le scénario de démonstration passe.
