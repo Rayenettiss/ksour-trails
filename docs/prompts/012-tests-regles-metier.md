@@ -30,6 +30,8 @@ Avec `node --test`, teste : circuit à 1 ksar refusé, chevauchement de départs
 - Dans cet environnement, la base temporaire est placée dans `/var/tmp` car l'utilisateur système postgres ne peut pas lire le dossier scratchpad.
 - Les tests d'intégration contre une base (`test/api/`) restent optionnels et ne sont pas faits ici.
 
+**Verdict du reviewer** : OK, aucun problème bloquant (43 tests passent, extraction sans changement de comportement, aucun secret).
+
 ## Ce que j'ai compris / modifié
 
 À compléter par l'étudiant.
