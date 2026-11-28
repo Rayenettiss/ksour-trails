@@ -14,7 +14,7 @@ Avec `node --test`, teste : circuit à 1 ksar refusé, chevauchement de départs
 - Extraction : la règle « au moins 2 ksour, sans doublon » de `routes/circuits.js` est déplacée dans `backend/src/rules/circuits.js` (`erreursEtapes(ksour)`, mêmes messages) ; la route l'appelle.
 - Tests organisés selon le skill api-testing, avec les 22 tests existants déplacés sans perte :
   - `backend/test/rules/circuits.test.js` (6) : 0, 1 et 2 ksour, 3 ksour, doublon, ids invalides.
-  - `backend/test/rules/departs.test.js` (12) : chevauchement, départs qui se touchent (fin = début, 1 minute après) sans chevaucher, date passée, avertissement chaleur, places restantes.
+  - `backend/test/rules/departs.test.js` (13) : chevauchement, départs qui se touchent (fin = début, 1 minute après) sans chevaucher, date passée, avertissement chaleur, places restantes.
   - `backend/test/rules/reservations.test.js` (13) : capacité, dernière place, annulation exactement 24h (acceptée) et 1 seconde de moins (refusée), statut du départ.
   - `backend/test/middleware/auth.test.js` (11) : 401 sans en-tête, mauvais type, sans jeton, jeton invalide, autre secret, expiré ; jeton valide ; 403 voyageur sur route admin ; admin accepté ; plusieurs rôles. `JWT_SECRET` est défini dans le test (secret factice, restauré à la fin).
 - `cd backend && npm ci && npm test` : `# tests 43`, `# pass 43`, `# fail 0`.
