@@ -15,6 +15,9 @@ Projet universitaire individuel (module Développement Angular). Plateforme de c
 - Chaque endpoint de l'API est documenté (description, paramètres, corps, codes de réponse).
 - Le code doit rester simple et lisible : l'étudiant doit pouvoir l'expliquer en soutenance.
 
+## Agents et skills
+Agents dans `.claude/agents/` (backend, frontend, docker, tests, docs, reviewer), skills dans `.claude/skills/`. Pour chaque prompt, déléguer à l'agent concerné et appliquer ses skills ; l'attribution prompt, agent et skills est décrite dans `docs/agents-et-skills.md`. Les agents ne fusionnent jamais une PR.
+
 ## Rôles utilisateur
 visiteur (non connecté), voyageur, guide, admin. Spécification complète : `docs/cahier-des-charges.md`.
 
