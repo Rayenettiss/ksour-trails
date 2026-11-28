@@ -48,4 +48,4 @@ Table `reservations` (depart_id, voyageur_id, nb_personnes, statut, remarque). R
 
 ## Verdict du reviewer
 
-À ajouter par le parent après la revue.
+Agent reviewer : **OK**, aucun problème bloquant. Remarques mineures laissées telles quelles : pas de contrôle de date passée pour l'admin au PUT, filtres GET invalides ignorés au lieu de 400, pas de tests d'intégration des routes (seules les règles pures sont testées), statuts actifs écrits en dur dans le SQL. La branche part de feature/api-departs (PR #42 à fusionner d'abord).

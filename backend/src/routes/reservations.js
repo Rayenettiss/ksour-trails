@@ -442,7 +442,7 @@ router.put('/:id', authentifier, exigerRole('voyageur', 'guide', 'admin'), async
       }
     }
     // Capacité revérifiée quand la réservation occupe des places après la modification
-    // et qu'elle en demande plus qu'avant (ou qu'elle en reprenait aucune).
+    // et qu'elle en demande plus qu'avant (ou qu'elle ne reprenne aucune).
     const reprend = estActive(fusion.statut) && !estActive(actuelle.statut);
     const grossit = estActive(fusion.statut) && fusion.nb_personnes > actuelle.nb_personnes;
     if (reprend || grossit) {
