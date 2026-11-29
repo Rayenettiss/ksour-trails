@@ -3,7 +3,7 @@
   <p class="meta">
     <span [class]="'difficulte ' + circuit.difficulte">{{ circuit.difficulte }}</span>
     <span>{{ circuit.duree_minutes | duree }}</span>
-    <span>{{ circuit.distance_km }} km</span>
+    <span>{{ circuit.distance_km | number: '1.0-1' }} km</span>
     <span>{{ circuit.etapes.length }} ksour</span>
   </p>
   @if (circuit.description) {

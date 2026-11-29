@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DureePipe } from '../../shared/pipes/duree.pipe';
 import { PrixTndPipe } from '../../shared/pipes/prix-tnd.pipe';
@@ -7,7 +8,7 @@ import { Circuit } from '../circuit.model';
 // Aucune requête ici : la page décide de naviguer vers la fiche.
 @Component({
   selector: 'app-circuit-card',
-  imports: [DureePipe, PrixTndPipe],
+  imports: [DecimalPipe, DureePipe, PrixTndPipe],
   templateUrl: './circuit-card.html',
   styleUrl: './circuit-card.scss',
 })

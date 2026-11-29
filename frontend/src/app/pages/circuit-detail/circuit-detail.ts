@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,7 +12,7 @@ import { PrixTndPipe } from '../../shared/pipes/prix-tnd.pipe';
 // Page fiche : lit :id, charge le circuit (étapes incluses) puis ses départs.
 @Component({
   selector: 'app-circuit-detail',
-  imports: [RouterLink, DatePipe, DureePipe, PrixTndPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, PrixTndPipe],
   templateUrl: './circuit-detail.html',
   styleUrl: './circuit-detail.scss',
 })

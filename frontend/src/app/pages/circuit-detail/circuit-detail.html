@@ -16,7 +16,7 @@
       <dt>Durée</dt>
       <dd>{{ c.duree_minutes | duree }}</dd>
       <dt>Distance</dt>
-      <dd>{{ c.distance_km }} km</dd>
+      <dd>{{ c.distance_km | number: '1.0-1' }} km</dd>
       <dt>Prix</dt>
       <dd>{{ c.prix_par_personne | prixTND }} par personne</dd>
     </dl>

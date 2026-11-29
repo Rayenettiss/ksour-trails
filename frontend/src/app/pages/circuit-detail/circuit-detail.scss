@@ -68,7 +68,11 @@ dd {
 
 .quand {
   font-weight: 600;
-  text-transform: capitalize;
+
+  // Seule la première lettre en majuscule (« Mercredi 9 décembre... »).
+  &::first-letter {
+    text-transform: uppercase;
+  }
 }
 
 .avertissement {
