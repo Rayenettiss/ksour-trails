@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  padding: 1rem 1.5rem;
+  max-width: 50rem;
+}
+
+h1,
+h2 {
+  color: #7a3e1d;
+}
+
+a {
+  color: #7a3e1d;
+
+  &:focus-visible {
+    outline: 3px solid #7a3e1d;
+    outline-offset: 2px;
+  }
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}
+
+.difficulte {
+  text-transform: capitalize;
+}
+
+.description {
+  line-height: 1.6;
+}
+
+.etapes li {
+  margin-bottom: 0.25rem;
+}
+
+.ville {
+  color: #5a4a3a;
+}
+
+.departs {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border: 1px solid #e3d5c0;
+    border-radius: 8px;
+  }
+
+  p {
+    margin: 0 0 0.25rem;
+  }
+}
+
+.quand {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.avertissement {
+  color: #8a4b00;
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  background: #7a3e1d;
+  border-radius: 4px;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 3px solid #ffd479;
+    outline-offset: 2px;
+  }
+}
+
+.erreur {
+  color: #9b1c1c;
+}
