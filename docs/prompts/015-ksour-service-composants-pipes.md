@@ -34,6 +34,8 @@
 - `cree_le` ajouté à l'interface car l'API le renvoie (absent du schéma Swagger `Ksar`) : écart mineur à signaler au backend.
 - Pour lancer PostgreSQL en root, un utilisateur système `pgtest` et un dossier `/var/tmp/pgtest` (hors dépôt) ont été utilisés.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun point bloquant. Remarques mineures : pipes `duree` et `prixTND` pas encore utilisés (prévus au prompt 016), carte ouverte par un bouton plutôt qu'un `routerLink`, liste chargée deux fois, interactions (saisie, clic) non testées en navigateur. Fusionner la PR 014 avant la 015.
+
 ## Ce que j'ai compris / modifié
 
 À compléter par l'étudiant.
