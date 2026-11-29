@@ -1,0 +1,50 @@
+<h1>Constructeur de circuit</h1>
+<p class="intro">Cochez au moins deux ksour : la durée, la distance et le prix sont recalculés à chaque clic.</p>
+
+@if (chargement()) {
+  <p role="status">Chargement des ksour…</p>
+} @else if (erreur()) {
+  <p role="alert">Impossible de charger les ksour.</p>
+  <button type="button" (click)="charger()">Réessayer</button>
+} @else if (tous().length === 0) {
+  <p>Aucun ksar disponible pour le moment.</p>
+} @else {
+  <div class="colonnes">
+    <app-steps-picker [ksour]="tous()" [selectionnes]="store.ids()" (basculer)="store.basculer($event)" />
+
+    <section aria-labelledby="titre-parcours">
+      <h2 id="titre-parcours">Votre parcours</h2>
+      @if (store.nombre() === 0) {
+        <p>Aucun ksar choisi.</p>
+      } @else {
+        <ol class="parcours">
+          @for (k of store.ksour(); track k.id; let i = $index; let premier = $first; let dernier = $last) {
+            <li>
+              <span class="nom">{{ k.nom }}</span>
+              <button type="button" (click)="store.deplacer(k.id, -1)" [disabled]="premier" [attr.aria-label]="'Monter ' + k.nom">Monter</button>
+              <button type="button" (click)="store.deplacer(k.id, 1)" [disabled]="dernier" [attr.aria-label]="'Descendre ' + k.nom">Descendre</button>
+              <button type="button" (click)="store.retirer(k.id)" [attr.aria-label]="'Retirer ' + k.nom">Retirer</button>
+            </li>
+          }
+        </ol>
+      }
+
+      @if (!store.valide()) {
+        <p class="regle" role="alert">Un circuit doit contenir au moins 2 ksour (il en manque {{ 2 - store.nombre() }}).</p>
+      }
+      <p class="note">Chaque ksar ne peut figurer qu'une seule fois dans un circuit.</p>
+
+      <dl class="totaux" aria-live="polite">
+        <div><dt>Ksour</dt><dd id="total-ksour">{{ store.nombre() }}</dd></div>
+        <div><dt>Durée estimée</dt><dd id="total-duree">{{ store.duree() | duree }}</dd></div>
+        <div><dt>Distance estimée</dt><dd id="total-distance">{{ store.distance() | number: '1.0-1' }} km</dd></div>
+        <div><dt>Prix estimé par personne</dt><dd id="total-prix">{{ store.prix() | prixTND }}</dd></div>
+      </dl>
+      <p class="note">Estimation : distance à vol d'oiseau entre les ksour (x 1,3), 40 km/h, 45 min de visite par ksar, 0,50 TND/km + 10 TND par ksar.</p>
+
+      @if (store.nombre() > 0) {
+        <button type="button" (click)="store.vider()">Tout effacer</button>
+      }
+    </section>
+  </div>
+}
