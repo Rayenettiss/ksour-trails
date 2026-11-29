@@ -30,6 +30,8 @@ Dans `frontend/`, crée un projet Angular (standalone, routage, SCSS). Définis 
 - `node_modules/` et `dist/` ignorés par le `.gitignore` généré (`/node_modules`, `/dist`) ; dossier `.vscode/` généré supprimé.
 - `frontend/.gitkeep` supprimé, remplacé par le projet.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun point bloquant. Remarques mineures : lien « Mes réservations » visible pour un visiteur tant que les guards n'existent pas ; `frontend/.gitkeep` à retirer.
+
 ## Ce que j'ai compris / modifié
 
 À compléter par l'étudiant.
