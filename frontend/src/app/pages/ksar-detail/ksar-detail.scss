@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  padding: 1rem 1.5rem;
+  max-width: 50rem;
+}
+
+h1 {
+  color: #7a3e1d;
+}
+
+a {
+  color: #7a3e1d;
+
+  &:focus-visible {
+    outline: 3px solid #7a3e1d;
+    outline-offset: 2px;
+  }
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.description {
+  line-height: 1.6;
+}
+
+.erreur {
+  color: #9b1c1c;
+}
