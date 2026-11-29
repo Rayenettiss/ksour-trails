@@ -3,6 +3,7 @@ const pool = require('../db/pool');
 const { authentifier, exigerRole } = require('../middleware/auth');
 
 const departs = require('./departs');
+const { erreursEtapes } = require('../rules/circuits');
 
 const router = express.Router();
 
@@ -75,15 +76,8 @@ function validate(body) {
   if (body.distance_km != null && !(body.distance_km >= 0)) {
     errors.push('distance_km doit être un nombre positif ou nul');
   }
-  // Règle métier : au moins 2 ksour, sans doublon.
-  const ksour = body.ksour;
-  if (!Array.isArray(ksour) || !ksour.every(Number.isInteger)) {
-    errors.push('ksour doit être une liste ordonnée d\'identifiants de ksour');
-  } else if (ksour.length < 2) {
-    errors.push('un circuit doit contenir au moins 2 ksour');
-  } else if (new Set(ksour).size !== ksour.length) {
-    errors.push('un ksar ne peut apparaître qu\'une seule fois dans un circuit');
-  }
+  // Règle métier : au moins 2 ksour, sans doublon (voir rules/circuits.js).
+  errors.push(...erreursEtapes(body.ksour));
   return errors;
 }
 

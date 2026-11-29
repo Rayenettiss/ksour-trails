@@ -6,7 +6,7 @@ const {
   estDatePassee,
   avertissementChaleur,
   placesRestantes,
-} = require('./departs');
+} = require('../../src/rules/departs');
 
 const a = { debut: '2030-05-10T08:00:00Z', dureeMinutes: 240 };
 
@@ -57,4 +57,24 @@ test('places restantes : jamais négatif', () => {
   assert.strictEqual(placesRestantes(10, 3), 7);
   assert.strictEqual(placesRestantes(10), 10);
   assert.strictEqual(placesRestantes(2, 5), 0);
+});
+
+test('départ de 4h suivi d\'un départ d\'1 minute après la fin : pas de chevauchement dans les deux sens', () => {
+  const suivant = { debut: '2030-05-10T12:01:00Z', dureeMinutes: 60 };
+  assert.strictEqual(departsSeChevauchent(a, suivant), false);
+  assert.strictEqual(departsSeChevauchent(suivant, a), false);
+});
+
+test('départ qui se termine exactement quand l\'autre commence : pas de chevauchement', () => {
+  const avant = { debut: '2030-05-10T06:00:00Z', dureeMinutes: 120 };
+  assert.strictEqual(departsSeChevauchent(a, avant), false);
+});
+
+test('deux départs au même instant : chevauchement', () => {
+  assert.strictEqual(departsSeChevauchent(a, { ...a }), true);
+});
+
+test('trouverChevauchement ignore les départs qui se touchent seulement', () => {
+  const touche = { id: 3, debut: '2030-05-10T12:00:00Z', dureeMinutes: 60 };
+  assert.strictEqual(trouverChevauchement(a, [touche]), undefined);
 });
