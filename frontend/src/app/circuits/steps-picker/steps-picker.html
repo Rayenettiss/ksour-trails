@@ -1,0 +1,12 @@
+<fieldset>
+  <legend>Choisir les ksour à visiter</legend>
+  @for (k of ksour(); track k.id) {
+    <label>
+      <input type="checkbox" [checked]="estCoche(k.id)" (change)="basculer.emit(k)" />
+      <span>{{ k.nom }}</span>
+      @if (k.ville) {
+        <small>{{ k.ville }}</small>
+      }
+    </label>
+  }
+</fieldset>
