@@ -34,6 +34,8 @@
 - **Dates** : `text-transform: capitalize` mettait des majuscules à chaque mot (« À », « Décembre ») ; remplacé par `::first-letter`.
 - Écart API mineur : `etapes[].ksar.cree_le` est une chaîne au format PostgreSQL (`to_jsonb`), différent du format ISO des autres champs ; non utilisé par le frontend.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun point bloquant. Remarques mineures : `creer`/`modifier`/`supprimer` pas encore utilisés (admin, prompt 023), tests unitaires reportés au prompt 024, `subscribe` imbriqué dans `tap` de `circuit-detail.ts` moins lisible qu'un `forkJoin`, départ complet ou annulé non testé en réel. Fusionner la PR 047 (prompt 015) avant celle-ci.
+
 ## Ce que j'ai compris / modifié
 
 À compléter par l'étudiant.
