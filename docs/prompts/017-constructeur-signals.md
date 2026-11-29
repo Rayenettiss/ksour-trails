@@ -32,5 +32,7 @@ Contrainte ajoutée : un circuit a au moins 2 ksour sans doublon, à signaler à
 - **Test Playwright** : la première exécution lisait les totaux avant la mise à jour du DOM (décalage d'un clic) ; ajout d'une courte attente dans le script, pas un défaut de l'application.
 - Séparateur décimal : `5.2 km` corrigé en `5,2 km` avec le pipe `number` (locale française déjà enregistrée au prompt 016).
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun point bloquant. Remarques mineures : pas de test unitaire du store ni de `circuit-estimation.ts` (prompt 024), `input()`/`output()` utilisés à la place des décorateurs `@Input`/`@Output` (même principe), pas de bouton d'enregistrement (hors périmètre). Fusionner les PR 046, 047, 048 avant celle-ci.
+
 ## Ce que j'ai compris / modifié
 
