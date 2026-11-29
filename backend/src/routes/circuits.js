@@ -2,6 +2,8 @@ const express = require('express');
 const pool = require('../db/pool');
 const { authentifier, exigerRole } = require('../middleware/auth');
 
+const departs = require('./departs');
+
 const router = express.Router();
 
 const DIFFICULTES = ['facile', 'moyen', 'difficile'];
@@ -184,6 +186,44 @@ router.get('/:id', async (req, res) => {
   const circuit = await trouverCircuit(req.params.id);
   if (!circuit) return res.status(404).json({ message: 'Circuit introuvable' });
   res.json(circuit);
+});
+
+/**
+ * @openapi
+ * /circuits/{id}/departs:
+ *   get:
+ *     tags: [Circuits]
+ *     summary: Départs d'un circuit
+ *     description: >
+ *       Route publique. Liste les départs de ce circuit, triés par date, avec les places restantes
+ *       (places_restantes) et un avertissement chaleur éventuel. Les départs annulés sont inclus (statut annule).
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du circuit
+ *     responses:
+ *       200:
+ *         description: Départs du circuit (liste vide s'il n'y en a pas)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items: { $ref: '#/components/schemas/Depart' }
+ *       404:
+ *         description: Circuit introuvable
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Error' }
+ */
+router.get('/:id/departs', async (req, res) => {
+  const circuit = await pool.query('SELECT id FROM circuits WHERE id = $1', [req.params.id]);
+  if (circuit.rows.length === 0) return res.status(404).json({ message: 'Circuit introuvable' });
+  const { rows } = await pool.query(`${departs.SELECT_DEPART} WHERE d.circuit_id = $1 ORDER BY d.date_heure`, [
+    req.params.id,
+  ]);
+  res.json(rows.map(departs.enrichir));
 });
 
 /**
