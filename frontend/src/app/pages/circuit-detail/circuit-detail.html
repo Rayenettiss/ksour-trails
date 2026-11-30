@@ -1,0 +1,74 @@
+<p><a routerLink="/circuits">&larr; Retour à la liste des circuits</a></p>
+
+@if (chargement()) {
+  <p role="status">Chargement du circuit...</p>
+} @else if (introuvable()) {
+  <h1>Circuit introuvable</h1>
+  <p role="alert">Ce circuit n'existe pas ou a été supprimé.</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger le circuit. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+} @else if (circuit(); as c) {
+  <article>
+    <h1>{{ c.titre }}</h1>
+    <dl>
+      <dt>Difficulté</dt>
+      <dd class="difficulte">{{ c.difficulte }}</dd>
+      <dt>Durée</dt>
+      <dd>{{ c.duree_minutes | duree }}</dd>
+      <dt>Distance</dt>
+      <dd>{{ c.distance_km | number: '1.0-1' }} km</dd>
+      <dt>Prix</dt>
+      <dd>{{ c.prix_par_personne | prixTND }} par personne</dd>
+    </dl>
+    @if (c.description) {
+      <p class="description">{{ c.description }}</p>
+    }
+
+    <section aria-labelledby="titre-etapes">
+      <h2 id="titre-etapes">Étapes</h2>
+      <ol class="etapes">
+        @for (e of etapesOrdonnees(c); track e.ksar.id) {
+          <li>
+            <a [routerLink]="['/ksour', e.ksar.id]">{{ e.ksar.nom }}</a>
+            @if (e.ksar.ville) {
+              <span class="ville"> ({{ e.ksar.ville }})</span>
+            }
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="titre-departs">
+      <h2 id="titre-departs">Prochains départs</h2>
+      @if (erreurDeparts()) {
+        <p role="alert" class="erreur">Impossible de charger les départs.</p>
+      } @else if (departs().length === 0) {
+        <p role="status">Aucun départ n'est planifié pour ce circuit.</p>
+      } @else {
+        <ul class="departs">
+          @for (d of departs(); track d.id) {
+            <li>
+              <p class="quand">{{ d.date_heure | date: "EEEE d MMMM y 'à' HH'h'mm" }}</p>
+              <p>Guide : {{ d.guide_nom }}</p>
+              <p>
+                @if (d.statut === 'annule') {
+                  Départ annulé
+                } @else if (d.places_restantes === 0) {
+                  Complet
+                } @else {
+                  {{ d.places_restantes }} place{{ d.places_restantes > 1 ? 's' : '' }} restante{{ d.places_restantes > 1 ? 's' : '' }} sur {{ d.places_max }}
+                }
+              </p>
+              @if (d.avertissement) {
+                <p class="avertissement">{{ d.avertissement }}</p>
+              }
+              @if (reservable(d)) {
+                <a class="bouton" [routerLink]="['/departs', d.id, 'reserver']">Réserver</a>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </article>
+}

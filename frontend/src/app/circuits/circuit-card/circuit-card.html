@@ -1,0 +1,14 @@
+<article>
+  <h2>{{ circuit.titre }}</h2>
+  <p class="meta">
+    <span [class]="'difficulte ' + circuit.difficulte">{{ circuit.difficulte }}</span>
+    <span>{{ circuit.duree_minutes | duree }}</span>
+    <span>{{ circuit.distance_km | number: '1.0-1' }} km</span>
+    <span>{{ circuit.etapes.length }} ksour</span>
+  </p>
+  @if (circuit.description) {
+    <p class="description">{{ circuit.description }}</p>
+  }
+  <p class="prix">{{ circuit.prix_par_personne | prixTND }} par personne</p>
+  <button type="button" (click)="choisir()" [attr.aria-label]="'Voir le circuit ' + circuit.titre">Voir le circuit</button>
+</article>

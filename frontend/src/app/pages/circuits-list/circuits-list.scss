@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  padding: 1rem 1.5rem;
+}
+
+h1 {
+  color: #7a3e1d;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+
+select,
+button {
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #b9a283;
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 3px solid #7a3e1d;
+    outline-offset: 2px;
+  }
+}
+
+button {
+  background: #fff;
+  cursor: pointer;
+}
+
+.erreur {
+  color: #9b1c1c;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
