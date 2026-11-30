@@ -13,7 +13,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
 
   // Le jeton part seulement vers notre API, jamais vers un autre site.
-  const versApi = req.url.startsWith(environment.apiUrl);
+  // Avec « / » final : « http://localhost:5000.evil.com » ne doit pas recevoir le jeton.
+  const versApi = req.url.startsWith(environment.apiUrl + '/');
   const token = auth.token();
   const requete = versApi && token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
 
