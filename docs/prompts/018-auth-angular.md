@@ -32,5 +32,7 @@
 - **Validateur de groupe** : `motsDePasseIdentiques` est sur le `FormGroup` (il lit deux champs) ; l'erreur `differents` s'affiche sous la confirmation une fois le champ touché.
 - Premier test Playwright : l'erreur « mot de passe < 8 » semblait absente ; c'était une lecture trop rapide du DOM, confirmée présente avec une courte attente.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun point bloquant. Remarques : une session restaurée depuis localStorage n'est pas revérifiée (JWT expiré) : traité par l'interceptor du prompt 019 ; la NavBar pourrait utiliser `estConnecte()` ; pas de test unitaire (prompt 024) ; les liens guide et admin n'ont pas été testés avec un vrai compte.
+
 ## Ce que j'ai compris / modifié
 
