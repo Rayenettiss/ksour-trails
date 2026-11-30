@@ -1,0 +1,37 @@
+<section class="auth">
+  <h1>Connexion</h1>
+
+  <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+    <div class="champ">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.errors) {
+        <p class="erreur" role="alert">
+          @if (form.controls.email.errors['required']) { L'adresse e-mail est obligatoire. }
+          @else { L'adresse e-mail n'est pas valide. }
+        </p>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="motDePasse">Mot de passe</label>
+      <input id="motDePasse" type="password" formControlName="motDePasse" autocomplete="current-password" />
+      @if (form.controls.motDePasse.touched && form.controls.motDePasse.errors) {
+        <p class="erreur" role="alert">
+          @if (form.controls.motDePasse.errors['required']) { Le mot de passe est obligatoire. }
+          @else { Le mot de passe doit contenir au moins 8 caractères. }
+        </p>
+      }
+    </div>
+
+    @if (erreurServeur()) {
+      <p class="erreur serveur" role="alert">{{ erreurServeur() }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid || envoi()">
+      {{ envoi() ? 'Connexion en cours…' : 'Se connecter' }}
+    </button>
+  </form>
+
+  <p>Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
+</section>

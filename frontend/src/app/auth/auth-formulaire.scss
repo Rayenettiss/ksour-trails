@@ -1,0 +1,66 @@
+// Styles partagés par les pages Connexion et Inscription.
+.auth {
+  max-width: 28rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  padding: 0.5rem;
+  border: 1px solid #6b5b4b;
+  border-radius: 4px;
+  font: inherit;
+
+  &:focus-visible {
+    outline: 3px solid #7a3e1d;
+    outline-offset: 1px;
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: #a11d1d;
+  }
+}
+
+.erreur {
+  margin: 0;
+  color: #a11d1d; // rouge sombre : contraste suffisant sur fond clair
+  font-size: 0.9rem;
+
+  &.serveur {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #a11d1d;
+    border-radius: 4px;
+  }
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 4px;
+  background: #7a3e1d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    background: #8a7d72;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffd479;
+    outline-offset: 2px;
+  }
+}
