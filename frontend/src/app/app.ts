@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavBar } from './layout/nav-bar/nav-bar';
+import { MessageService } from './shared/messages/message.service';
 
 @Component({
   selector: 'app-root',
@@ -8,4 +9,6 @@ import { NavBar } from './layout/nav-bar/nav-bar';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  protected readonly messages = inject(MessageService);
+}
