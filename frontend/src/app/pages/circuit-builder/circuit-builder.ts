@@ -1,11 +1,43 @@
-import { Component } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { CircuitBuilderStore } from '../../circuits/circuit-builder.store';
+import { StepsPicker } from '../../circuits/steps-picker/steps-picker';
+import { Ksar } from '../../ksour/ksar.model';
+import { KsarService } from '../../ksour/ksar.service';
+import { DureePipe } from '../../shared/pipes/duree.pipe';
+import { PrixTndPipe } from '../../shared/pipes/prix-tnd.pipe';
 
-// Page vide : le contenu arrive dans un prompt suivant.
+// Page /constructeur : charge les ksour via le service, l'état du circuit vit dans le store.
 @Component({
   selector: 'app-circuit-builder',
-  template: `
-    <h1>Constructeur de circuit</h1>
-    <p>Composer un circuit (prompt 017).</p>
-  `,
+  imports: [StepsPicker, DureePipe, PrixTndPipe, DecimalPipe],
+  templateUrl: './circuit-builder.html',
+  styleUrl: './circuit-builder.scss',
 })
-export class CircuitBuilder {}
+export class CircuitBuilder implements OnInit {
+  private readonly service = inject(KsarService);
+  readonly store = inject(CircuitBuilderStore);
+
+  readonly tous = signal<Ksar[]>([]);
+  readonly chargement = signal(true);
+  readonly erreur = signal(false);
+
+  ngOnInit(): void {
+    this.charger();
+  }
+
+  charger(): void {
+    this.chargement.set(true);
+    this.erreur.set(false);
+    this.service.lister().subscribe({
+      next: (l) => {
+        this.tous.set(l);
+        this.chargement.set(false);
+      },
+      error: () => {
+        this.erreur.set(true);
+        this.chargement.set(false);
+      },
+    });
+  }
+}
