@@ -36,5 +36,7 @@ Interceptor HTTP qui ajoute le token et centralise les erreurs (401 redirige ver
 - **Réservation** : l'API n'autorise `POST /reservations` qu'au rôle voyageur, alors que la route `/departs/:id/reserver` est ouverte à guide et admin (consigne du prompt). Un guide qui valide le formulaire recevra donc un 403 affiché par l'interceptor ; à rediscuter lors du formulaire de réservation.
 - Le jeton et la session restent dans `localStorage` (lisibles par un script de la page) : acceptable pour ce projet, à signaler dans le rapport.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun point bloquant. Remarque corrigée : la comparaison d'URL de l'interceptor utilise maintenant `apiUrl + '/'`. Restent : pas de test unitaire de l'interceptor ni des guards (prompt 024) ; `/departs/:id/reserver` est ouverte au guide et à l'admin alors que l'API n'autorise `POST /reservations` qu'au voyageur (403 possible). Cette PR dépend de la PR #50 (prompt 018) à fusionner d'abord.
+
 ## Ce que j'ai compris / modifié
 
