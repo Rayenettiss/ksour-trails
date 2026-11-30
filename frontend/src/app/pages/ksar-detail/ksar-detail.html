@@ -1,0 +1,36 @@
+<p><a routerLink="/ksour">&larr; Retour à la liste des ksour</a></p>
+
+@if (chargement()) {
+  <p role="status">Chargement de la fiche...</p>
+} @else if (introuvable()) {
+  <h1>Ksar introuvable</h1>
+  <p role="alert">Ce ksar n'existe pas ou a été supprimé.</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger la fiche. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+} @else if (ksar(); as k) {
+  <article>
+    <h1>{{ k.nom }}</h1>
+    <dl>
+      @if (k.ville) {
+        <dt>Ville</dt>
+        <dd>{{ k.ville }}</dd>
+      }
+      @if (k.periode) {
+        <dt>Période</dt>
+        <dd>{{ k.periode }}</dd>
+      }
+      @if (k.latitude !== null && k.longitude !== null) {
+        <dt>Coordonnées</dt>
+        <dd>{{ k.latitude }}, {{ k.longitude }}</dd>
+      }
+    </dl>
+    @if (k.photo_url) {
+      <img [src]="k.photo_url" [alt]="'Photo de ' + k.nom" />
+    }
+    @if (k.description) {
+      <p class="description">{{ k.description }}</p>
+    } @else {
+      <p>Aucune description pour le moment.</p>
+    }
+  </article>
+}

@@ -1,0 +1,53 @@
+article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e3d5c0;
+  border-radius: 8px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #7a3e1d;
+}
+
+p {
+  margin: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: #5a4a3a;
+}
+
+.periode {
+  background: #f1e3cc;
+  padding: 0 0.5rem;
+  border-radius: 4px;
+}
+
+.description {
+  flex: 1;
+}
+
+button {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  background: #7a3e1d;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid #ffd479;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,15 @@
+<article>
+  <h2>{{ ksar.nom }}</h2>
+  <p class="meta">
+    @if (ksar.ville) {
+      <span>{{ ksar.ville }}</span>
+    }
+    @if (ksar.periode) {
+      <span class="periode">{{ ksar.periode }}</span>
+    }
+  </p>
+  @if (ksar.description) {
+    <p class="description">{{ ksar.description }}</p>
+  }
+  <button type="button" (click)="choisir()" [attr.aria-label]="'Voir la fiche de ' + ksar.nom">Voir la fiche</button>
+</article>

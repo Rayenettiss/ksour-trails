@@ -1,0 +1,33 @@
+<h1>Les ksour</h1>
+
+<form class="filtres" role="search" (submit)="$event.preventDefault()">
+  <div>
+    <label for="recherche">Rechercher par nom</label>
+    <input id="recherche" type="search" [formControl]="recherche" placeholder="Ex. Douiret" />
+  </div>
+  <div>
+    <label for="periode">Période</label>
+    <select id="periode" [formControl]="periode">
+      <option value="">Toutes les périodes</option>
+      @for (p of periodes(); track p) {
+        <option [value]="p">{{ p }}</option>
+      }
+    </select>
+  </div>
+  <button type="button" (click)="reinitialiser()">Réinitialiser</button>
+</form>
+
+@if (chargement()) {
+  <p role="status">Chargement des ksour...</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger les ksour. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+} @else if (ksour().length === 0) {
+  <p role="status">Aucun ksar ne correspond à votre recherche.</p>
+} @else {
+  <p role="status">{{ ksour().length }} ksar{{ ksour().length > 1 ? ' trouvés' : ' trouvé' }}</p>
+  <ul class="grille">
+    @for (k of ksour(); track k.id) {
+      <li><app-ksar-card [ksar]="k" (choisi)="ouvrirFiche($event)" /></li>
+    }
+  </ul>
+}
