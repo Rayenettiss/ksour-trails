@@ -1,0 +1,88 @@
+<h1>Espace guide</h1>
+
+@if (chargement()) {
+  <p role="status">Chargement du planning...</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger le planning. Vérifiez que l'API est démarrée.</p>
+  <button type="button" class="principal" (click)="recharger()">Réessayer</button>
+} @else if (sansProfil()) {
+  <p role="alert" class="info">
+    Votre compte n'a pas de profil guide actif. Contactez un administrateur pour être ajouté à la liste des guides.
+  </p>
+} @else {
+  @if (estAdmin() && !peutGerer()) {
+    <p class="info">Vous êtes connecté en administrateur : vous voyez les départs de tous les guides et pouvez confirmer ou refuser les réservations. La création de départs est réservée aux guides.</p>
+  }
+
+  @if (peutGerer()) {
+    <app-depart-form
+      [circuits]="circuits()"
+      [departsDuGuide]="departs()"
+      [depart]="enModification()"
+      [envoi]="envoiForm()"
+      [erreurServeur]="erreurForm()"
+      [reinit]="reinitForm()"
+      (enregistrer)="enregistrer($event)"
+      (annuler)="abandonnerModification()"
+    />
+  }
+
+  <h2>Planning</h2>
+  @if (planning().length === 0) {
+    <p>Aucun départ pour le moment.@if (peutGerer()) { Créez-en un avec le formulaire ci-dessus. }</p>
+  } @else {
+    @for (d of planning(); track d.id) {
+      <article [class]="'carte' + (estPasse(d) ? ' passe' : '') + (d.statut === 'annule' ? ' annule' : '')" [attr.aria-labelledby]="'depart-titre-' + d.id">
+        <header>
+          <h3 [id]="'depart-titre-' + d.id">{{ d.circuit_titre }}</h3>
+          <span class="statut">{{ estPasse(d) ? 'Passé' : libelleStatut(d) }}</span>
+        </header>
+        <dl>
+          <dt>Départ</dt>
+          <dd class="quand">{{ d.date_heure | date: "EEEE d MMMM y 'à' HH'h'mm" }}</dd>
+          @if (estAdmin()) {
+            <dt>Guide</dt>
+            <dd>{{ d.guide_nom }}</dd>
+          }
+          <dt>Places restantes</dt>
+          <dd>{{ d.places_restantes }} sur {{ d.places_max }}</dd>
+        </dl>
+        @if (d.avertissement) {
+          <p class="avertissement">{{ d.avertissement }}</p>
+        }
+
+        @if (peutGerer()) {
+          @if (suppressionId() === d.id) {
+            <div class="confirmation" role="alertdialog" [attr.aria-label]="'Confirmer la suppression du départ ' + d.circuit_titre">
+              <p>Supprimer ce départ ? Les réservations associées seront aussi supprimées.</p>
+              <button type="button" class="danger" [disabled]="envoiSuppression()" (click)="supprimer(d)">
+                {{ envoiSuppression() ? 'Suppression…' : 'Oui, supprimer' }}
+              </button>
+              <button type="button" class="secondaire" [disabled]="envoiSuppression()" (click)="abandonnerSuppression()">Non, le garder</button>
+            </div>
+          } @else {
+            <div class="actions">
+              <button type="button" class="secondaire" [disabled]="estPasse(d)" (click)="modifier(d)">Modifier</button>
+              <button type="button" class="danger" (click)="demanderSuppression(d.id)">Supprimer</button>
+            </div>
+            @if (estPasse(d)) {
+              <p class="aide">Un départ passé ne peut plus être modifié.</p>
+            }
+          }
+          @if (erreurSuppression()?.id === d.id) {
+            <p class="erreur" role="alert">{{ erreurSuppression()?.texte }}</p>
+          }
+        }
+
+        <h4>Voyageurs</h4>
+        <app-reservations-depart
+          [reservations]="reservationsDe(d)"
+          [envoiId]="envoiReservationId()"
+          [erreurId]="erreurReservationId()"
+          [erreur]="erreurReservation()?.texte ?? null"
+          (changer)="changerStatut($event)"
+        />
+      </article>
+    }
+  }
+}
