@@ -39,5 +39,7 @@ Non vérifié : tests unitaires (prompt de tests dédié), écran téléphone su
 - Les routes enfants héritent des guards du parent `/admin` ; la vraie protection reste l'API (401, 403).
 - Pas de modification du backend.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun bloquant. `ng build` relancé par lui, Playwright non relancé. Remarques : suppression d'un circuit ou d'un guide en cascade côté API (départs et réservations supprimés), création de guide par numéro de compte (pas de GET /utilisateurs), `etapesDoublon` garde-fou rarement atteignable, pas de tests unitaires (prompt 024). Dépend des PR #50 à #54.
+
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
