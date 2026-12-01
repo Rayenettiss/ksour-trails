@@ -1,0 +1,45 @@
+.confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: #fff3d6;
+  border-left: 4px solid #c77700;
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+    color: #6b3a00;
+  }
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+
+  &.danger {
+    background: #a11d1d;
+    color: #fff;
+  }
+
+  &.secondaire {
+    background: #fff;
+    color: #3d3228;
+    border: 1px solid #6b5b4b;
+  }
+
+  &:disabled {
+    background: #6f6359;
+    color: #fff;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #7a3e1d;
+    outline-offset: 2px;
+  }
+}

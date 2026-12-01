@@ -1,0 +1,7 @@
+<div class="confirmation" role="alertdialog" [attr.aria-label]="question">
+  <p>{{ question }}</p>
+  <button type="button" class="danger" [disabled]="envoi" (click)="confirmer.emit()">
+    {{ envoi ? 'Suppression…' : 'Oui, supprimer' }}
+  </button>
+  <button type="button" class="secondaire" [disabled]="envoi" (click)="annuler.emit()">Non, le garder</button>
+</div>
