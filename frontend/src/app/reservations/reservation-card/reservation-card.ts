@@ -14,6 +14,9 @@ export class ReservationCard {
   @Input({ required: true }) reservation!: Reservation;
   // Départ correspondant (pour les places restantes) : peut manquer si le chargement a échoué.
   @Input() depart: Depart | null = null;
+  // false pour un guide : l'API refuse (403), on n'affiche donc aucun bouton.
+  @Input() annulationPermise = true;
+  // false à moins de 24h du départ : le bouton est affiché mais désactivé.
   @Input() annulable = false;
   @Input() enConfirmation = false;
   @Input() envoi = false;

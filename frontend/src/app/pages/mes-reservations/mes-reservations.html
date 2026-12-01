@@ -13,7 +13,8 @@
     <app-reservation-card
       [reservation]="r"
       [depart]="departDe(r)"
-      [annulable]="peutAnnuler() && annulable(r)"
+      [annulationPermise]="peutAnnuler()"
+      [annulable]="annulable(r)"
       [enConfirmation]="confirmationId() === r.id"
       [envoi]="envoiId() === r.id"
       [erreur]="erreurId() === r.id ? erreurServeur() : null"
