@@ -1,11 +1,17 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
-// Page vide : le contenu arrive dans un prompt suivant.
+// Coquille de /admin : sous-navigation (Ksour, Circuits, Guides) et zone où s'affiche la page enfant.
 @Component({
   selector: 'app-admin-espace',
-  template: `
-    <h1>Espace administrateur</h1>
-    <p>Gestion des ksour, circuits, guides et réservations (prompts 021 et 022).</p>
-  `,
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  templateUrl: './admin-espace.html',
+  styleUrl: './admin-espace.scss',
 })
-export class AdminEspace {}
+export class AdminEspace {
+  protected readonly onglets = [
+    { chemin: '/admin/ksour', libelle: 'Ksour' },
+    { chemin: '/admin/circuits', libelle: 'Circuits' },
+    { chemin: '/admin/guides', libelle: 'Guides' },
+  ];
+}
