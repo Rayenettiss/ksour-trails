@@ -55,7 +55,7 @@
         (valeurChange)="changerPlaces($event)"
         (quitte)="form.controls.nbPersonnes.markAsTouched()"
       />
-      @if (form.controls.nbPersonnes.errors && (form.controls.nbPersonnes.touched || form.controls.nbPersonnes.dirty)) {
+      @if (form.controls.nbPersonnes.errors && (form.controls.nbPersonnes.touched || form.controls.nbPersonnes.dirty || restantes() === 0)) {
         <p class="erreur" role="alert">
           @if (form.controls.nbPersonnes.errors['capacite']; as capacite) {
             @if (capacite.restantes === 0) {
