@@ -1,0 +1,22 @@
+h2 {
+  color: #7a3e1d;
+}
+
+.erreur {
+  color: #a11d1d;
+}
+
+.principal {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: #7a3e1d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid #ffd479;
+    outline-offset: 2px;
+  }
+}

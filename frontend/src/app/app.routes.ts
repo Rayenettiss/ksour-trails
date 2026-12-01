@@ -18,6 +18,18 @@ export const routes: Routes = [
   { path: 'mes-reservations', title: 'Mes réservations - Ksour Trails', canActivate: [authGuard, roleGuard('voyageur', 'guide', 'admin')], loadComponent: () => import('./pages/mes-reservations/mes-reservations').then((m) => m.MesReservations) },
   { path: 'guide', pathMatch: 'full', redirectTo: 'guide/departs' },
   { path: 'guide/departs', title: 'Espace guide - Ksour Trails', canActivate: [authGuard, roleGuard('guide', 'admin')], loadComponent: () => import('./pages/guide-espace/guide-espace').then((m) => m.GuideEspace) },
-  { path: 'admin', title: 'Administration - Ksour Trails', canActivate: [authGuard, roleGuard('admin')], loadComponent: () => import('./pages/admin-espace/admin-espace').then((m) => m.AdminEspace) },
+  {
+    path: 'admin',
+    title: 'Administration - Ksour Trails',
+    canActivate: [authGuard, roleGuard('admin')],
+    loadComponent: () => import('./pages/admin-espace/admin-espace').then((m) => m.AdminEspace),
+    // Routes enfants : les guards du parent s'appliquent aussi à elles.
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'ksour' },
+      { path: 'ksour', title: 'Admin ksour - Ksour Trails', loadComponent: () => import('./pages/admin-ksour/admin-ksour').then((m) => m.AdminKsour) },
+      { path: 'circuits', title: 'Admin circuits - Ksour Trails', loadComponent: () => import('./pages/admin-circuits/admin-circuits').then((m) => m.AdminCircuits) },
+      { path: 'guides', title: 'Admin guides - Ksour Trails', loadComponent: () => import('./pages/admin-guides/admin-guides').then((m) => m.AdminGuides) },
+    ],
+  },
   { path: '**', title: 'Page introuvable - Ksour Trails', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
 ];

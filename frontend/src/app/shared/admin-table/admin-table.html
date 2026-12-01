@@ -1,0 +1,41 @@
+<table>
+  <caption>{{ legende }}</caption>
+  <thead>
+    <tr>
+      @for (c of colonnes; track c.cle) {
+        <th scope="col">{{ c.libelle }}</th>
+      }
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (l of lignes; track l.id) {
+      <tr [class.modifie]="modifieId === l.id">
+        @for (c of colonnes; track c.cle) {
+          <td>{{ l.cellules[c.cle] }}</td>
+        }
+        <td class="actions">
+          <button type="button" class="secondaire" [attr.aria-label]="'Modifier ' + l.nom" (click)="modifier.emit(l.id)">Modifier</button>
+          <button type="button" class="danger" [attr.aria-label]="'Supprimer ' + l.nom" (click)="demanderSuppression.emit(l.id)">Supprimer</button>
+        </td>
+      </tr>
+      @if (confirmationId === l.id) {
+        <tr>
+          <td [attr.colspan]="colonnes.length + 1">
+            <app-confirmation-suppression
+              [question]="question"
+              [envoi]="envoiSuppression"
+              (confirmer)="confirmerSuppression.emit(l.id)"
+              (annuler)="annulerSuppression.emit()"
+            />
+          </td>
+        </tr>
+      }
+      @if (erreur?.id === l.id) {
+        <tr>
+          <td [attr.colspan]="colonnes.length + 1"><p class="erreur" role="alert">{{ erreur?.texte }}</p></td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

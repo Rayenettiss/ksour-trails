@@ -1,0 +1,9 @@
+<h1>Administration</h1>
+<nav aria-label="Administration">
+  <ul>
+    @for (o of onglets; track o.chemin) {
+      <li><a [routerLink]="o.chemin" routerLinkActive="actif" ariaCurrentWhenActive="page">{{ o.libelle }}</a></li>
+    }
+  </ul>
+</nav>
+<router-outlet />

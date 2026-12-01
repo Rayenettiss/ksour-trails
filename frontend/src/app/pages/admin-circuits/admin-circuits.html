@@ -1,0 +1,37 @@
+<h2>Circuits</h2>
+
+@if (chargement()) {
+  <p role="status">Chargement des circuits...</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger les circuits. Vérifiez que l'API est démarrée.</p>
+  <button type="button" class="principal" (click)="charger(true)">Réessayer</button>
+} @else {
+  <app-circuit-form
+    [ksourDisponibles]="ksour()"
+    [circuit]="enModification()"
+    [envoi]="envoiForm()"
+    [erreurServeur]="erreurForm()"
+    [reinit]="reinitForm()"
+    (enregistrer)="enregistrer($event)"
+    (annuler)="abandonnerModification()"
+  />
+
+  @if (circuits().length === 0) {
+    <p>Aucun circuit pour le moment. Créez-en un avec le formulaire ci-dessus.</p>
+  } @else {
+    <app-admin-table
+      legende="Liste des circuits"
+      [colonnes]="colonnes"
+      [lignes]="lignes()"
+      [modifieId]="enModification()?.id ?? null"
+      [confirmationId]="suppressionId()"
+      question="Supprimer ce circuit ? Ses départs et leurs réservations seront aussi supprimés."
+      [envoiSuppression]="envoiSuppression()"
+      [erreur]="erreurSuppression()"
+      (modifier)="modifier($event)"
+      (demanderSuppression)="demanderSuppression($event)"
+      (confirmerSuppression)="supprimer($event)"
+      (annulerSuppression)="abandonnerSuppression()"
+    />
+  }
+}
