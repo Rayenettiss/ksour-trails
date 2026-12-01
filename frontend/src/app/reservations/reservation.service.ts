@@ -30,4 +30,9 @@ export class ReservationService {
   modifier(id: number, modification: ReservationModification): Observable<Reservation> {
     return this.http.put<Reservation>(`${this.url}/${id}`, modification);
   }
+
+  // Annulation : réservée au voyageur propriétaire (ou à l'admin). L'API refuse avec 409 à moins de 24h du départ.
+  annuler(id: number): Observable<Reservation> {
+    return this.http.patch<Reservation>(`${this.url}/${id}/annuler`, {});
+  }
 }
