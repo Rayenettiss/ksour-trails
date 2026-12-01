@@ -1,0 +1,62 @@
+<form [formGroup]="form" (ngSubmit)="soumettre()" novalidate [attr.aria-label]="ksar ? 'Modifier le ksar' : 'Nouveau ksar'">
+  <h2>{{ ksar ? 'Modifier le ksar' : 'Nouveau ksar' }}</h2>
+
+  <div class="champ">
+    <label for="ksar-nom">Nom</label>
+    <input id="ksar-nom" type="text" formControlName="nom" [attr.aria-invalid]="form.controls.nom.invalid && form.controls.nom.touched" />
+    @if (form.controls.nom.invalid && form.controls.nom.touched) {
+      <p class="erreur" role="alert">Le nom est obligatoire (2 caractères minimum).</p>
+    }
+  </div>
+
+  <div class="ligne">
+    <div class="champ">
+      <label for="ksar-ville">Ville</label>
+      <input id="ksar-ville" type="text" formControlName="ville" />
+    </div>
+    <div class="champ">
+      <label for="ksar-periode">Période</label>
+      <input id="ksar-periode" type="text" formControlName="periode" />
+    </div>
+  </div>
+
+  <div class="champ">
+    <label for="ksar-description">Description</label>
+    <textarea id="ksar-description" rows="3" formControlName="description"></textarea>
+  </div>
+
+  <div class="champ">
+    <label for="ksar-photo">Adresse de la photo</label>
+    <input id="ksar-photo" type="url" formControlName="photo_url" />
+  </div>
+
+  <div class="ligne">
+    <div class="champ">
+      <label for="ksar-latitude">Latitude (-90 à 90)</label>
+      <input id="ksar-latitude" type="number" step="any" formControlName="latitude" [attr.aria-invalid]="form.controls.latitude.invalid" />
+      @if (form.controls.latitude.invalid) {
+        <p class="erreur" role="alert">La latitude doit être comprise entre -90 et 90.</p>
+      }
+    </div>
+    <div class="champ">
+      <label for="ksar-longitude">Longitude (-180 à 180)</label>
+      <input id="ksar-longitude" type="number" step="any" formControlName="longitude" [attr.aria-invalid]="form.controls.longitude.invalid" />
+      @if (form.controls.longitude.invalid) {
+        <p class="erreur" role="alert">La longitude doit être comprise entre -180 et 180.</p>
+      }
+    </div>
+  </div>
+
+  @if (erreurServeur) {
+    <p class="erreur serveur" role="alert">{{ erreurServeur }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" class="principal" [disabled]="form.invalid || envoi">
+      {{ envoi ? 'Enregistrement…' : ksar ? 'Enregistrer les modifications' : 'Créer le ksar' }}
+    </button>
+    @if (ksar) {
+      <button type="button" class="secondaire" [disabled]="envoi" (click)="annuler.emit()">Annuler la modification</button>
+    }
+  </div>
+</form>
