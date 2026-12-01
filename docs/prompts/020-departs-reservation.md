@@ -38,5 +38,7 @@ Non vérifié : le chemin 409 côté serveur après un conflit réel entre deux 
 - Le type `Depart` a changé de fichier : deux imports mis à jour (`circuit.service.ts`, `circuit-detail.ts`).
 - Backend non modifié.
 
+- Verdict du reviewer (agent en lecture seule) : prêt, aucun point bloquant. `ng build` relancé par lui ; Playwright non relancé. Remarques mineures : `soumettre()` sans `takeUntilDestroyed` (appel court), `Number('abc')` géré indirectement par les validateurs, `dateDepart` non saisi (choix assumé). Cette PR dépend des PR #50 et #51 (prompts 018 et 019), à fusionner d'abord.
+
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
