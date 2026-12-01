@@ -1,0 +1,86 @@
+<form [formGroup]="form" (ngSubmit)="soumettre()" novalidate [attr.aria-label]="circuit ? 'Modifier le circuit' : 'Nouveau circuit'">
+  <h2>{{ circuit ? 'Modifier le circuit' : 'Nouveau circuit' }}</h2>
+
+  <div class="champ">
+    <label for="circuit-titre">Titre</label>
+    <input id="circuit-titre" type="text" formControlName="titre" [attr.aria-invalid]="form.controls.titre.invalid && form.controls.titre.touched" />
+    @if (form.controls.titre.invalid && form.controls.titre.touched) {
+      <p class="erreur" role="alert">Le titre est obligatoire (2 caractères minimum).</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="circuit-description">Description</label>
+    <textarea id="circuit-description" rows="3" formControlName="description"></textarea>
+  </div>
+
+  <div class="ligne">
+    <div class="champ">
+      <label for="circuit-difficulte">Difficulté</label>
+      <select id="circuit-difficulte" formControlName="difficulte">
+        @for (d of difficultes; track d.valeur) {
+          <option [value]="d.valeur">{{ d.libelle }}</option>
+        }
+      </select>
+    </div>
+    <div class="champ">
+      <label for="circuit-prix">Prix par personne (TND)</label>
+      <input id="circuit-prix" type="number" min="0" step="any" formControlName="prix_par_personne" [attr.aria-invalid]="form.controls.prix_par_personne.invalid" />
+      @if (form.controls.prix_par_personne.invalid) {
+        <p class="erreur" role="alert">Le prix doit être un nombre positif ou nul.</p>
+      }
+    </div>
+    <div class="champ">
+      <label for="circuit-duree">Durée (minutes)</label>
+      <input id="circuit-duree" type="number" min="1" step="1" formControlName="duree_minutes" [attr.aria-invalid]="form.controls.duree_minutes.invalid" />
+      @if (form.controls.duree_minutes.invalid) {
+        <p class="erreur" role="alert">La durée doit être un nombre entier de minutes, au moins 1.</p>
+      }
+    </div>
+    <div class="champ">
+      <label for="circuit-distance">Distance (km)</label>
+      <input id="circuit-distance" type="number" min="0" step="any" formControlName="distance_km" [attr.aria-invalid]="form.controls.distance_km.invalid" />
+      @if (form.controls.distance_km.invalid) {
+        <p class="erreur" role="alert">La distance doit être un nombre positif ou nul.</p>
+      }
+    </div>
+  </div>
+
+  <div class="etapes">
+    <app-steps-picker [ksour]="ksourDisponibles" [selectionnes]="form.controls.ksour.value" (basculer)="basculer($event)" />
+
+    <section aria-labelledby="circuit-etapes-titre">
+      <h3 id="circuit-etapes-titre">Étapes, dans l'ordre de visite</h3>
+      @if (etapes.length === 0) {
+        <p>Aucun ksar choisi.</p>
+      } @else {
+        <ol class="parcours">
+          @for (k of etapes; track k.id; let premier = $first; let dernier = $last) {
+            <li>
+              <span class="nom">{{ k.nom }}</span>
+              <button type="button" class="secondaire" (click)="deplacer(k.id, -1)" [disabled]="premier" [attr.aria-label]="'Monter ' + k.nom">Monter</button>
+              <button type="button" class="secondaire" (click)="deplacer(k.id, 1)" [disabled]="dernier" [attr.aria-label]="'Descendre ' + k.nom">Descendre</button>
+              <button type="button" class="secondaire" (click)="retirer(k.id)" [attr.aria-label]="'Retirer ' + k.nom">Retirer</button>
+            </li>
+          }
+        </ol>
+      }
+      @if (erreurEtapes; as message) {
+        <p class="erreur" role="alert" data-testid="erreur-etapes">{{ message }}</p>
+      }
+    </section>
+  </div>
+
+  @if (erreurServeur) {
+    <p class="erreur serveur" role="alert">{{ erreurServeur }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" class="principal" [disabled]="form.invalid || envoi">
+      {{ envoi ? 'Enregistrement…' : circuit ? 'Enregistrer les modifications' : 'Créer le circuit' }}
+    </button>
+    @if (circuit) {
+      <button type="button" class="secondaire" [disabled]="envoi" (click)="annuler.emit()">Annuler la modification</button>
+    }
+  </div>
+</form>
