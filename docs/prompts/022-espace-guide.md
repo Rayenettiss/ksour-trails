@@ -39,5 +39,7 @@ Non vérifié : refus d'une réservation déjà confirmée par l'interface (bout
 - Pas de `window.confirm` : confirmation de suppression dans la carte.
 - Pas de modification du backend.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun bloquant. `ng build` relancé par lui, Playwright non relancé. Remarques : un admin ayant aussi un profil guide ne voit que ses départs ; un guide désactivé voit « sans profil » (GET /guides ne liste que les actifs) ; pas de tests unitaires du validateur (prompt 024). Dépend des PR #50 à #53, à fusionner d'abord.
+
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
