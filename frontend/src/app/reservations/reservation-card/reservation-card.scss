@@ -1,0 +1,113 @@
+.carte {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid #e3d5c0;
+  border-radius: 8px;
+
+  &.annulee,
+  &.refusee {
+    background: #f3eee6;
+  }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  color: #7a3e1d;
+  font-size: 1.15rem;
+}
+
+.statut {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid #6b5b4b;
+  border-radius: 999px;
+  color: #3d3228;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}
+
+.quand::first-letter {
+  text-transform: uppercase;
+}
+
+.erreur {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  color: #a11d1d;
+  border: 1px solid #a11d1d;
+  border-radius: 4px;
+}
+
+.aide {
+  margin: 0.5rem 0 0;
+  color: #5a4d40;
+  font-size: 0.9rem;
+}
+
+.confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: #fff3d6;
+  border-left: 4px solid #c77700;
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+    color: #6b3a00;
+  }
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+
+  &.danger {
+    background: #a11d1d;
+    color: #fff;
+  }
+
+  &.secondaire {
+    background: #fff;
+    color: #3d3228;
+    border: 1px solid #6b5b4b;
+  }
+
+  &:disabled {
+    background: #6f6359;
+    color: #fff;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffd479;
+    outline-offset: 2px;
+  }
+}

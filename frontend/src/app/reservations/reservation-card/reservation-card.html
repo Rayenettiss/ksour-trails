@@ -1,0 +1,44 @@
+<article [class]="'carte ' + reservation.statut" [attr.aria-labelledby]="'res-titre-' + reservation.id">
+  <header>
+    <h2 [id]="'res-titre-' + reservation.id">{{ reservation.circuit_titre }}</h2>
+    <span class="statut">{{ libelles[reservation.statut] }}</span>
+  </header>
+
+  <dl>
+    <dt>Départ</dt>
+    <dd class="quand">{{ reservation.depart_date_heure | date: "EEEE d MMMM y 'à' HH'h'mm" }}</dd>
+    <dt>Personnes</dt>
+    <dd>{{ reservation.nb_personnes }}</dd>
+    @if (depart) {
+      <dt>Places restantes</dt>
+      <dd class="places">{{ depart.places_restantes }} sur {{ depart.places_max }}</dd>
+    }
+    @if (reservation.remarque) {
+      <dt>Remarque</dt>
+      <dd>{{ reservation.remarque }}</dd>
+    }
+  </dl>
+
+  @if (erreur) {
+    <p class="erreur" role="alert">{{ erreur }}</p>
+  }
+
+  @if (estActive) {
+    @if (enConfirmation) {
+      <div class="confirmation" role="alertdialog" [attr.aria-label]="'Confirmer l\'annulation de ' + reservation.circuit_titre">
+        <p>Annuler cette réservation ? Les places seront libérées.</p>
+        <button type="button" class="danger" [disabled]="envoi" (click)="confirmerAnnulation.emit(reservation.id)">
+          {{ envoi ? 'Annulation…' : 'Oui, annuler' }}
+        </button>
+        <button type="button" class="secondaire" [disabled]="envoi" (click)="abandonner.emit()">Non, la garder</button>
+      </div>
+    } @else {
+      <button type="button" class="danger" [disabled]="!annulable" (click)="demanderAnnulation.emit(reservation.id)">
+        Annuler la réservation
+      </button>
+      @if (!annulable) {
+        <p class="aide">Annulation impossible à moins de 24h du départ.</p>
+      }
+    }
+  }
+</article>
