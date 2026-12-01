@@ -7,10 +7,20 @@
         <a [routerLink]="lien.chemin" routerLinkActive="actif">{{ lien.libelle }}</a>
       </li>
     }
+    @for (lien of liensSession(); track lien.chemin) {
+      <li>
+        <a [routerLink]="lien.chemin" routerLinkActive="actif">{{ lien.libelle }}</a>
+      </li>
+    }
   </ul>
 
   <div class="compte">
-    <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
-    <a routerLink="/inscription" routerLinkActive="actif">Inscription</a>
+    @if (auth.utilisateur(); as utilisateur) {
+      <span class="session" data-testid="session">{{ utilisateur.nom }} ({{ utilisateur.role }})</span>
+      <button type="button" (click)="deconnecter()">Déconnexion</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
+      <a routerLink="/inscription" routerLinkActive="actif">Inscription</a>
+    }
   </div>
 </nav>

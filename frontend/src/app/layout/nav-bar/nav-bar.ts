@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../auth/auth.service';
 
-// Barre de navigation commune. Les liens selon le rôle (guide, admin)
-// et le bouton de déconnexion seront ajoutés avec la session (prompt 018).
+// Barre de navigation commune : liens publics, puis liens et bouton selon la session (signaux de AuthService).
 @Component({
   selector: 'app-nav-bar',
   imports: [RouterLink, RouterLinkActive],
@@ -16,6 +16,23 @@ export class NavBar {
     { chemin: '/circuits', libelle: 'Circuits' },
     { chemin: '/constructeur', libelle: 'Constructeur' },
     { chemin: '/guides', libelle: 'Guides' },
-    { chemin: '/mes-reservations', libelle: 'Mes réservations' },
   ];
+
+  protected readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  // computed : la liste se recalcule seule quand la session change. Pas de rôle en dur dans le gabarit.
+  protected readonly liensSession = computed(() => {
+    const role = this.auth.role();
+    if (role === null) return [];
+    const liens = [{ chemin: '/mes-reservations', libelle: 'Mes réservations' }];
+    if (role === 'guide') liens.push({ chemin: '/guide', libelle: 'Espace guide' });
+    if (role === 'admin') liens.push({ chemin: '/admin', libelle: 'Administration' });
+    return liens;
+  });
+
+  protected deconnecter(): void {
+    this.auth.deconnexion();
+    this.router.navigateByUrl('/');
+  }
 }
