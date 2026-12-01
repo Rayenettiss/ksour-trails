@@ -15,8 +15,8 @@
   </ul>
 
   <div class="compte">
-    @if (auth.utilisateur(); as utilisateur) {
-      <span class="session" data-testid="session">{{ utilisateur.nom }} ({{ utilisateur.role }})</span>
+    @if (auth.estConnecte()) {
+      <span class="session" data-testid="session">{{ auth.utilisateur()?.nom }} ({{ auth.role() }})</span>
       <button type="button" (click)="deconnecter()">Déconnexion</button>
     } @else {
       <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>

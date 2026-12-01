@@ -3,3 +3,32 @@ main {
   margin: 0 auto;
   padding: 1.5rem;
 }
+
+.message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 64rem;
+  margin: 1rem auto 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #1d4ed8;
+  border-radius: 0.5rem;
+  background: #eff6ff;
+  color: #1e3a8a;
+
+  &.erreur {
+    border-color: #b91c1c;
+    background: #fef2f2;
+    color: #7f1d1d;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
