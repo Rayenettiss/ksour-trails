@@ -4,8 +4,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, of, switchMap, tap } from 'rxjs';
-import { Circuit, Depart, Etape } from '../../circuits/circuit.model';
+import { Circuit, Etape } from '../../circuits/circuit.model';
 import { CircuitService } from '../../circuits/circuit.service';
+import { Depart } from '../../departs/depart.model';
 import { DureePipe } from '../../shared/pipes/duree.pipe';
 import { PrixTndPipe } from '../../shared/pipes/prix-tnd.pipe';
 

@@ -1,4 +1,11 @@
 <app-nav-bar />
+@if (messages.message(); as message) {
+  <!-- role="alert" annonce l'erreur tout de suite aux lecteurs d'écran ; "status" pour une simple information -->
+  <div class="message" [class.erreur]="message.type === 'erreur'" [attr.role]="message.type === 'erreur' ? 'alert' : 'status'" data-testid="message">
+    <span>{{ message.texte }}</span>
+    <button type="button" (click)="messages.fermer()" aria-label="Fermer le message">×</button>
+  </div>
+}
 <main>
   <router-outlet />
 </main>

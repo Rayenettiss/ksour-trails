@@ -37,21 +37,3 @@ export interface CircuitFiltres {
   difficulte?: Difficulte;
   duree_max?: number;
 }
-
-export type StatutDepart = 'ouvert' | 'complet' | 'annule';
-
-// Départ renvoyé par GET /circuits/:id/departs (schéma Depart de Swagger).
-export interface Depart {
-  id: number;
-  circuit_id: number;
-  circuit_titre: string;
-  duree_minutes: number;
-  guide_id: number;
-  guide_nom: string;
-  date_heure: string;
-  places_max: number;
-  places_restantes: number;
-  statut: StatutDepart;
-  cree_le: string;
-  avertissement: string | null;
-}

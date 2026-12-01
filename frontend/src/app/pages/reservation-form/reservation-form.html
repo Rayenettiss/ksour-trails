@@ -1,0 +1,89 @@
+<p><a routerLink="/circuits">&larr; Retour aux circuits</a></p>
+
+@if (chargement()) {
+  <p role="status">Chargement du départ...</p>
+} @else if (introuvable()) {
+  <h1>Départ introuvable</h1>
+  <p role="alert">Ce départ n'existe pas ou a été supprimé.</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger le départ. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+} @else if (depart(); as d) {
+  <h1>Réserver un départ</h1>
+
+  <section class="resume" aria-labelledby="titre-depart">
+    <h2 id="titre-depart">{{ d.circuit_titre }}</h2>
+    <dl>
+      <dt>Date</dt>
+      <dd class="quand">{{ d.date_heure | date: "EEEE d MMMM y 'à' HH'h'mm" }}</dd>
+      <dt>Durée</dt>
+      <dd>{{ d.duree_minutes | duree }}</dd>
+      <dt>Guide</dt>
+      <dd>{{ d.guide_nom }}</dd>
+      <dt>Places</dt>
+      <dd>
+        @if (annule()) {
+          Départ annulé
+        } @else if (d.places_restantes === 0) {
+          Complet
+        } @else {
+          {{ d.places_restantes }} place{{ d.places_restantes > 1 ? 's' : '' }} restante{{ d.places_restantes > 1 ? 's' : '' }} sur {{ d.places_max }}
+        }
+      </dd>
+    </dl>
+    @if (d.avertissement) {
+      <p class="avertissement" role="note">{{ d.avertissement }}</p>
+    }
+  </section>
+
+  @if (!peutReserver()) {
+    <p class="erreur serveur" role="alert">Seul un compte voyageur peut réserver un départ. Connectez-vous avec un compte voyageur.</p>
+  }
+  @if (annule()) {
+    <p class="erreur serveur" role="alert">Ce départ est annulé : la réservation n'est plus possible.</p>
+  }
+  @if (form.controls.dateDepart.errors?.['datePassee']) {
+    <p class="erreur serveur" role="alert">Ce départ a déjà eu lieu : impossible de réserver à une date passée.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+    <div class="champ">
+      <label for="nb-personnes">Nombre de personnes</label>
+      <app-places-selector
+        idChamp="nb-personnes"
+        [valeur]="nbPersonnes()"
+        [max]="restantes()"
+        (valeurChange)="changerPlaces($event)"
+        (quitte)="form.controls.nbPersonnes.markAsTouched()"
+      />
+      @if (form.controls.nbPersonnes.errors && (form.controls.nbPersonnes.touched || form.controls.nbPersonnes.dirty || restantes() === 0)) {
+        <p class="erreur" role="alert">
+          @if (form.controls.nbPersonnes.errors['capacite']; as capacite) {
+            @if (capacite.restantes === 0) {
+              Ce départ est complet.
+            } @else {
+              Il ne reste que {{ capacite.restantes }} place{{ capacite.restantes > 1 ? 's' : '' }} : réduisez le nombre de personnes.
+            }
+          } @else {
+            Indiquez un nombre entier de personnes, d'au moins 1.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="remarque">Remarque (facultatif)</label>
+      <textarea id="remarque" rows="3" formControlName="remarque"></textarea>
+      @if (form.controls.remarque.errors?.['maxlength']) {
+        <p class="erreur" role="alert">La remarque ne doit pas dépasser 500 caractères.</p>
+      }
+    </div>
+
+    @if (erreurServeur()) {
+      <p class="erreur serveur" role="alert">{{ erreurServeur() }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid || envoi() || !peutReserver() || annule()">
+      {{ envoi() ? 'Envoi en cours…' : 'Réserver' }}
+    </button>
+  </form>
+}

@@ -1,0 +1,14 @@
+<div class="places" role="group" aria-label="Nombre de personnes">
+  <button type="button" (click)="changer(valeur() - 1)" [disabled]="valeur() <= 1" aria-label="Retirer une personne">−</button>
+  <input
+    [id]="idChamp()"
+    type="number"
+    min="1"
+    step="1"
+    inputmode="numeric"
+    [value]="valeur()"
+    (input)="saisie($event)"
+    (blur)="quitte.emit()"
+  />
+  <button type="button" (click)="changer(valeur() + 1)" [disabled]="valeur() >= max()" aria-label="Ajouter une personne">+</button>
+</div>
