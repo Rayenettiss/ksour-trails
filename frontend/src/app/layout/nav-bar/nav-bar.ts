@@ -26,7 +26,7 @@ export class NavBar {
     const role = this.auth.role();
     if (role === null) return [];
     const liens = [{ chemin: '/mes-reservations', libelle: 'Mes réservations' }];
-    if (role === 'guide') liens.push({ chemin: '/guide', libelle: 'Espace guide' });
+    if (role === 'guide' || role === 'admin') liens.push({ chemin: '/guide/departs', libelle: 'Espace guide' });
     if (role === 'admin') liens.push({ chemin: '/admin', libelle: 'Administration' });
     return liens;
   });

@@ -1,0 +1,54 @@
+<form [formGroup]="form" (ngSubmit)="soumettre()" novalidate [attr.aria-label]="depart ? 'Modifier le départ' : 'Nouveau départ'">
+  <h2>{{ depart ? 'Modifier le départ' : 'Nouveau départ' }}</h2>
+
+  <div class="champ">
+    <label for="depart-circuit">Circuit</label>
+    <select id="depart-circuit" formControlName="circuit_id" [attr.aria-invalid]="form.controls.circuit_id.invalid && form.controls.circuit_id.touched">
+      <option [ngValue]="0" disabled>Choisir un circuit</option>
+      @for (c of circuits; track c.id) {
+        <option [ngValue]="c.id">{{ c.titre }} ({{ c.duree_minutes }} min)</option>
+      }
+    </select>
+    @if (form.controls.circuit_id.invalid && form.controls.circuit_id.touched) {
+      <p class="erreur" role="alert">Choisissez un circuit.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="depart-date">Date et heure de départ</label>
+    <input id="depart-date" type="datetime-local" formControlName="date_heure" [attr.aria-invalid]="form.controls.date_heure.invalid || !!chevauchement" />
+    @if (form.controls.date_heure.errors?.['required'] && form.controls.date_heure.touched) {
+      <p class="erreur" role="alert">Indiquez la date et l'heure du départ.</p>
+    }
+    @if (form.controls.date_heure.errors?.['datePassee']) {
+      <p class="erreur" role="alert">Cette date est passée : choisissez un départ dans le futur.</p>
+    }
+    @if (chevauchement; as autre) {
+      <p class="erreur" role="alert">
+        Chevauche le départ du {{ autre.date_heure | date: "d MMMM y 'à' HH'h'mm" }} ({{ autre.circuit_titre }}). Un guide ne peut pas
+        avoir deux départs en même temps.
+      </p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="depart-places">Places maximum</label>
+    <input id="depart-places" type="number" min="1" step="1" formControlName="places_max" [attr.aria-invalid]="form.controls.places_max.invalid" />
+    @if (form.controls.places_max.invalid && form.controls.places_max.touched) {
+      <p class="erreur" role="alert">Indiquez un nombre entier de places, au moins 1.</p>
+    }
+  </div>
+
+  @if (erreurServeur) {
+    <p class="erreur serveur" role="alert">{{ erreurServeur }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" class="principal" [disabled]="form.invalid || envoi">
+      {{ envoi ? 'Enregistrement…' : depart ? 'Enregistrer les modifications' : 'Créer le départ' }}
+    </button>
+    @if (depart) {
+      <button type="button" class="secondaire" [disabled]="envoi" (click)="annuler.emit()">Annuler la modification</button>
+    }
+  </div>
+</form>

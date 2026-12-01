@@ -1,0 +1,33 @@
+@if (reservations.length === 0) {
+  <p class="vide">Aucun voyageur n'a encore réservé ce départ.</p>
+} @else {
+  <ul>
+    @for (r of reservations; track r.id) {
+      <li [class]="r.statut">
+        <div class="infos">
+          <strong>{{ r.voyageur_nom }}</strong>
+          <span>{{ r.nb_personnes }} {{ r.nb_personnes > 1 ? 'personnes' : 'personne' }}</span>
+          <span class="statut">{{ libelles[r.statut] }}</span>
+          @if (r.remarque) {
+            <span class="remarque">Remarque : {{ r.remarque }}</span>
+          }
+        </div>
+        @if (r.statut === 'en_attente' || r.statut === 'confirmee') {
+          <div class="actions">
+            @if (r.statut === 'en_attente') {
+              <button type="button" class="principal" [disabled]="envoiId !== null" (click)="changer.emit({ id: r.id, statut: 'confirmee' })">
+                Confirmer
+              </button>
+            }
+            <button type="button" class="danger" [disabled]="envoiId !== null" (click)="changer.emit({ id: r.id, statut: 'refusee' })">
+              Refuser
+            </button>
+          </div>
+        }
+        @if (erreurId === r.id && erreur) {
+          <p class="erreur" role="alert">{{ erreur }}</p>
+        }
+      </li>
+    }
+  </ul>
+}
