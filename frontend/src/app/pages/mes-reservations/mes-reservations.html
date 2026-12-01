@@ -1,0 +1,25 @@
+<h1>Mes réservations</h1>
+
+@if (chargement()) {
+  <p role="status">Chargement de vos réservations...</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger vos réservations. Vérifiez que l'API est démarrée.</p>
+  <button type="button" class="reessayer" (click)="recharger()">Réessayer</button>
+} @else if (reservations().length === 0) {
+  <p>Vous n'avez pas encore de réservation.</p>
+  <p><a routerLink="/circuits">Découvrir les circuits</a></p>
+} @else {
+  @for (r of reservations(); track r.id) {
+    <app-reservation-card
+      [reservation]="r"
+      [depart]="departDe(r)"
+      [annulable]="peutAnnuler() && annulable(r)"
+      [enConfirmation]="confirmationId() === r.id"
+      [envoi]="envoiId() === r.id"
+      [erreur]="erreurId() === r.id ? erreurServeur() : null"
+      (demanderAnnulation)="demander($event)"
+      (confirmerAnnulation)="confirmer($event)"
+      (abandonner)="abandonner()"
+    />
+  }
+}
