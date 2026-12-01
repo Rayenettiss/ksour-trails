@@ -1,0 +1,44 @@
+<form [formGroup]="form" (ngSubmit)="soumettre()" novalidate [attr.aria-label]="guide ? 'Modifier le guide' : 'Nouveau guide'">
+  <h2>{{ guide ? 'Modifier le guide' : 'Nouveau guide' }}</h2>
+
+  @if (guide) {
+    <p class="compte">Compte : {{ guide.nom }} ({{ guide.email }})</p>
+  } @else {
+    <div class="champ">
+      <label for="guide-compte">Numéro du compte utilisateur</label>
+      <input id="guide-compte" type="number" min="1" step="1" formControlName="utilisateur_id" aria-describedby="guide-compte-aide" [attr.aria-invalid]="form.controls.utilisateur_id.invalid && form.controls.utilisateur_id.touched" />
+      <small id="guide-compte-aide">Le compte doit déjà exister (inscription). Son numéro est l'identifiant renvoyé par l'API à l'inscription.</small>
+      @if (form.controls.utilisateur_id.invalid && form.controls.utilisateur_id.touched) {
+        <p class="erreur" role="alert">Indiquez le numéro d'un compte existant (entier, au moins 1).</p>
+      }
+    </div>
+  }
+
+  <div class="champ">
+    <label for="guide-bio">Présentation</label>
+    <textarea id="guide-bio" rows="3" formControlName="bio"></textarea>
+  </div>
+
+  <div class="champ">
+    <label for="guide-langues">Langues (séparées par des virgules)</label>
+    <input id="guide-langues" type="text" formControlName="langues" placeholder="français, arabe, anglais" />
+  </div>
+
+  <label class="case" for="guide-actif">
+    <input id="guide-actif" type="checkbox" formControlName="actif" />
+    Guide actif (visible dans la liste publique et utilisable pour créer des départs)
+  </label>
+
+  @if (erreurServeur) {
+    <p class="erreur serveur" role="alert">{{ erreurServeur }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" class="principal" [disabled]="form.invalid || envoi">
+      {{ envoi ? 'Enregistrement…' : guide ? 'Enregistrer les modifications' : 'Créer le guide' }}
+    </button>
+    @if (guide) {
+      <button type="button" class="secondaire" [disabled]="envoi" (click)="annuler.emit()">Annuler la modification</button>
+    }
+  </div>
+</form>
