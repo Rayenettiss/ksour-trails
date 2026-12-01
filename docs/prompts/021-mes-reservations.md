@@ -35,5 +35,7 @@ Non vérifié : annulation par un admin (l'API l'autorise même à moins de 24h,
 - Les dates s'affichent dans le fuseau du navigateur (Tunis dans le cas normal).
 - Backend non modifié.
 
+- Verdict du reviewer (agent en lecture seule) : prêt à fusionner, aucun point bloquant. `ng build` relancé par lui ; Playwright non relancé. Remarque : un admin voit le bouton grisé à moins de 24h alors que l'API l'autorise (périmètre voyageur). Cette PR dépend des PR #50, #51 et #52 (prompts 018, 019, 020), à fusionner d'abord.
+
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
