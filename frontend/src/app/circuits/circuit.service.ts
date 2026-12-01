@@ -2,7 +2,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Circuit, CircuitFiltres, CircuitInput, Depart } from './circuit.model';
+import { Depart } from '../departs/depart.model';
+import { Circuit, CircuitFiltres, CircuitInput } from './circuit.model';
 
 // Seul endroit qui parle HTTP pour les circuits : les composants appellent ce service.
 @Injectable({ providedIn: 'root' })
