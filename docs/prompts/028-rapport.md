@@ -46,7 +46,7 @@ Nettoyage : base jetable arrêtée et supprimée, serveurs arrêtés, aucun `.en
 - Aucune directive personnalisée dans le projet : le rapport le dit (directives intégrées seulement) au lieu d'en inventer une.
 - Les captures 16 à 18 montrent quelques places déjà prises (créées pour la démonstration des erreurs) ; une note dans le rapport l'explique.
 - Les tests de routes HTTP n'existent pas (vérifiés à la main aux prompts 005 à 011) : indiqué dans « Tests et qualité ».
-- Verdict du reviewer : à compléter après la relecture.
+- Verdict du reviewer (lecture seule) : prêt à fusionner, aucun problème bloquant. Réserve : `docker compose up --build` n’a pas été exécuté (Docker Hub bloqué), à confirmer par Mohamed. Mineurs corrigés : numérotation Issues/PR du chapitre 7.
 
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.

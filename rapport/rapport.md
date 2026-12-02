@@ -432,7 +432,7 @@ Le frontend utilise Angular 22 avec des composants *standalone* (sans NgModule),
 Le suivi se fait avec le tableau GitHub Projects « Suivi du projet - Ksour Trails » (colonnes Backlog, À faire, En cours, En revue, Terminé), alimenté par les Issues et les Pull Requests.
 
 - Chaque prompt du plan a une Issue « Prompt NNN — Titre » (Issues #6 à #36 pour les prompts 001 à 031 ; l'Issue du présent prompt est la **#33**). Des Issues réservées à l'étudiant existent : #37 (maquettes) et #38 (compléter le journal).
-- Une branche par fonctionnalité (`feature/...`, `fix/...`), une Pull Request par prompt vers `main`, avec `Closes #N`. Les Pull Requests sont numérotées #1 à #59 (la #59, README, est ouverte à la date de rédaction) ; Mohamed les relit et les fusionne, les agents ne fusionnent jamais.
+- Une branche par fonctionnalité (`feature/...`, `fix/...`), une Pull Request par prompt vers `main`, avec `Closes #N`. Issues et Pull Requests partagent la numérotation (#1 à #59 ; la PR #59, README, est ouverte à la date de rédaction) ; Mohamed les relit et les fusionne, les agents ne fusionnent jamais.
 - Messages de commit au format `type(scope): résumé (prompt NNN)`, par petits commits.
 
 ## 7.2 Journal des prompts
