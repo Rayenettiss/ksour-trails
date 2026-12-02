@@ -29,6 +29,8 @@ Dockerfile multi-étapes (Node pour le build, Nginx pour servir, configuration d
 
 ## Difficultés et décisions
 
+- Verdict de l'agent reviewer : OK, aucun problème bloquant (relecture statique ; le démarrage Docker reste non vérifié, Docker Hub inaccessible depuis ce sandbox).
+
 - Registre Docker bloqué par le proxy : vérification des conteneurs impossible, signalée plutôt que supposée.
 - Version d'image Nginx fixée (`1.27-alpine`) plutôt que `nginx:alpine`, pour respecter la règle « pas de `latest` ».
 - Pas de proxy `/api` : un seul mécanisme (URL au build) pour rester simple.
