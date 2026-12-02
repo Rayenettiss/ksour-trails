@@ -29,5 +29,7 @@ Comptes de démonstration (valeurs de `.env.example`) : `admin@ksour.tn` / `admi
 - Les départs de démo ne sont créés que si la table `departs` est vide, pour ne pas en ajouter à chaque redémarrage ; les comptes voient leur mot de passe remis à la valeur du `.env`.
 - Les circuits sont reconnus par leur titre (pas de contrainte d'unicité en base).
 
+- Verdict du reviewer (lecture seule) : prêt à fusionner, aucun problème bloquant dans le code. Réserve importante : `docker compose up --build` n'a jamais tourné (registre Docker Hub bloqué), le critère « de bout en bout » n'est donc pas démontré. Mineur : le seed remet mot de passe et rôle des comptes de démo à chaque démarrage (`SEED_DEMO=false` pour désactiver) ; à mentionner dans le README (prompt 027).
+
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
