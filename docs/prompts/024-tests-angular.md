@@ -24,6 +24,8 @@ Vérifications réelles (Node 22, `npm ci` puis `npm install` pour les deux nouv
 Non vérifié : exécution depuis un clone propre sur une autre machine ; intégration dans Docker ; les autres composants et services n'ont pas de tests (hors périmètre).
 
 ## Difficultés et décisions
+
+- Verdict de l'agent reviewer : OK, aucun problème bloquant (23 tests relancés après `npm ci`).
 - **Le projet n'avait ni cible `test` ni runner installé.** Angular 22 utilise Vitest par défaut, pas Karma. J'ai donc suivi Vitest avec jsdom : pas de Chrome nécessaire, donc pas de lanceur sans sandbox à régler, rien de non portable dans le dépôt.
 - `npm i -D vitest@^4.0.8` a échoué avec une erreur interne de npm (`Cannot read properties of null (reading 'edgesOut')`, résolution des peer dependencies de la dernière version 4.1.x). Avec `~4.0.8` l'installation passe ; c'est la version choisie par Angular pour son runner.
 - Aucun test n'a été affaibli ; aucun bug de l'application n'a été révélé. Je n'ai pas fait échouer volontairement les tests pour contrôler qu'ils détectent une régression.
