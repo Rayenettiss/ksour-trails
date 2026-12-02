@@ -1,20 +1,14 @@
 sequenceDiagram
-  participant C as Composant Angular
-  participant S as Service (HttpClient)
+  participant C as Angular<br/>composant + service
   participant I as authInterceptor
-  participant A as API Express
-  participant M as authentifier + exigerRole
-  participant R as Route et règles métier
+  participant A as Express<br/>authentifier, exigerRole
+  participant R as Route + règles
   participant D as PostgreSQL
-  C->>S: reserver(depart, 2 personnes)
-  S->>I: POST /reservations
-  I->>I: ajoute Authorization: Bearer jeton
-  I->>A: requête HTTP
-  A->>M: vérifie le jeton et le rôle
-  M-->>A: 401 ou 403 si refusé
-  M->>R: req.utilisateur (id, role)
-  R->>D: requêtes SQL (places, statut du départ)
+  C->>I: POST /reservations (HttpClient)
+  I->>A: + Authorization: Bearer jeton
+  A-->>I: 401 jeton invalide, 403 mauvais rôle
+  A->>R: req.utilisateur (id, role)
+  R->>D: SQL paramétré (places, statut)
   D-->>R: lignes
   R-->>I: 201, 400 ou 409 + message JSON
-  I-->>S: réponse (ou erreur traitée : 401, 403, 5xx)
-  S-->>C: Observable, le composant affiche le résultat
+  I-->>C: réponse (401, 403, 5xx traités ici)
