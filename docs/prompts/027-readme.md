@@ -32,7 +32,7 @@ Exécuté, sans Docker :
 - Le build Angular servi par `python -m http.server` n'a pas de repli `index.html` : serveur statique Node minimal (hors dépôt) pour les routes profondes.
 - La reservation faite pendant la prise de captures (voyageur, départ J+7) apparaît dans les captures 11 et 12 ; la base a été supprimée ensuite, le seed de démo reste inchangé.
 - Aucune image externe dans l'application : la section « Sources » des images le dit, sans inventer d'auteur.
-- Verdict du reviewer : à compléter après la relecture.
+- Verdict du reviewer (lecture seule) : prêt à fusionner, aucun problème bloquant. Réserve : `docker compose up --build` n’a pas été exécuté (Docker Hub bloqué), à confirmer par Mohamed ; la voie sans Docker a été exécutée. Mineur : les nombres de tests (43 et 23) vieilliront ; la capture 12 montre une réservation créée pendant la prise de vue.
 
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
