@@ -1,32 +1,46 @@
+// Cartes à cocher en deux colonnes ; la carte cochée prend une bordure verte de 2 px.
 fieldset {
-  border: 1px solid #b9a283;
-  border-radius: 4px;
-  padding: 0.75rem 1rem;
-}
-
-legend {
-  font-weight: bold;
-  padding: 0 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 label {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0;
+  gap: 0.9rem;
+  min-height: 44px;
+  padding: 1rem;
+  border: 2px solid var(--bordure);
+  border-radius: 16px;
+  background: var(--blanc);
+  color: var(--encre);
   cursor: pointer;
-}
 
-input {
-  width: 1.2rem;
-  height: 1.2rem;
+  &.coche {
+    border-color: var(--palmier);
+  }
 
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--ocre);
     outline-offset: 2px;
   }
 }
 
+.texte {
+  display: flex;
+  flex-direction: column;
+}
+
+strong {
+  font: 700 1.1rem var(--police-titre);
+}
+
 small {
-  color: #5c4a35;
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+  font-weight: 400;
 }
