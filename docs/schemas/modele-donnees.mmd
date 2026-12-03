@@ -1,0 +1,47 @@
+erDiagram
+  utilisateurs ||--o| guides : "est un"
+  utilisateurs ||--o{ reservations : "réserve (voyageur_id)"
+  guides ||--o{ departs : "anime (guide_id)"
+  circuits ||--o{ departs : "est proposé (circuit_id)"
+  departs ||--o{ reservations : "reçoit (depart_id)"
+  circuits ||--|{ circuit_ksour : "étapes"
+  ksour ||--o{ circuit_ksour : "apparaît dans"
+  utilisateurs { int id PK
+    string nom
+    string email UK
+    string mot_de_passe
+    string role
+    string telephone }
+  guides { int id PK
+    int utilisateur_id FK
+    text bio
+    text_array langues
+    bool actif }
+  ksour { int id PK
+    string nom UK
+    text description
+    numeric latitude
+    numeric longitude
+    string periode
+    string ville }
+  circuits { int id PK
+    string titre
+    string difficulte
+    numeric prix_par_personne
+    int duree_minutes
+    numeric distance_km }
+  circuit_ksour { int circuit_id FK
+    int ksar_id FK
+    int ordre }
+  departs { int id PK
+    int circuit_id FK
+    int guide_id FK
+    timestamptz date_heure
+    int places_max
+    string statut }
+  reservations { int id PK
+    int depart_id FK
+    int voyageur_id FK
+    int nb_personnes
+    string statut
+    text remarque }

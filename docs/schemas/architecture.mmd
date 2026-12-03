@@ -1,0 +1,10 @@
+flowchart LR
+  nav["Navigateur"]
+  subgraph compose["docker compose"]
+    fe["frontend<br/>Nginx + Angular compilé<br/>port 4200 (80 dans le conteneur)"]
+    api["api<br/>Node.js 22 + Express 5<br/>port 5000"]
+    db[("db<br/>PostgreSQL 16<br/>port 5432, volume db_data")]
+  end
+  nav -- "1. charge l'application (HTML, JS)" --> fe
+  nav -- "2. appels HTTP JSON + jeton JWT" --> api
+  api -- "SQL (module pg)" --> db
