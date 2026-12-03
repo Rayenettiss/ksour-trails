@@ -1,0 +1,39 @@
+@if (mode() === 'hero') {
+  <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="1440" height="640" fill="#2b2a3a" />
+    <rect y="150" width="1440" height="120" fill="#5b3a3f" />
+    <rect y="270" width="1440" height="100" fill="#a5533a" />
+    <rect y="370" width="1440" height="80" fill="#d98b4a" />
+    <rect y="450" width="1440" height="190" fill="#efc27a" />
+    <circle cx="1120" cy="440" r="72" fill="#f6d79a" />
+    <path d="M0 520C300 450 520 500 760 470S1200 500 1440 460V640H0z" fill="#8a4b2f" />
+    <g fill="#3a2216">
+      <rect x="940" y="480" width="340" height="70" />
+      <rect x="970" y="440" width="90" height="40" />
+      <rect x="1080" y="416" width="110" height="64" />
+      <rect x="1110" y="380" width="50" height="36" />
+      <rect x="1200" y="446" width="64" height="34" />
+    </g>
+    <g fill="#efc27a">
+      <path d="M990 520v-16a9 9 0 0 1 18 0v16z" />
+      <path d="M1030 520v-16a9 9 0 0 1 18 0v16z" />
+      <path d="M1100 470v-14a9 9 0 0 1 18 0v14z" />
+      <path d="M1150 470v-14a9 9 0 0 1 18 0v14z" />
+      <path d="M1220 520v-16a9 9 0 0 1 18 0v16z" />
+    </g>
+    <path d="M0 590C260 540 520 580 800 555S1260 580 1440 560V640H0z" fill="#6e3a25" />
+  </svg>
+} @else {
+  <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="200" [attr.fill]="ciel().haut" />
+    <rect y="70" width="400" height="60" [attr.fill]="ciel().milieu" />
+    <rect y="120" width="400" height="80" [attr.fill]="ciel().bas" />
+    <circle cx="300" cy="120" r="26" fill="#f6d79a" />
+    <path d="M0 160C100 130 200 160 400 140V200H0z" [attr.fill]="ciel().colline" />
+    <g fill="#3a2216">
+      <rect x="60" y="110" width="150" height="40" />
+      <rect x="80" y="84" width="50" height="26" />
+      <rect x="140" y="70" width="52" height="40" />
+    </g>
+  </svg>
+}
