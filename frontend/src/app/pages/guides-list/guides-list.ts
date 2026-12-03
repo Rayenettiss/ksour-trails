@@ -1,11 +1,41 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Guide } from '../../guides/guide.model';
+import { GuideService } from '../../guides/guide.service';
 
-// Page vide : le contenu arrive dans un prompt suivant.
+// Page publique : guides actifs (GET /guides). Trois états : chargement, erreur, liste vide.
 @Component({
   selector: 'app-guides-list',
-  template: `
-    <h1>Les guides</h1>
-    <p>Liste des guides (prompt 016).</p>
-  `,
+  templateUrl: './guides-list.html',
+  styleUrl: './guides-list.scss',
 })
-export class GuidesList {}
+export class GuidesList implements OnInit {
+  private readonly service = inject(GuideService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly guides = signal<Guide[]>([]);
+  protected readonly chargement = signal(true);
+  protected readonly erreur = signal(false);
+
+  ngOnInit(): void {
+    this.charger();
+  }
+
+  protected charger(): void {
+    this.chargement.set(true);
+    this.erreur.set(false);
+    this.service
+      .lister()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (guides) => {
+          this.guides.set(guides);
+          this.chargement.set(false);
+        },
+        error: () => {
+          this.erreur.set(true);
+          this.chargement.set(false);
+        },
+      });
+  }
+}

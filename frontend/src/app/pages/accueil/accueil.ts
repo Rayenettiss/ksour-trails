@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-// Page vide : le contenu arrive dans un prompt suivant.
+// Page simple : texte statique.
 @Component({
   selector: 'app-accueil',
   template: `

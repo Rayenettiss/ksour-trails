@@ -1,0 +1,26 @@
+<h1>Les guides</h1>
+
+@if (chargement()) {
+  <p role="status">Chargement des guides...</p>
+} @else if (erreur()) {
+  <p role="alert" class="erreur">Impossible de charger les guides. Vérifiez que l'API est démarrée.</p>
+  <button type="button" (click)="charger()">Réessayer</button>
+} @else if (guides().length === 0) {
+  <p role="status">Aucun guide n'est disponible pour le moment.</p>
+} @else {
+  <ul class="grille">
+    @for (g of guides(); track g.id) {
+      <li>
+        <article>
+          <h2>{{ g.nom }}</h2>
+          @if (g.langues.length > 0) {
+            <p class="langues">Langues : {{ g.langues.join(', ') }}</p>
+          }
+          @if (g.bio) {
+            <p>{{ g.bio }}</p>
+          }
+        </article>
+      </li>
+    }
+  </ul>
+}
