@@ -91,10 +91,22 @@ Captures réelles, prises sans Docker sur les données de démonstration (naviga
 | Admin : ksour | `13-admin-ksour.png` |
 | Admin : circuits | `14-admin-circuits.png` |
 | Admin : guides | `15-admin-guides.png` |
+| Réservation : capacité dépassée (message et bouton bloqué) | `16-reservation-capacite.png` |
+| Espace guide : chevauchement de départs refusé | `17-depart-chevauchement.png` |
+| Mes réservations : annulation à moins de 24 h impossible | `18-annulation-24h.png` |
 
 ![Constructeur de circuit](docs/captures/06-constructeur-circuit.png)
 
-Il n'existe pas de capture des messages d'erreur (capacité dépassée, chevauchement de départs) : à ajouter par Mohamed si le rapport en a besoin.
+
+## Pull Requests
+
+Les 28 Pull Requests ouvertes jusqu'ici (n° 1 à 5, 40 à 62 ; les autres numéros sont des Issues) sont toutes fusionnées (vérifié avec l'API GitHub : aucune PR ouverte avant celle de ce prompt). Reste à fusionner par Mohamed :
+
+| PR | Branche | Contenu |
+|---|---|---|
+| à renseigner | `fix/polish` | Finitions (prompt 031) : page Guides, README, journal, `docs/TESTS-VENDREDI.md` |
+
+Liste de contrôle pour le vendredi : [docs/TESTS-VENDREDI.md](docs/TESTS-VENDREDI.md).
 
 ## Lancement sans Docker (développement)
 
