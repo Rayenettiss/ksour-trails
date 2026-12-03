@@ -4,7 +4,7 @@ Ce document décrit comment le projet Ksour Trails est réalisé avec des agents
 
 ## 1. Principe de travail
 
-1. Le plan (`docs/prompts/PLAN.md`) découpe le projet en 31 prompts courts.
+1. Le plan (`docs/prompts/PLAN.md`) découpe le projet en 31 prompts courts, auxquels se sont ajoutés le prompt 032 (refonte du design) et le prompt 033 (mise à jour du rapport, de la présentation et des images).
 2. Deux tâches planifiées (15:00 et 21:00, heure de Tunis) lancent une session qui prend les deux prochains prompts non faits.
 3. Pour chaque prompt, la session **délègue à l'agent spécialisé** et applique ses skills.
 4. Chaque prompt produit : une branche `feature/...`, de petits commits, un journal `docs/prompts/NNN-*.md`, une Pull Request liée à une Issue (`Closes #N`).
@@ -18,7 +18,7 @@ Ce document décrit comment le projet Ksour Trails est réalisé avec des agents
 | `frontend` | Application Angular | `frontend/` | 014 à 023, 032 | angular-feature, angular-reactive-forms, angular-signals-store, angular-guards-interceptors |
 | `docker` | Conteneurisation et vérification à froid | fichiers Docker | 013, 025, 026, 030 | docker-compose-deploy |
 | `tests` | Tests unitaires | `backend/test/`, `*.spec.ts` | 012, 024 | api-testing, angular-testing, business-rules |
-| `docs` | README, rapport, présentation | `README.md`, `docs/`, `rapport/`, `presentation/` | 027 à 031 | readme-report, rapport-guide-projet, presentation-site, prompt-journal |
+| `docs` | README, rapport, présentation | `README.md`, `docs/`, `rapport/`, `presentation/` | 027 à 031, 033 | readme-report, rapport-guide-projet, presentation-site, prompt-journal |
 | `reviewer` | Relecture indépendante, lecture seule | tout le dépôt | après chaque PR | git-pr-workflow, swagger-openapi-docs, business-rules |
 
 Tous les agents utilisent aussi `git-pr-workflow`, `prompt-journal` et `kanban-issues`.

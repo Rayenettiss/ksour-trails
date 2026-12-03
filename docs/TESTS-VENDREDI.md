@@ -1,6 +1,6 @@
 # Liste de contrôle du vendredi — Ksour Trails
 
-Pour Mohamed. Cocher chaque ligne après l'avoir faite. Les messages indiqués ont été relevés dans le code ; capacité, 401 et 403 ont aussi été vérifiés par curl sur un lancement sans Docker (prompt 031). **Docker n'a jamais été exécuté par les agents : non vérifié : Docker indisponible** (Docker Hub est inaccessible depuis leur environnement).
+Pour Mohamed. Cocher chaque ligne après l'avoir faite. Les messages indiqués ont été relevés dans le code (inchangés par la refonte du design du prompt 032) ; capacité, 401 et 403 ont aussi été vérifiés par curl sur un lancement sans Docker (prompt 031). **Docker n'a jamais été exécuté par les agents : non vérifié : Docker indisponible** (Docker Hub est inaccessible depuis leur environnement).
 
 ## (a) Installation
 
@@ -31,6 +31,7 @@ Le seed crée 5 ksour, 3 circuits et 3 départs de 10 places (à J+7, J+14, J+21
 - [ ] **5. Guide (30 s)** : se connecter en guide, `/guide/departs`, créer un départ à la même date et heure qu'un départ existant (refusé).
 - [ ] **6. Admin et Swagger (30 s)** : connecté en admin, `/admin/ksour`, ajouter un ksar ; dans Swagger, `POST /auth/login` (corps : `email` et `mot_de_passe`), « Authorize » avec le jeton, `POST /ksour` : 201.
 - [ ] La page Guides (`/guides`) affiche le guide de démonstration.
+- [ ] Nouveau design : la page d'accueil (`/`) montre l'illustration de ksar, la recherche et le bloc de filtres ; avec Internet, les titres sont en Space Grotesk (sans Internet, police de repli : normal). Réduire la fenêtre à environ 360 px : le menu se replie derrière un bouton et rien ne déborde horizontalement.
 
 ## (c) Cas d'erreur à essayer
 
@@ -55,17 +56,18 @@ Cases à cocher :
 
 ## (d) Tests
 
-- [ ] `cd backend && npm ci && npm test` : 43 tests réussis.
-- [ ] `cd frontend && npm ci && npx ng test --watch=false` : 4 fichiers, 23 tests réussis.
-- [ ] `cd frontend && npx ng build` : build réussi.
+- [ ] `cd backend && npm ci && npm test` : 43 tests réussis (rejoué le 3 décembre 2026 sur un clone neuf, prompt 033).
+- [ ] `cd frontend && npm ci && npx ng test --watch=false` : 4 fichiers, 23 tests réussis (rejoué le 3 décembre 2026, nouveau design).
+- [ ] `cd frontend && npx ng build` : build réussi, sans avertissement (rejoué le 3 décembre 2026, nouveau design).
 
 ## (e) À faire par Mohamed
 
-- [ ] **Maquettes** des écrans (Issue « Maquettes », non fournie par les agents).
+- [ ] **Maquettes** des écrans (Issue #37, réservée à l'étudiant) : des rendus des huit maquettes utilisées pour la refonte sont dans `docs/maquettes/` ; à toi de décider de ce que tu déposes dans l'Issue et de la fermer.
 - [ ] **« Ce que j'ai compris / modifié »** dans chaque journal `docs/prompts/NNN-*.md` (laissé à compléter partout, y compris `031-finitions.md`).
 - [ ] **Photos des ksour** : l'application n'embarque aucune photo ; ajouter les siennes (champ `photo_url`) et citer la source.
 - [ ] **Tableau Kanban** : vérifier le tableau GitHub Projects « Suivi du projet - Ksour Trails » (les agents ne l'éditent pas).
-- [ ] **Captures** : les 18 captures citées par le README existent dans `docs/captures/`. Elles ont été régénérées avec le nouveau design au prompt 032 (dont une vraie page d'accueil). Il manque : la courte vidéo de plan B du scénario (jamais enregistrée).
+- [ ] **Captures** : les 19 captures citées par le README existent dans `docs/captures/` (nouveau design : 01 à 18 régénérées au prompt 032, 06 et 09 refaites et 19 ajoutée en 360 px au prompt 033). Les titres y sont rendus en Inter (Space Grotesk n'a pas pu être téléchargé à la prise de vue). Il manque : la courte vidéo de plan B du scénario (jamais enregistrée).
+- [ ] **Rapport et présentation** : relire `rapport/rapport.pdf` et `presentation/ksour-trails.pdf` (prompt 033, nouveau design) ; ouvrir `presentation/ksour-trails.pptx` dans PowerPoint ou LibreOffice (les polices Space Grotesk et Inter, si absentes de la machine, sont remplacées) et répéter à voix haute avec les notes d'orateur.
 - [ ] **Confirmer le démarrage Docker** : non vérifié : Docker indisponible. Sur une machine avec accès à Docker Hub : `cp .env.example .env`, `docker compose up --build`, ouvrir http://localhost:4200 et http://localhost:5000/api-docs, rejouer la section (b).
 - [ ] `docker compose down -v` puis relance à froid (`docker compose up --build`) ; vérifier que le seed recrée les données (non vérifié : Docker indisponible).
-- [ ] Fusionner la Pull Request du prompt 031 (#63), seule PR restante.
+- [ ] Fusionner d'abord la Pull Request #65 (refonte du design, prompt 032), puis la #67 (rapport, présentation et images à jour, prompt 033), qui en dépend. La #63 (prompt 031) est déjà fusionnée.

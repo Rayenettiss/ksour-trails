@@ -2,7 +2,7 @@
 title: "Ksour Trails — Rapport et guide du projet"
 subtitle: "Plateforme de circuits patrimoniaux dans les ksour du Sud tunisien"
 author: "Ettiss Mohamed Rayen — module Développement Angular"
-date: "2 décembre 2026"
+date: "3 décembre 2026"
 lang: fr
 ---
 
@@ -62,31 +62,41 @@ Tous les comptes ci-dessous existent après le démarrage de l'API (le *seed* le
 
 Le seed remet le mot de passe et le rôle de ces trois comptes à ces valeurs à chaque démarrage de l'API (`SEED_DEMO=false` le désactive). Il crée aussi 5 ksour, 3 circuits, le profil du guide et 3 départs de 10 places, à J+7, J+14 et J+21 à 9 h UTC.
 
-> **Note sur les captures.** Elles viennent de l'application lancée sans Docker : API Node.js, base PostgreSQL locale jetable, build Angular servi par un petit serveur statique (et non par Nginx), navigateur Chromium sans interface. Elles montrent donc l'application réelle sur les données de démonstration, mais pas la chaîne Docker complète. Les captures 16 à 18 ont été prises à partir d'une base où une réservation et un départ proche (dans 5 h) avaient été créés pour illustrer les erreurs ; c'est pourquoi elles montrent quelques places déjà prises.
+> **Note sur les captures.** Elles montrent le **nouveau design** (refonte du prompt 032, voir 3.9 et 3.10). Elles viennent de l'application lancée sans Docker : API Node.js, base PostgreSQL locale jetable, build Angular de production servi par un petit serveur statique (et non par Nginx), navigateur Chromium sans interface, fenêtre de 1280 px (facteur 2) sauf la capture 19 (360 px). Elles montrent donc l'application réelle sur les données de démonstration, mais pas la chaîne Docker complète (non vérifié : Docker indisponible). Les polices Space Grotesk et Inter se chargent depuis Google Fonts, inaccessible depuis l'environnement de prise de vue : les titres des captures sont donc rendus avec la police Inter installée localement, et non avec Space Grotesk. Les captures 11, 12 et 16 à 18 ont été prises à partir d'une base où une réservation de 2 personnes (départ du 10 décembre), puis un départ proche (le 3 décembre à 16h52, créé pour illustrer l'annulation à moins de 24 h) et sa réservation avaient été ajoutés ; c'est pourquoi elles montrent quelques places déjà prises.
 
 ## 2.1 Visiteur
 
-**Explorer les ksour.** Page `/ksour` : liste avec recherche par nom. Un clic ouvre la fiche (`/ksour/:id`) : description, période, ville, coordonnées.
+**Arriver sur le site.** La page d'accueil (`/`) présente une grande illustration de ksar au coucher du soleil, une recherche par nom de ksar (elle ouvre `/ksour?q=…`) et un bloc de filtres (difficulté, durée) qui ouvre la liste des circuits. Plus bas : des circuits à la une, un plan schématique des ksour, trois étapes « Comment ça marche » et un bandeau vers l'espace guide. Les circuits et les ksour affichés viennent de l'API.
+
+![Accueil (capture 01)](../docs/captures/01-accueil.png){width=85%}
+
+**Sur téléphone.** À 360 px de large, le menu se replie derrière un bouton à trois barres (il s'ouvre et se referme au toucher) et les grilles passent en une colonne. Aucun débordement horizontal n'a été mesuré sur les 16 routes testées au prompt 032, ni sur l'accueil à 360 px lors de ce prompt.
+
+![Accueil à 360 px de large (capture 19)](../docs/captures/19-accueil-mobile.png){width=38%}
+
+**Explorer les ksour.** Page `/ksour` : liste avec recherche par nom et filtre de période. Chaque carte porte une vignette dessinée en SVG (le ciel change d'une carte à l'autre). Un clic sur « Voir la fiche » ouvre la fiche (`/ksour/:id`) : description, période, ville, coordonnées.
 
 ![Liste des ksour (capture 02)](../docs/captures/02-liste-ksour.png){width=85%}
 
 ![Fiche d'un ksar (capture 03)](../docs/captures/03-detail-ksar.png){width=85%}
 
-**Consulter les circuits.** Page `/circuits` : liste filtrable par difficulté et par durée maximale. La fiche (`/circuits/:id`) montre les étapes dans l'ordre et les prochains départs avec leurs places restantes.
+**Consulter les circuits.** Page `/circuits` : liste filtrable par difficulté et par durée maximale, avec un plan schématique des ksour à droite. Chaque circuit porte un badge de difficulté (Facile, Intermédiaire, Difficile, toujours écrit en toutes lettres). La fiche (`/circuits/:id`) montre les étapes numérotées dans l'ordre, un bloc « Réserver ce circuit » et les prochains départs avec leurs places restantes.
+
+![Fiche d'un circuit (capture 05)](../docs/captures/05-detail-circuit.png){width=85%}
 
 ![Liste des circuits (capture 04)](../docs/captures/04-liste-circuits.png){width=85%}
 
 ![Départs d'un circuit (capture 09)](../docs/captures/09-departs-circuit.png){width=85%}
 
-**Construire un circuit.** Page `/constructeur` : cocher au moins 2 ksour, les réordonner. Durée, distance et prix par personne se recalculent à chaque changement. Ce sont des **estimations** calculées dans le navigateur à partir des coordonnées (voir 3.8) ; elles ne sont pas enregistrées.
+**Construire un circuit.** Page `/constructeur` : cocher au moins 2 ksour, les réordonner. Durée, distance et prix par personne se recalculent à chaque changement. Un plan schématique dessine le tracé dans l'ordre choisi. Durée, distance et prix sont des **estimations** calculées dans le navigateur à partir des coordonnées (voir 3.8) ; elles ne sont pas enregistrées.
 
-![Constructeur de circuit avec 3 ksour (capture 06)](../docs/captures/06-constructeur-circuit.png){width=85%}
+![Constructeur de circuit avec 3 ksour (capture 06) : 2h33, 11,8 km, 35,90 TND](../docs/captures/06-constructeur-circuit.png){width=85%}
 
 **Voir les guides.** Page `/guides` : guides actifs, leurs langues et leur présentation.
 
 **S'inscrire et se connecter.** Pages `/inscription` et `/connexion`. L'inscription demande un nom, un e-mail, un mot de passe d'au moins 8 caractères et sa confirmation (qui doit être identique). Après l'inscription, la connexion se fait automatiquement. Un compte inscrit est toujours un voyageur.
 
-![Connexion (capture 08)](../docs/captures/08-connexion.png){width=70%}
+![Connexion (capture 08) : une adresse e-mail incomplète est signalée par une bordure rouge et le message « L'adresse e-mail n'est pas valide. », le bouton reste désactivé](../docs/captures/08-connexion.png){width=85%}
 
 ## 2.2 Voyageur
 
@@ -96,13 +106,13 @@ Le seed remet le mot de passe et le rôle de ces trois comptes à ces valeurs à
 
 **Capacité dépassée.** Si le nombre saisi dépasse les places restantes, le formulaire affiche « Il ne reste que N place(s) : réduisez le nombre de personnes. » (ou « Ce départ est complet. ») et ne s'envoie pas. Si la demande arrivait quand même à l'API (par exemple deux voyageurs en même temps), l'API répond 409 avec le même type de message.
 
-![Message de capacité dépassée (capture 16) : 12 personnes demandées, 8 places restantes](../docs/captures/16-reservation-capacite.png){width=85%}
+![Message de capacité dépassée (capture 16) : 12 personnes demandées pour un départ de 10 places, aucune réservation encore prise ; le champ est entouré de rouge et le bouton « Réserver » est désactivé](../docs/captures/16-reservation-capacite.png){width=85%}
 
 **Gérer ses réservations.** Page `/mes-reservations` : chaque réservation montre son statut (en attente, confirmée, refusée, annulée), la date du départ et le nombre de personnes. Le bouton « Annuler la réservation » demande une confirmation (« Annuler cette réservation ? Les places seront libérées. »). À moins de 24 h du départ, le bouton est désactivé et le texte « Annulation impossible à moins de 24h du départ. » apparaît ; l'API refuse aussi (409).
 
-![Mes réservations : annulation refusée à moins de 24 h (haut) et confirmation d'annulation (bas) (capture 18)](../docs/captures/18-annulation-24h.png){width=85%}
+![Mes réservations (capture 18) : la réservation du départ du 3 décembre à 16h52, à moins de 24 h, a un bouton désactivé et le message d'annulation impossible (haut) ; celle du 10 décembre garde son bouton « Annuler la réservation » actif (bas)](../docs/captures/18-annulation-24h.png){width=85%}
 
-![Mes réservations (capture 11)](../docs/captures/11-mes-reservations.png){width=85%}
+![Mes réservations, une réservation en attente de 2 personnes (capture 11)](../docs/captures/11-mes-reservations.png){width=85%}
 
 Seul un compte voyageur peut réserver : un guide ou un admin connecté qui ouvre la page de réservation voit « Seul un compte voyageur peut réserver un départ ».
 
@@ -112,9 +122,9 @@ La page `/guide/departs` regroupe le formulaire « Nouveau départ » et le plan
 
 **Créer un départ.** Le guide choisit un circuit, une date et une heure, et un nombre de places. Le formulaire refuse une date passée (« Cette date est passée : choisissez un départ dans le futur. ») et un chevauchement avec un autre de ses départs : « Chevauche le départ du … Un guide ne peut pas avoir deux départs en même temps. » La durée d'un départ est celle de son circuit. Un départ qui commence pile à la fin d'un autre ne chevauche pas.
 
-![Planning du guide, avec le chevauchement refusé par le validateur (capture 17). Le départ du 3 décembre existe parce qu'il a été créé pour la capture 18.](../docs/captures/17-depart-chevauchement.png){width=85%}
+![Planning du guide (capture 17) : le formulaire « Nouveau départ » refuse le 10 décembre 2026 à 09:00 pour le Grand tour du Sud (540 min) car il chevauche le départ du 10 décembre à 10h00 ; le départ du 3 décembre à 16h52 n'est pas lié à ce refus, il a été créé pour la capture 18.](../docs/captures/17-depart-chevauchement.png){width=85%}
 
-![Espace guide (capture 12)](../docs/captures/12-espace-guide.png){width=85%}
+![Espace guide (capture 12) : départs programmés, voyageurs à confirmer ou refuser, formulaire « Nouveau départ »](../docs/captures/12-espace-guide.png){width=85%}
 
 ## 2.4 Admin
 
@@ -214,9 +224,13 @@ frontend/src/app/
                       reservation-card, formulaires d'administration)
   circuits/circuit-builder.store.ts   état du constructeur (Signals)
   pages/             17 pages, une par route
-  layout/nav-bar/    barre de navigation selon le rôle
+  layout/nav-bar/    barre de navigation selon le rôle (menu replié sur petit écran)
+  layout/pied-de-page/   pied de page commun
   shared/            pipes (duree, prixTND), validateurs, tableau d'admin,
-                     confirmation de suppression, service de messages
+                     confirmation de suppression, service de messages,
+                     composants d'affichage : ksar-art, badge-difficulte,
+                     page-entete, plan-ksour (voir 3.9)
+  styles.scss (dans src/)   charte graphique : variables CSS et styles communs
 ```
 
 | Route | Accès |
@@ -263,9 +277,51 @@ frontend/src/app/
 | **Estimations du constructeur côté client** | L'API ne fournit ni durée, ni distance, ni prix pour un ksar ; formule de haversine, facteur de route 1,3, 40 km/h, 45 min par ksar, 0,5 TND/km + 10 TND par ksar (`circuit-estimation.ts`) | Appel d'un service de routage externe (hors périmètre) |
 | **API appelée directement par le navigateur** | Configuration Nginx minimale ; l'URL est en dur à la compilation | Proxy Nginx `/api` (voir évolutions) |
 
+## 3.9 Composants d'affichage et charte graphique
+
+La refonte du design (prompt 032, Pull Request #65) n'a changé ni les services, ni les routes, ni les règles métier, ni les messages d'erreur : elle a ajouté cinq composants d'affichage (aucun n'appelle l'API) et défini la charte une seule fois dans `frontend/src/styles.scss`.
+
+| Composant | Rôle | Entrées (`input()`) | Utilisé par | Fichier |
+|---|---|---|---|---|
+| `app-ksar-art` | Illustration SVG d'un ksar au coucher du soleil, sans image externe | `mode` (`hero`, `bandeau`, `carte`), `variante` (trois ciels) | accueil, fiche ksar, fiche circuit, connexion, inscription, `ksar-card`, `circuit-card` | `shared/ksar-art/ksar-art.ts` |
+| `app-badge-difficulte` | Pastille Facile, Intermédiaire ou Difficile (texte toujours écrit) | `difficulte` (obligatoire) | `circuit-card`, fiche circuit | `shared/badge-difficulte/badge-difficulte.ts` |
+| `app-page-entete` | Bandeau vert avec le titre `<h1>` et un sous-titre | `titre` (obligatoire), `sousTitre` | liste des ksour, des circuits, des guides, constructeur, réservation, mes réservations, espace guide, espace admin | `shared/page-entete/page-entete.ts` |
+| `app-plan-ksour` | Plan schématique SVG : positions tirées des coordonnées des ksar | `ksour` (obligatoire), `description`, `format` (`large`, `haut`) | accueil, liste des circuits, constructeur | `shared/plan-ksour/plan-ksour.ts` |
+| `app-pied-de-page` | Pied de page commun | aucune | `app.ts` | `layout/pied-de-page/pied-de-page.ts` |
+
+Ces composants utilisent les Signals : `input()` pour les entrées et `computed()` pour les valeurs dérivées (par exemple, le plan se redessine tout seul quand la liste de ksour du constructeur change).
+
+**Palette** (variables CSS déclarées dans `frontend/src/styles.scss`) :
+
+| Variable | Valeur | Usage |
+|---|---|---|
+| `--sable` | `#F5EFE3` | fond de page |
+| `--sable-moyen` | `#EADFCB` | fonds secondaires, plan |
+| `--encre` | `#1F1B14` | texte principal |
+| `--texte-secondaire` | `#5C5446` | texte secondaire |
+| `--palmier` | `#2E4A3B` | couleur primaire : boutons, bandeaux (survol `#1F3328`, clair `#DCE6DC`) |
+| `--ocre` | `#A8481A` | accent : recherche, annulation, lien actif |
+| `--dore` | `#EFC27A` | détails, soleil, bouton du bandeau « guide » |
+| `--bordure` | `#D8CCB4` | bordures des cartes et des champs |
+| `--erreur` | `#B3261E` | erreurs de saisie |
+
+**Polices.** Space Grotesk (titres) et Inter (texte), chargées depuis Google Fonts par un `<link>` dans `frontend/src/index.html`. Sans accès à Internet, le navigateur utilise une police de repli (`system-ui`) : l'application reste utilisable. Pour que `ng build` fonctionne hors ligne, `angular.json` désactive l'inlining des polices (`optimization.fonts.inline = false`).
+
+**Forme.** Boutons arrondis (999 px) de 44 px de haut au minimum, cartes blanches aux coins arrondis, focus visible au clavier, vrais `<button>` et `<a>`, `<label>` liés aux champs, `aria-label` sur les icônes seules. Les contrastes des couples de couleurs utilisés ont été calculés au prompt 032 (minimum mesuré 5,1:1, seuil visé 4,5:1).
+
+## 3.10 Processus de design : de la maquette au code
+
+1. **Maquettes.** Huit écrans ont été dessinés puis validés par Mohamed : accueil, liste des circuits, détail et réservation (état d'erreur de capacité), constructeur, mes réservations, espace guide (état d'erreur de chevauchement), connexion (état d'erreur de saisie), accueil mobile de 390 px. Leurs rendus sont dans `docs/maquettes/`.
+2. **Charte.** Les couleurs, les polices et les formes des maquettes sont devenues des variables CSS (3.9). La palette : sable, ocre, vert palmier.
+3. **Passage au code.** Le prompt 032 (agent `frontend`) a restylé les 17 pages, ajouté les cinq composants d'affichage et conservé la logique : 23 tests frontend toujours réussis sans modification des assertions, `ng build` sans avertissement.
+4. **Écarts assumés avec les maquettes.** Les filtres « Ksar » et « Prix maximum » n'existent pas dans l'API : seuls la difficulté et la durée sont proposées. Les durées, prix et noms des maquettes sont des exemples : l'application affiche les données réelles de l'API. Le bouton « Devenir guide » est devenu « Espace guide » (un compte guide est créé par un administrateur). Le compteur de départs par carte n'est pas affiché (il demanderait une requête par circuit).
+5. **Contrôle.** Le scénario de `docs/TESTS-VENDREDI.md` a été rejoué dans Chromium sur un lancement sans Docker (prompt 032), puis les 18 captures ont été régénérées ; une capture mobile a été ajoutée à ce prompt (033).
+
+Ce que ce processus n'a **pas** vérifié : le rendu avec les vraies polices Google (téléchargement impossible depuis l'environnement des agents), et le rendu dans d'autres navigateurs que Chromium.
+
 # 4. Guide d'installation
 
-> **État de la vérification.** La commande `docker compose up --build` **n'a pas pu être exécutée** dans l'environnement de rédaction : le registre Docker Hub y est inaccessible (téléchargement de `postgres:16-alpine` refusé par le proxy, voir `docs/prompts/BLOCAGES.md` et `docs/prompts/026-verification-clone-propre.md`). Le démarrage Docker est donc **non vérifié et à confirmer par Mohamed** sur une machine avec accès à Docker Hub. Seule la validité de `docker-compose.yml` a été contrôlée (`docker compose config -q`, sans erreur). Toutes les autres commandes de ce guide (lancement sans Docker, seed, création d'admin, tests, build) ont été exécutées depuis un clone neuf le 2 décembre 2026 ; leurs résultats sont donnés dans le tableau 4.7.
+> **État de la vérification.** La commande `docker compose up --build` **n'a pas pu être exécutée** dans l'environnement de rédaction : le registre Docker Hub y est inaccessible (téléchargement de `postgres:16-alpine` refusé par le proxy, voir `docs/prompts/BLOCAGES.md` et `docs/prompts/026-verification-clone-propre.md`). Le démarrage Docker est donc **non vérifié et à confirmer par Mohamed** sur une machine avec accès à Docker Hub. Seule la validité de `docker-compose.yml` a été contrôlée (`docker compose config -q`, sans erreur). Les commandes de ce guide (lancement sans Docker, seed, création d'admin) ont été exécutées depuis un clone neuf le 2 décembre 2026 (prompt 028) ; les tests et le build ont été rejoués le 3 décembre 2026 sur un clone neuf de la branche du nouveau design (prompt 033). Les résultats sont dans le tableau 4.7.
 
 ## 4.1 Prérequis
 
@@ -327,7 +383,7 @@ npm ci
 npx ng serve
 ```
 
-`npm install` fonctionne aussi à la place de `npm ci`. Pour une version compilée : `npx ng build` (résultat dans `frontend/dist/frontend/browser`).
+`npm install` fonctionne aussi à la place de `npm ci`. Pour une version compilée : `npx ng build` (résultat dans `frontend/dist/frontend/browser`). Les polices Space Grotesk et Inter se chargent depuis Google Fonts : sans Internet, l'application s'affiche avec une police de remplacement.
 
 ## 4.5 Tests
 
@@ -355,14 +411,14 @@ Chaque ligne a été vérifiée dans le code ou par une exécution (colonne « V
 
 ## 4.7 Commandes exécutées et résultats
 
-Environnement : clone neuf de la branche `feature/rapport`, Node.js 22.23.5, PostgreSQL 16 jetable (port 55432, supprimé ensuite), Chromium pour les captures.
+Environnement : Node.js 22.23.5. Les lignes du lancement sans Docker viennent d'un clone neuf de la branche `feature/rapport` (2 décembre 2026, PostgreSQL 16 jetable sur le port 55432, supprimé ensuite). Les lignes « tests et build » ont été rejouées le 3 décembre 2026 sur un clone neuf de `feature/refonte-design` (commit `88333b2`, nouveau design) : `npm ci`, `npm test`, `npx ng test --watch=false`, `npx ng build`.
 
 | Commande | Résultat |
 |---|---|
 | `cp .env.example .env` puis `docker compose config -q` | valide (code 0) |
 | `docker compose up --build` | **non exécuté** : registre Docker Hub inaccessible |
 | `npm ci` (backend) | réussi |
-| `npm test` (backend) | 43 tests, 43 réussis, 0 échec |
+| `npm test` (backend) | 43 tests, 43 réussis, 0 échec (rejoué le 3 décembre) |
 | `npm start` (backend, variables du `.env`) | migrations, seed, écoute sur :5000 |
 | `curl /health` | `{"status":"ok"}` |
 | `curl /api-docs/` | HTTP 200 |
@@ -371,8 +427,8 @@ Environnement : clone neuf de la branche `feature/rapport`, Node.js 22.23.5, Pos
 | `npm run seed` | « Seed terminé » |
 | `npm run create-admin` | « Admin prêt : admin@ksour.tn » |
 | `npm ci` (frontend) | réussi |
-| `npx ng test --watch=false` | 4 fichiers, 23 tests réussis |
-| `npx ng build` | réussi |
+| `npx ng test --watch=false` | 4 fichiers, 23 tests réussis (rejoué le 3 décembre, nouveau design) |
+| `npx ng build` | réussi, aucun avertissement (rejoué le 3 décembre, nouveau design) |
 | `npx ng serve` | page d'accueil servie, HTTP 200 |
 | démarrage de l'API sans base | « Échec du démarrage », code de sortie 1 |
 
@@ -382,7 +438,7 @@ Le frontend utilise Angular 22 avec des composants *standalone* (sans NgModule),
 
 | Principe | Comment il est réalisé | Fichier concerné |
 |---|---|---|
-| **Composants, `@Input` et `@Output`** | `CircuitCard` reçoit un circuit par `@Input({ required: true })` et prévient le parent par `@Output() choisi`. `ReservationCard` émet `demanderAnnulation` et `confirmerAnnulation`. `PlacesSelector` utilise la version à base de Signals (`input()`) | `frontend/src/app/circuits/circuit-card/circuit-card.ts`, `reservations/reservation-card/reservation-card.ts`, `departs/places-selector/places-selector.ts` |
+| **Composants, `@Input` et `@Output`** | `CircuitCard` reçoit un circuit par `@Input({ required: true })` et prévient le parent par `@Output() choisi`. `ReservationCard` émet `demanderAnnulation` et `confirmerAnnulation`. `PlacesSelector` et les composants d'affichage de la refonte (`KsarArt`, `BadgeDifficulte`, `PageEntete`, `PlanKsour`) utilisent la version à base de Signals (`input()`) | `frontend/src/app/circuits/circuit-card/circuit-card.ts`, `reservations/reservation-card/reservation-card.ts`, `departs/places-selector/places-selector.ts`, `shared/ksar-art/ksar-art.ts`, `shared/plan-ksour/plan-ksour.ts` |
 | **Directives** | Le projet utilise les directives et blocs intégrés : `@if`, `@else`, `@for … track`, `routerLink`, `routerLinkActive`, `formControlName`. Il n'y a **pas de directive personnalisée** (voir les limites) | `pages/reservation-form/reservation-form.html`, `layout/nav-bar/nav-bar.html`, `pages/guide-espace/guide-espace.html` |
 | **Pipes personnalisés** | `duree` (150 → « 2h30 ») et `prixTND` (12,5 → « 12,50 TND »), purs ; le pipe `date` intégré est configuré en français (`LOCALE_ID` `fr-FR`) | `shared/pipes/duree.pipe.ts`, `shared/pipes/prix-tnd.pipe.ts`, `app.config.ts` |
 | **Services et injection de dépendances** | Un service par ressource (`KsarService`, `CircuitService`, `DepartService`, `ReservationService`, `GuideService`), plus `AuthService` et `MessageService` ; tous `providedIn: 'root'`, injectés avec `inject()` | `circuits/circuit.service.ts`, `auth/auth.service.ts`, `shared/messages/message.service.ts` |
@@ -390,7 +446,7 @@ Le frontend utilise Angular 22 avec des composants *standalone* (sans NgModule),
 | **Formulaires réactifs** | `FormBuilder` et `formGroup` dans l'inscription, la connexion, la réservation, le départ, le circuit, le ksar, le guide ; messages d'erreur par champ avec `role="alert"` | `pages/inscription/inscription.ts`, `pages/reservation-form/reservation-form.ts`, `departs/depart-form/depart-form.ts`, `circuits/circuit-form/circuit-form.ts` |
 | **Validateurs personnalisés** | `capaciteMax` (places restantes), `dateFuture`, `pasDeChevauchement` (groupe, avec la fonction pure `trouverChevauchement`), `etapesValides` (au moins 2 ksour, sans doublon), `motsDePasseIdentiques` (groupe) | `shared/validators/*.ts` |
 | **HttpClient** | `HttpClient` injecté dans les services ; `HttpParams` pour les filtres ; `provideHttpClient(withInterceptors([...]))` | `circuits/circuit.service.ts`, `app.config.ts` |
-| **Signals** | `signal`, `computed` et `asReadonly` dans la session (`estConnecte`, `role`), le constructeur (`distance`, `duree`, `prix`, `valide`) et les messages ; `toSignal` pour lire `valueChanges` dans le formulaire de réservation. Le projet n'utilise pas `effect()` | `auth/auth.service.ts`, `circuits/circuit-builder.store.ts`, `shared/messages/message.service.ts`, `pages/reservation-form/reservation-form.ts` |
+| **Signals** | `signal`, `computed` et `asReadonly` dans la session (`estConnecte`, `role`), le constructeur (`distance`, `duree`, `prix`, `valide`), les messages, le menu replié de la barre de navigation (`ouvert`) et les composants d'affichage (`computed` du ciel de `KsarArt`, des repères de `PlanKsour`) ; `toSignal` pour lire `valueChanges` dans le formulaire de réservation. Le projet n'utilise pas `effect()` | `auth/auth.service.ts`, `circuits/circuit-builder.store.ts`, `shared/messages/message.service.ts`, `layout/nav-bar/nav-bar.ts`, `shared/plan-ksour/plan-ksour.ts`, `pages/reservation-form/reservation-form.ts` |
 | **Bonus : guards** | `authGuard` (renvoie vers `/connexion?retour=…`) et `roleGuard(...roles)` (fabrique de guard fonctionnel), appliqués sur les routes protégées | `auth/guards.ts`, `app.routes.ts` |
 | **Bonus : interceptor** | `authInterceptor` ajoute le jeton, déconnecte et redirige sur 401, affiche un message sur 403, 5xx et réseau | `auth/auth.interceptor.ts` |
 | **Tests** | 23 tests Vitest (voir chapitre 6) | fichiers `*.spec.ts` |
@@ -431,13 +487,13 @@ Le frontend utilise Angular 22 avec des composants *standalone* (sans NgModule),
 
 Le suivi se fait avec le tableau GitHub Projects « Suivi du projet - Ksour Trails » (colonnes Backlog, À faire, En cours, En revue, Terminé), alimenté par les Issues et les Pull Requests.
 
-- Chaque prompt du plan a une Issue « Prompt NNN — Titre » (Issues #6 à #36 pour les prompts 001 à 031 ; l'Issue du présent prompt est la **#33**). Des Issues réservées à l'étudiant existent : #37 (maquettes) et #38 (compléter le journal).
-- Une branche par fonctionnalité (`feature/...`, `fix/...`), une Pull Request par prompt vers `main`, avec `Closes #N`. Issues et Pull Requests partagent la numérotation (#1 à #59 ; la PR #59, README, est ouverte à la date de rédaction) ; Mohamed les relit et les fusionne, les agents ne fusionnent jamais.
+- Chaque prompt du plan a une Issue « Prompt NNN — Titre » (Issues #6 à #36 pour les prompts 001 à 031, par exemple #33 pour le rapport initial ; #64 pour la refonte du design, prompt 032 ; **#66** pour la mise à jour du rapport, de la présentation et des images, prompt 033). Des Issues réservées à l'étudiant existent : #37 (maquettes) et #38 (compléter le journal).
+- Une branche par fonctionnalité (`feature/...`, `fix/...`), une Pull Request par prompt vers `main`, avec `Closes #N`. Issues et Pull Requests partagent la numérotation (#1 à #67). À la date de rédaction (3 décembre 2026), les Pull Requests jusqu'à la #63 sont fusionnées ; la #65 (refonte du design) et la #67 (ce rapport, qui en dépend et doit être fusionnée **après** elle) sont ouvertes. Mohamed les relit et les fusionne, les agents ne fusionnent jamais.
 - Messages de commit au format `type(scope): résumé (prompt NNN)`, par petits commits.
 
 ## 7.2 Journal des prompts
 
-`docs/prompts/` contient un fichier par prompt (`001-init-repo.md` à `026-verification-clone-propre.md`, puis `028-rapport.md` pour ce travail), plus `PLAN.md` (le plan complet) et `BLOCAGES.md` (les arrêts). Chaque fichier donne : l'agent, les skills, la branche, l'Issue, le texte exact du prompt, le résultat avec les vérifications réellement faites, les difficultés, et une section « Ce que j'ai compris / modifié » rédigée par l'étudiant. Le journal du prompt 027 (README) est sur la branche `feature/readme` (Pull Request #59, ouverte à la date de rédaction).
+`docs/prompts/` contient un fichier par prompt (`001-init-repo.md` à `032-refonte-design.md`, puis `033-mise-a-jour-docs.md` pour la mise à jour de ce rapport), plus `PLAN.md` (le plan complet) et `BLOCAGES.md` (les arrêts). Chaque fichier donne : l'agent, les skills, la branche, l'Issue, le texte exact du prompt, le résultat avec les vérifications réellement faites, les difficultés, et une section « Ce que j'ai compris / modifié » rédigée par l'étudiant.
 
 ## 7.3 Agents et skills
 
@@ -466,7 +522,10 @@ Garde-fous : un agent n'écrit « testé » que si la commande a été exécuté
 - **URL de l'API fixée à la compilation** (`environment.ts`).
 - **Tests** : voir 6.3.
 - **Photos** : l'application n'affiche aucune photo de ksar (la colonne `photo_url` existe mais n'est pas exploitée dans les écrans).
-- **Compatibilité** : l'application a été vue seulement dans Chromium, à 1280 px de large ; l'adaptation aux petits écrans n'a pas été vérifiée.
+- **Compatibilité** : l'application a été vue seulement dans Chromium (1280 px de large pour les captures ; 360 px pour le contrôle de débordement du prompt 032 et la capture 19). Les autres navigateurs et un vrai téléphone n'ont pas été essayés.
+- **Polices Google** : Space Grotesk et Inter sont chargées depuis un site externe. Hors ligne, des polices de repli s'affichent ; les captures ont été prises sans pouvoir les télécharger (titres rendus en Inter). Les héberger dans le dépôt est une évolution possible.
+- **Accessibilité** : vérifiée par calcul des contrastes et lecture du code (boutons de 44 px, libellés, focus), pas avec un lecteur d'écran ; `prefers-reduced-motion` n'est pas géré.
+- **Maquettes** : deux filtres de l'accueil dessinés dans les maquettes (« Ksar », « Prix maximum ») n'existent pas, faute de paramètre correspondant dans l'API.
 
 ## 9.2 Évolutions
 
@@ -483,6 +542,7 @@ Bibliothèques et documentations utilisées (versions dans les `package.json`) :
 - cors : https://github.com/expressjs/cors ; dotenv : https://github.com/motdotla/dotenv
 - swagger-jsdoc : https://github.com/Surnet/swagger-jsdoc ; swagger-ui-express : https://github.com/scottie1984/swagger-ui-express ; spécification OpenAPI 3.0 : https://spec.openapis.org/oas/v3.0.3
 - Docker et Docker Compose : https://docs.docker.com ; Nginx : https://nginx.org/en/docs/
+- Google Fonts : Space Grotesk (https://fonts.google.com/specimen/Space+Grotesk) et Inter (https://fonts.google.com/specimen/Inter)
 - Playwright (captures d'écran) : https://playwright.dev ; Mermaid (schémas) : https://mermaid.js.org ; Pandoc (génération du PDF) : https://pandoc.org
 
-Images : l'application n'embarque aucune photo ni illustration externe. Les captures de `docs/captures/` et `docs/swagger.png` sont des copies d'écran de l'application elle-même ; les schémas de `docs/schemas/` sont produits à partir des fichiers Mermaid (`.mmd`) du dépôt.
+Images : l'application n'embarque aucune photo ni image externe. Les illustrations de ksar et les plans sont des dessins SVG écrits dans le code du projet (`frontend/src/app/shared/ksar-art/`, `plan-ksour/`). Les captures de `docs/captures/` et `docs/swagger.png` sont des copies d'écran de l'application elle-même ; les schémas de `docs/schemas/` sont produits à partir des fichiers Mermaid (`.mmd`) du dépôt, avec un thème aux couleurs de la charte ; les images de `docs/maquettes/` sont des rendus des maquettes de Mohamed.
