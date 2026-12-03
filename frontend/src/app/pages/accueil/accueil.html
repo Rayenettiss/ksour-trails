@@ -6,7 +6,7 @@
     <p class="intro">Composez un circuit, choisissez un départ et réservez votre place.</p>
     <form class="recherche" role="search" (submit)="$event.preventDefault(); rechercher()">
       <label class="sr-only" for="accueil-recherche">Rechercher un ksar</label>
-      <input id="accueil-recherche" type="search" [formControl]="recherche" placeholder="Rechercher un ksar" />
+      <input id="accueil-recherche" type="search" [formControl]="recherche" placeholder="Nom d'un ksar" />
       <button type="submit" class="btn-ocre">Rechercher</button>
     </form>
   </div>
