@@ -3,7 +3,7 @@
 @if (chargement()) {
   <p role="status">Chargement des circuits...</p>
 } @else if (erreur()) {
-  <p role="alert" class="erreur">Impossible de charger les circuits. Vérifiez que l'API est démarrée.</p>
+  <p role="alert" class="erreur serveur">Impossible de charger les circuits. Vérifiez que l'API est démarrée.</p>
   <button type="button" class="principal" (click)="charger(true)">Réessayer</button>
 } @else {
   <app-circuit-form

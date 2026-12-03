@@ -34,7 +34,7 @@ header {
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.75rem;
+  gap: 0 1.15rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -45,7 +45,7 @@ nav a {
   align-items: center;
   min-height: 44px; // cible tactile
   color: var(--encre);
-  font: 500 0.95rem var(--police-texte);
+  font: 500 0.9rem var(--police-texte);
   text-decoration: none;
 
   &:hover,
@@ -61,6 +61,7 @@ nav a {
 
 .compte {
   display: flex;
+  margin-left: auto;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
@@ -89,7 +90,7 @@ nav a {
 }
 
 // Petit écran : le menu se replie sous la marque et s'ouvre avec le bouton.
-@media (max-width: 56rem) {
+@media (max-width: 64rem) {
   .menu-bouton {
     display: inline-flex;
   }

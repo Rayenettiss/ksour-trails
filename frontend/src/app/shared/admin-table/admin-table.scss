@@ -1,66 +1,51 @@
 :host {
   display: block;
   overflow-x: auto; // le tableau défile sur téléphone au lieu de déborder de la page
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  background: var(--blanc);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
 }
 
 caption {
-  padding: 0.5rem 0;
+  padding: 1rem 1rem 0.5rem;
   text-align: left;
-  font-weight: 600;
-  color: #7a3e1d;
+  font: 700 1.1rem var(--police-titre);
 }
 
 th,
 td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #e3d5c0;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--bordure);
   text-align: left;
   vertical-align: top;
 }
 
 th {
-  background: #f3eee6;
+  background: var(--sable);
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
 }
 
 tr.modifie td {
-  background: #fff8e6;
+  background: var(--alerte-fond);
 }
 
 .actions {
+  display: flex;
+  gap: 0.5rem;
   white-space: nowrap;
+}
+
+button {
+  padding: 0 1rem;
+  font-size: 0.85rem;
 }
 
 .erreur {
   margin: 0;
-  color: #a11d1d;
-}
-
-button {
-  padding: 0.35rem 0.75rem;
-  border: 0;
-  border-radius: 4px;
-  font: inherit;
-  cursor: pointer;
-
-  &.danger {
-    background: #a11d1d;
-    color: #fff;
-  }
-
-  &.secondaire {
-    background: #fff;
-    color: #3d3228;
-    border: 1px solid #6b5b4b;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 2px;
-  }
 }

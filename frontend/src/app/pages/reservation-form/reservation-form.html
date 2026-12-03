@@ -56,6 +56,7 @@
         idChamp="nb-personnes"
         [valeur]="nbPersonnes()"
         [max]="restantes()"
+        [invalide]="form.controls.nbPersonnes.invalid && (form.controls.nbPersonnes.touched || form.controls.nbPersonnes.dirty)"
         (valeurChange)="changerPlaces($event)"
         (quitte)="form.controls.nbPersonnes.markAsTouched()"
       />

@@ -82,6 +82,7 @@ button,
   color: var(--palmier);
   font: 600 0.95rem/1.2 var(--police-texte);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 
   &:hover {
@@ -166,8 +167,8 @@ input[type='radio'] {
 }
 
 // Champ invalide : bordure rouge de 2 px, comme sur les maquettes.
-input[aria-invalid='true'],
-input.ng-invalid.ng-touched,
+input:not([type='checkbox']):not([type='radio'])[aria-invalid='true'],
+input:not([type='checkbox']):not([type='radio']).ng-invalid.ng-touched,
 select.ng-invalid.ng-touched {
   border: 2px solid var(--erreur);
   background: var(--blanc);
