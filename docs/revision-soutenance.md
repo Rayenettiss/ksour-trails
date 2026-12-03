@@ -177,6 +177,10 @@ Les messages d'erreur à connaître : « Il ne reste que N places : réduisez le
 - Journal de chaque prompt dans `docs/prompts/NNN-*.md` ; agents dans `.claude/agents/`, skills dans `.claude/skills/`, attribution dans `docs/agents-et-skills.md`.
 - Documents : `README.md`, `rapport/rapport.pdf`, `presentation/ksour-trails.pptx`, `docs/cahier-des-charges.md`.
 
+## 13bis. Agents et skills (à savoir expliquer)
+
+Un agent est un rôle avec un périmètre (`.claude/agents/` : backend, frontend, docker, tests, docs, reviewer). Un skill est une méthode réutilisable (`.claude/skills/`, 17 au total). `CLAUDE.md` fixe les règles communes. Chaque prompt suit : agent, skills, branche, commits, journal `docs/prompts/NNN-*.md`, PR, relecture, fusion par l'étudiant (les agents ne fusionnent jamais). Questions détaillées : `docs/revision-questions.md`, section R ; tableau complet : `docs/agents-et-skills.md`.
+
 ## 14. Questions pièges et réponses honnêtes
 
 - **« Pourquoi pas Angular Material ? »** Le sujet ne l'impose pas. J'ai écrit mon propre CSS (variables CSS, composants maison) pour ne pas ajouter de dépendance et pouvoir expliquer chaque ligne. *Si on me demande comment j'utiliserais Material : on importerait les composants dont on a besoin (bouton, champ, tableau) et on les placerait à la place de mes composants.*

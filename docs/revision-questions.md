@@ -459,7 +459,7 @@ Une demande d'intégration d'une branche dans `main`, avec relecture. Mes PR #1 
 **131. ⭐ Comment suis-tu le projet ?**
 Issues GitHub (une par tâche) et tableau Kanban GitHub Projects : Backlog, À faire, En cours, En revue, Terminé. Détail dans `docs/issues.md`.
 
-**132. ⭐⭐ Rôle des agents dans ton projet ?**
+**132. ⭐⭐ Rôle des agents dans ton projet ?** (détail : section R)
 Des agents Claude Code spécialisés (`.claude/agents/` : backend, frontend, docker, tests, docs, reviewer) avec des compétences (`.claude/skills/`). Chaque prompt est journalisé dans `docs/prompts/NNN-*.md`. L'agent reviewer relit avant fusion. Je valide et fusionne moi-même : les agents ne fusionnent jamais.
 
 **133. ⭐⭐ Qu'as-tu fait toi-même ?**
@@ -505,6 +505,75 @@ Choisis un fichier et prépare-toi à le lire en entier à voix haute :
 7. `circuits/circuit.service.spec.ts` : ce que vérifie chaque test.
 8. `backend/src/middleware/auth.js` et une route Swagger (`backend/src/routes/circuits.js`).
 9. `docker-compose.yml`, `frontend/Dockerfile`, `backend/Dockerfile`.
+
+## R. Agents et skills : comment on les utilise (question probable)
+
+Documents de référence : `docs/agents-et-skills.md`, `CLAUDE.md`, `.claude/agents/`, `.claude/skills/`, `docs/prompts/`.
+
+**141. ⭐ Qu'est-ce qu'un agent Claude dans ton projet ?**
+Un assistant spécialisé décrit par un fichier Markdown dans `.claude/agents/` : un nom, une description (quand l'utiliser), la liste de ses skills et ses consignes (mission, périmètre, vérifications). J'en ai 6 : `backend`, `frontend`, `docker`, `tests`, `docs`, `reviewer`. Chacun a un périmètre : le `frontend` ne touche que `frontend/`, le `reviewer` est en lecture seule.
+
+**142. ⭐ Qu'est-ce qu'un skill ?**
+Un dossier `.claude/skills/<nom>/SKILL.md` qui contient une méthode pour faire une sorte de tâche : par exemple `business-rules` explique comment écrire les règles métier en fonctions pures testables. L'agent charge le skill quand la tâche correspond. J'en ai 17 (API, Angular, Docker, Git, documentation).
+
+**143. ⭐ Différence entre agent et skill ?**
+L'agent est « qui » : un rôle avec un périmètre. Le skill est « comment » : une méthode réutilisable. Un agent déclare les skills qu'il applique (ligne `skills:` en tête de son fichier) ; un skill peut servir plusieurs agents (`git-pr-workflow`, `prompt-journal`, `kanban-issues` servent tous les agents).
+
+**144. ⭐ Pourquoi des agents spécialisés plutôt qu'un seul ?**
+Chaque agent reste concentré sur un domaine avec ses règles, produit un travail plus cohérent, et le périmètre limite les dégâts (un agent backend ne modifie pas le front). Le travail est aussi plus facile à tracer et à expliquer.
+
+**145. ⭐ Quel agent a fait quoi ?**
+- `backend` : API, base, règles métier, JWT, Swagger (prompts 004 à 011).
+- `docker` : Dockerfiles, compose, vérification (013, 025, 026, 030).
+- `tests` : tests backend et Angular (012, 024).
+- `frontend` : application Angular (014 à 023, puis la refonte 032).
+- `docs` : README, rapport, présentation (027 à 031, 033).
+- `reviewer` : relecture indépendante après chaque PR importante.
+Tableau complet : `docs/agents-et-skills.md`, section 2.
+
+**146. ⭐ Comment se déroule un prompt, de bout en bout ?**
+1) Le plan `docs/prompts/PLAN.md` découpe le projet en prompts courts. 2) Pour chaque prompt on délègue à l'agent concerné, qui applique ses skills. 3) Il travaille sur une branche `feature/...`, fait de petits commits au format `type(scope): résumé (prompt NNN)`. 4) Il écrit le journal `docs/prompts/NNN-*.md`. 5) Il ouvre une Pull Request liée à l'Issue (`Closes #N`). 6) Le `reviewer` relit. 7) Moi : je relis, je complète « Ce que j'ai compris / modifié », et je fusionne.
+
+**147. ⭐ Qu'est-ce que `CLAUDE.md` ?**
+Le fichier d'instructions du projet, lu par les agents à chaque session : la stack, les règles de travail (un prompt = une tâche courte, une branche par fonctionnalité, format des commits, aucun secret, chaque endpoint documenté, code simple), la délégation aux agents, les rôles et les règles métier clés.
+
+**148. ⭐ Que contient le journal d'un prompt ?**
+Le prompt exact donné, l'agent et les skills utilisés, le résultat, les vérifications faites, et une section « Ce que j'ai compris / modifié » que je rédige moi-même. Le professeur peut ainsi suivre le travail prompt par prompt. Le skill correspondant est `prompt-journal`.
+
+**149. ⭐ Comment garantis-tu la qualité du travail des agents ?**
+Garde-fous (`docs/agents-et-skills.md`, section 4) : un agent n'écrit « testé » que s'il a exécuté la commande ; en cas de blocage il l'écrit dans `docs/prompts/BLOCAGES.md` et s'arrête ; aucun secret dans le dépôt ; relecture par le `reviewer` ; et seul moi je fusionne les PR.
+
+**150. ⭐ Les agents fusionnent-ils les Pull Requests ?**
+Non, jamais : c'est écrit dans `CLAUDE.md`. Je relis et je fusionne moi-même, c'est mon point de contrôle.
+
+**151. ⭐⭐ À quoi sert l'agent `reviewer` ?**
+C'est un second regard indépendant : celui qui a écrit le code ne s'évalue pas lui-même. Il est en lecture seule (outils Read, Grep, Glob, Bash) et suit une checklist : cahier des charges, exigences du cours (@Input/@Output, @if/@for, pipe, formulaire réactif, HttpClient, Signals, tests), API (codes HTTP, Swagger complet), sécurité, qualité, Git, vérification réelle des commandes. Il rend un verdict argumenté ; je l'ai lancé sur les PR #65 et #67, et les verdicts sont dans les journaux 032 et 033.
+
+**152. ⭐⭐ Donne un exemple concret de skill et de ce qu'il a produit.**
+`business-rules` : les règles métier sont écrites en fonctions pures dans `backend/src/rules/` (`departs.js`, `circuits.js`…), testées avec `node:test` (43 tests), la route traduit l'échec en 409 ou 400. Autre exemple : `swagger-openapi-docs` impose de documenter chaque endpoint (description, paramètres, corps, codes), d'où les 29 endpoints de `/api-docs`.
+
+**153. ⭐⭐ Comment les tâches planifiées interviennent-elles ?**
+Deux tâches planifiées (15 h et 21 h, heure de Tunis) lançaient une session qui prenait les deux prochains prompts non faits du plan et les déléguait aux agents. Cela donne un historique de commits régulier.
+
+**154. ⭐⭐ Comment suis-tu l'avancement ?**
+Une Issue GitHub « Prompt NNN — … » par prompt, liée à la PR, commentée au fil de l'avancement (skill `kanban-issues`), et un tableau Kanban GitHub Projects.
+
+**155. ⭐⭐ Peux-tu expliquer le code que les agents ont écrit ?**
+Oui, c'est le but : `CLAUDE.md` impose que le code reste simple et lisible pour pouvoir l'expliquer en soutenance. J'ai relu chaque PR, testé le résultat et complété les journaux. Prépare 2 ou 3 fichiers que tu sais lire en entier (section P). Réponds honnêtement sur ce que tu as fait toi-même (choix, validations, tests, corrections demandées, refonte du design après avoir rejeté la première version).
+
+**156. ⭐⭐ Qu'est-ce qui a mal fonctionné avec les agents ? (réponse honnête)**
+- Docker : les agents n'ont pas pu démarrer la pile (Docker Hub inaccessible dans leur environnement), donc c'est moi qui dois la vérifier sur ma machine.
+- Un agent ne peut pas lancer un autre agent : la relecture du `reviewer` est lancée par la session principale.
+- Un agent n'a pas pu fermer une Issue (règle du skill) : je le fais à la main.
+- Le premier design ne me plaisait pas : je suis passé par des maquettes validées avant de refaire l'interface (prompt 032).
+
+**157. ⭐⭐⭐ Quels sont les risques d'utiliser des agents, et comment les limites-tu ?**
+Code non compris, erreurs répétées, secrets commités, « testé » affirmé sans test. Mes réponses : périmètres, consignes dans `CLAUDE.md`, vérification réelle obligatoire, `reviewer`, journal avec ma compréhension, relecture et fusion par moi.
+
+**158. ⭐⭐ Pourquoi un journal de prompts ?**
+Preuve de traçabilité : quel prompt, quel agent, quel résultat, et ce que j'ai compris. Le professeur lit ces fichiers pour juger le travail avec les agents (`docs/prompts/README.md` en donne la liste).
+
+**Phrases à retenir** : *un agent = un rôle avec un périmètre ; un skill = une méthode réutilisable ; CLAUDE.md = les règles communes ; je fusionne seul ; tout est tracé dans `docs/prompts/`.*
 
 ## Q. Mini-phrases à connaître
 
