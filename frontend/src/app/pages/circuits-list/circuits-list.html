@@ -1,38 +1,58 @@
-<h1>Les circuits</h1>
+<app-page-entete titre="Circuits" [sousTitre]="sousTitre()" />
 
-<form class="filtres" role="search" (submit)="$event.preventDefault()">
-  <div>
-    <label for="difficulte">Difficulté</label>
-    <select id="difficulte" [formControl]="difficulte">
-      <option value="">Toutes les difficultés</option>
-      @for (d of difficultes; track d) {
-        <option [value]="d">{{ d }}</option>
-      }
-    </select>
-  </div>
-  <div>
-    <label for="duree">Durée</label>
-    <select id="duree" [formControl]="dureeMax">
-      <option value="">Toutes les durées</option>
-      @for (m of durees; track m) {
-        <option [value]="m">Jusqu'à {{ m | duree }}</option>
-      }
-    </select>
-  </div>
-  <button type="button" (click)="reinitialiser()">Réinitialiser</button>
-</form>
+<div class="conteneur mise-en-page">
+  <aside class="filtres-bloc" aria-label="Filtres">
+    <h2>Filtrer</h2>
+    <form class="filtres" role="search" (submit)="$event.preventDefault()">
+      <div class="champ">
+        <label for="difficulte">Difficulté</label>
+        <select id="difficulte" [formControl]="difficulte">
+          <option value="">Toutes les difficultés</option>
+          @for (d of difficultes; track d) {
+            <option [value]="d">{{ d }}</option>
+          }
+        </select>
+      </div>
+      <div class="champ">
+        <label for="duree">Durée</label>
+        <select id="duree" [formControl]="dureeMax">
+          <option value="">Toutes les durées</option>
+          @for (m of durees; track m) {
+            <option [value]="m">Jusqu'à {{ m | duree }}</option>
+          }
+        </select>
+      </div>
+      <button type="button" (click)="reinitialiser()">Réinitialiser</button>
+    </form>
+  </aside>
 
-@if (chargement()) {
-  <p role="status">Chargement des circuits...</p>
-} @else if (erreur()) {
-  <p role="alert" class="erreur">Impossible de charger les circuits. Vérifiez que l'API est démarrée puis rechargez la page.</p>
-} @else if (circuits().length === 0) {
-  <p role="status">Aucun circuit ne correspond à vos filtres.</p>
-} @else {
-  <p role="status">{{ circuits().length }} circuit{{ circuits().length > 1 ? 's trouvés' : ' trouvé' }}</p>
-  <ul class="grille">
-    @for (c of circuits(); track c.id) {
-      <li><app-circuit-card [circuit]="c" (choisi)="ouvrirFiche($event)" /></li>
+  <section class="resultats" aria-label="Résultats">
+    @if (chargement()) {
+      <p role="status">Chargement des circuits...</p>
+    } @else if (erreur()) {
+      <p role="alert" class="erreur serveur">Impossible de charger les circuits. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+    } @else if (circuits().length === 0) {
+      <p role="status" class="vide">Aucun circuit ne correspond à vos filtres.</p>
+    } @else {
+      <p role="status" class="compte">{{ circuits().length }} circuit{{ circuits().length > 1 ? 's trouvés' : ' trouvé' }}</p>
+      <ul class="liste">
+        @for (c of circuits(); track c.id) {
+          <li><app-circuit-card [circuit]="c" disposition="horizontal" (choisi)="ouvrirFiche($event)" /></li>
+        }
+      </ul>
     }
-  </ul>
-}
+    <div class="invitation">
+      <div>
+        <strong>Aucun circuit ne vous convient ?</strong>
+        <p>Composez le vôtre en choisissant au moins deux ksour.</p>
+      </div>
+      <a class="btn btn-plein" routerLink="/constructeur">Ouvrir le constructeur</a>
+    </div>
+  </section>
+
+  <aside class="carte-bloc" aria-label="Carte">
+    @if (ksour().length > 0) {
+      <app-plan-ksour format="haut" [ksour]="ksour()" />
+    }
+  </aside>
+</div>

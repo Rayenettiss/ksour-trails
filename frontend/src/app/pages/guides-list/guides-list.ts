@@ -4,8 +4,11 @@ import { Guide } from '../../guides/guide.model';
 import { GuideService } from '../../guides/guide.service';
 
 // Page publique : guides actifs (GET /guides). Trois états : chargement, erreur, liste vide.
+import { PageEntete } from '../../shared/page-entete/page-entete';
+
 @Component({
   selector: 'app-guides-list',
+  imports: [PageEntete],
   templateUrl: './guides-list.html',
   styleUrl: './guides-list.scss',
 })

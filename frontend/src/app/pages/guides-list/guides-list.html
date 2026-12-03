@@ -1,9 +1,11 @@
-<h1>Les guides</h1>
+<app-page-entete titre="Les guides" sousTitre="Des guides locaux pour vous accompagner." />
+
+<div class="conteneur">
 
 @if (chargement()) {
   <p role="status">Chargement des guides...</p>
 } @else if (erreur()) {
-  <p role="alert" class="erreur">Impossible de charger les guides. Vérifiez que l'API est démarrée.</p>
+  <p role="alert" class="erreur serveur">Impossible de charger les guides. Vérifiez que l'API est démarrée.</p>
   <button type="button" (click)="charger()">Réessayer</button>
 } @else if (guides().length === 0) {
   <p role="status">Aucun guide n'est disponible pour le moment.</p>
@@ -24,3 +26,4 @@
     }
   </ul>
 }
+</div>

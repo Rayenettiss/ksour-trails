@@ -1,23 +1,28 @@
-import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of, switchMap, tap } from 'rxjs';
 import { Circuit, Difficulte } from '../../circuits/circuit.model';
 import { CircuitService } from '../../circuits/circuit.service';
 import { CircuitCard } from '../../circuits/circuit-card/circuit-card';
+import { Ksar } from '../../ksour/ksar.model';
+import { KsarService } from '../../ksour/ksar.service';
+import { PageEntete } from '../../shared/page-entete/page-entete';
 import { DureePipe } from '../../shared/pipes/duree.pipe';
+import { PlanKsour } from '../../shared/plan-ksour/plan-ksour';
 
 // Page liste : les filtres vivent dans l'URL (?difficulte=...&duree_max=...),
 // donc un lien ou un rechargement garde le filtre.
 @Component({
   selector: 'app-circuits-list',
-  imports: [ReactiveFormsModule, CircuitCard, DureePipe],
+  imports: [ReactiveFormsModule, RouterLink, CircuitCard, DureePipe, PageEntete, PlanKsour],
   templateUrl: './circuits-list.html',
   styleUrl: './circuits-list.scss',
 })
 export class CircuitsList implements OnInit {
   private readonly service = inject(CircuitService);
+  private readonly ksarService = inject(KsarService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -28,13 +33,23 @@ export class CircuitsList implements OnInit {
 
   // signals : le template se met à jour sans rechargement
   readonly circuits = signal<Circuit[]>([]);
+  readonly ksour = signal<Ksar[]>([]); // pour le plan schématique
   readonly chargement = signal(true);
   readonly erreur = signal(false);
+  readonly sousTitre = computed(() =>
+    this.chargement() || this.erreur() ? 'À parcourir avec un guide local.' : `${this.circuits().length} circuit${this.circuits().length > 1 ? 's' : ''} à parcourir avec un guide local.`,
+  );
 
   readonly difficulte = new FormControl('', { nonNullable: true });
   readonly dureeMax = new FormControl('', { nonNullable: true });
 
   ngOnInit(): void {
+    // Le plan est un décor : si la liste des ksour échoue, la page des circuits reste utilisable.
+    this.ksarService
+      .lister()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({ next: (liste) => this.ksour.set(liste), error: () => this.ksour.set([]) });
+
     // Chaque changement des paramètres d'URL relance la requête (switchMap annule la précédente).
     this.route.queryParamMap
       .pipe(

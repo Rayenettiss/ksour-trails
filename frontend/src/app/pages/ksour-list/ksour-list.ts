@@ -9,9 +9,11 @@ import { KsarCard } from '../../ksour/ksar-card/ksar-card';
 
 // Page liste : la recherche et le filtre vivent dans l'URL (?q=...&periode=...),
 // donc un lien ou un rechargement garde les filtres.
+import { PageEntete } from '../../shared/page-entete/page-entete';
+
 @Component({
   selector: 'app-ksour-list',
-  imports: [ReactiveFormsModule, KsarCard],
+  imports: [ReactiveFormsModule, KsarCard, PageEntete],
   templateUrl: './ksour-list.html',
   styleUrl: './ksour-list.scss',
 })

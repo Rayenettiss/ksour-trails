@@ -1,35 +1,30 @@
-h1 {
-  color: #7a3e1d;
-}
-
 .grille {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 article {
-  box-sizing: border-box;
   height: 100%;
-  padding: 1rem;
-  background: #fff;
-  border: 1px solid #e3d5c0;
-  border-radius: 8px;
+  padding: 1.4rem;
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  background: var(--blanc);
 }
 
 h2 {
   margin: 0 0 0.5rem;
-  font-size: 1.2rem;
-  color: #7a3e1d;
+  font-size: 1.3rem;
 }
 
 p {
   margin: 0 0 0.5rem;
 }
 
-.erreur {
-  color: #7f1d1d;
+.langues {
+  color: var(--texte-secondaire);
+  font-weight: 500;
 }

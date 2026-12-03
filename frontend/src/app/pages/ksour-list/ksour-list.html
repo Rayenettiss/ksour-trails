@@ -1,4 +1,6 @@
-<h1>Les ksour</h1>
+<app-page-entete titre="Les ksour" sousTitre="Cinq ksour du Sud tunisien à découvrir." />
+
+<div class="conteneur">
 
 <form class="filtres" role="search" (submit)="$event.preventDefault()">
   <div>
@@ -14,13 +16,13 @@
       }
     </select>
   </div>
-  <button type="button" (click)="reinitialiser()">Réinitialiser</button>
+  <button type="button" class="reset" (click)="reinitialiser()">Réinitialiser</button>
 </form>
 
 @if (chargement()) {
   <p role="status">Chargement des ksour...</p>
 } @else if (erreur()) {
-  <p role="alert" class="erreur">Impossible de charger les ksour. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+  <p role="alert" class="erreur serveur">Impossible de charger les ksour. Vérifiez que l'API est démarrée puis rechargez la page.</p>
 } @else if (ksour().length === 0) {
   <p role="status">Aucun ksar ne correspond à votre recherche.</p>
 } @else {
@@ -31,3 +33,4 @@
     }
   </ul>
 }
+</div>
