@@ -4,10 +4,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
 import { messageErreur, urlRetour } from '../../auth/auth-formulaire';
+import { KsarArt } from '../../shared/ksar-art/ksar-art';
 
 @Component({
   selector: 'app-connexion',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, KsarArt],
   templateUrl: './connexion.html',
   styleUrl: '../../auth/auth-formulaire.scss',
 })

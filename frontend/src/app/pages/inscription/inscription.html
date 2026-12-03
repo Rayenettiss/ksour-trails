@@ -1,5 +1,12 @@
+<div class="conteneur">
+<div class="duo">
+<section class="gauche" aria-label="Présentation">
+  <div class="decor"><app-ksar-art mode="bandeau" /></div>
+  <h1>Bienvenue sur Ksour Trails</h1>
+</section>
 <section class="auth">
-  <h1>Inscription</h1>
+  <h2>Inscription</h2>
+  <p class="bas">Déjà inscrit ? <a routerLink="/connexion">Se connecter</a></p>
 
   <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
     <div class="champ">
@@ -57,5 +64,6 @@
     </button>
   </form>
 
-  <p>Déjà inscrit ? <a routerLink="/connexion">Se connecter</a></p>
 </section>
+</div>
+</div>
