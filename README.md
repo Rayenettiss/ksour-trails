@@ -104,7 +104,7 @@ Les 28 Pull Requests ouvertes jusqu'ici (n° 1 à 5, 40 à 62 ; les autres numé
 
 | PR | Branche | Contenu |
 |---|---|---|
-| à renseigner | `fix/polish` | Finitions (prompt 031) : page Guides, README, journal, `docs/TESTS-VENDREDI.md` |
+| #63 | `fix/polish` | Finitions (prompt 031) : page Guides, README, journal, `docs/TESTS-VENDREDI.md` |
 
 Liste de contrôle pour le vendredi : [docs/TESTS-VENDREDI.md](docs/TESTS-VENDREDI.md).
 

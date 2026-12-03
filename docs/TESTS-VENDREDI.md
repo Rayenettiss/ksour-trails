@@ -1,6 +1,6 @@
 # Liste de contrôle du vendredi — Ksour Trails
 
-Pour Mohamed. Cocher chaque ligne après l'avoir faite. Les messages indiqués ont été relevés dans le code et vérifiés par curl ou dans le navigateur sur un lancement sans Docker (prompt 031). **Docker n'a jamais été exécuté par les agents : non vérifié : Docker indisponible** (Docker Hub est inaccessible depuis leur environnement).
+Pour Mohamed. Cocher chaque ligne après l'avoir faite. Les messages indiqués ont été relevés dans le code ; capacité, 401 et 403 ont aussi été vérifiés par curl sur un lancement sans Docker (prompt 031). **Docker n'a jamais été exécuté par les agents : non vérifié : Docker indisponible** (Docker Hub est inaccessible depuis leur environnement).
 
 ## (a) Installation
 
@@ -40,7 +40,7 @@ Le seed crée 5 ksour, 3 circuits et 3 départs de 10 places (à J+7, J+14, J+21
 | Capacité dépassée (API) | `POST /reservations` avec `nb_personnes` 12 | 409 `Il ne reste que 10 places` (ou `Ce départ est complet` s'il n'en reste plus) |
 | Chevauchement (interface) | Guide, créer un départ à la même date et heure qu'un autre | « Chevauche le départ du … (circuit). », bouton bloqué |
 | Chevauchement (API) | `POST /departs` sur le même créneau | 409 `Ce guide a déjà un départ qui se chevauche (départ n° N)` |
-| Annulation à moins de 24 h | Le guide crée un départ dans environ 3 h, le voyageur le réserve, puis ouvre « Mes réservations » | Bouton « Annuler la réservation » désactivé et « Annulation impossible à moins de 24h du départ. » ; l'API répond 409 avec le même texte |
+| Annulation à moins de 24 h | Le guide crée un départ dans environ 3 h, le voyageur le réserve, puis ouvre « Mes réservations » | Bouton « Annuler la réservation » désactivé et « Annulation impossible à moins de 24h du départ. » ; l'API répond 409 « Annulation impossible à moins de 24h du départ » (sans point final) |
 | Route admin refusée (interface) | Connecté en voyageur, ouvrir http://localhost:4200/admin | Retour à l'accueil avec « Accès refusé : cette page est réservée à un autre profil. » |
 | Route admin refusée (API) | Jeton voyageur, `POST /ksour` | 403 `Accès refusé pour ce rôle` |
 | Sans connexion | `POST /ksour` sans jeton | 401 `Authentification requise` |
@@ -57,7 +57,6 @@ Cases à cocher :
 
 - [ ] `cd backend && npm ci && npm test` : 43 tests réussis.
 - [ ] `cd frontend && npm ci && npx ng test --watch=false` : 4 fichiers, 23 tests réussis.
-- [ ] Même commande abrégée, depuis `frontend/` : `ng test --watch=false` (si `ng` est installé globalement ; sinon `npx ng test --watch=false`).
 - [ ] `cd frontend && npx ng build` : build réussi.
 
 ## (e) À faire par Mohamed
@@ -69,4 +68,4 @@ Cases à cocher :
 - [ ] **Captures** : les 18 captures citées par le README existent dans `docs/captures/`. Il manque : une capture d'accueil exploitable (`01-accueil.png` montre une page presque vide, non utilisée dans la présentation) et la courte vidéo de plan B du scénario (jamais enregistrée).
 - [ ] **Confirmer le démarrage Docker** : non vérifié : Docker indisponible. Sur une machine avec accès à Docker Hub : `cp .env.example .env`, `docker compose up --build`, ouvrir http://localhost:4200 et http://localhost:5000/api-docs, rejouer la section (b).
 - [ ] `docker compose down -v` puis relance à froid (`docker compose up --build`) ; vérifier que le seed recrée les données (non vérifié : Docker indisponible).
-- [ ] Fusionner la Pull Request du prompt 031 (numéro à renseigner dans le README), seule PR restante.
+- [ ] Fusionner la Pull Request du prompt 031 (#63), seule PR restante.
