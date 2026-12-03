@@ -1,13 +1,15 @@
-<h1>Mes réservations</h1>
+<app-page-entete titre="Mes réservations" sousTitre="Retrouvez vos départs et annulez jusqu'à 24 h avant." />
+
+<div class="conteneur liste">
 
 @if (chargement()) {
   <p role="status">Chargement de vos réservations...</p>
 } @else if (erreur()) {
-  <p role="alert" class="erreur">Impossible de charger vos réservations. Vérifiez que l'API est démarrée.</p>
+  <p role="alert" class="erreur serveur">Impossible de charger vos réservations. Vérifiez que l'API est démarrée.</p>
   <button type="button" class="reessayer" (click)="recharger()">Réessayer</button>
 } @else if (reservations().length === 0) {
   <p>Vous n'avez pas encore de réservation.</p>
-  <p><a routerLink="/circuits">Découvrir les circuits</a></p>
+  <p><a class="btn btn-plein" routerLink="/circuits">Découvrir les circuits</a></p>
 } @else {
   @for (r of reservations(); track r.id) {
     <app-reservation-card
@@ -24,3 +26,4 @@
     />
   }
 }
+</div>

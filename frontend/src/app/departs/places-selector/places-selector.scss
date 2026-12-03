@@ -4,37 +4,14 @@
   gap: 0.5rem;
 }
 
+// Boutons − et + : cercles de 44 px (cible tactile).
 button {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0;
-  border-radius: 4px;
-  background: #7a3e1d;
-  color: #fff;
-  font-size: 1.25rem;
-  cursor: pointer;
-
-  &:disabled {
-    background: #8a7d72;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #ffd479;
-    outline-offset: 2px;
-  }
+  width: 44px;
+  padding: 0;
+  font-size: 1.3rem;
 }
 
 input {
-  width: 4.5rem;
-  padding: 0.5rem;
-  border: 1px solid #6b5b4b;
-  border-radius: 4px;
-  font: inherit;
+  width: 5rem;
   text-align: center;
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 1px;
-  }
 }

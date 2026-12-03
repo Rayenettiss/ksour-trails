@@ -1,99 +1,151 @@
-:host {
-  display: block;
-  padding: 1rem 1.5rem;
-  max-width: 50rem;
-}
+.contenu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
 
-h1,
-h2 {
-  color: #7a3e1d;
-}
-
-a {
-  color: #7a3e1d;
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 2px;
+  article {
+    flex: 1 1 28rem;
+    min-width: 0;
   }
 }
 
-dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.25rem 1rem;
-}
+.reservation {
+  flex: 0 0 22rem;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
 
-dt {
-  font-weight: 600;
-}
-
-dd {
-  margin: 0;
-}
-
-.difficulte {
-  text-transform: capitalize;
-}
-
-.description {
-  line-height: 1.6;
-}
-
-.etapes li {
-  margin-bottom: 0.25rem;
-}
-
-.ville {
-  color: #5a4a3a;
-}
-
-.departs {
-  display: grid;
-  gap: 0.75rem;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 0.75rem 1rem;
-    background: #fff;
-    border: 1px solid #e3d5c0;
-    border-radius: 8px;
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
   }
 
   p {
-    margin: 0 0 0.25rem;
+    margin: 0.5rem 0 0;
+  }
+}
+
+.prix {
+  font: 700 1.75rem var(--police-titre);
+
+  span {
+    color: var(--texte-secondaire);
+    font: 400 0.95rem var(--police-texte);
+  }
+}
+
+.note {
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+}
+
+section + section {
+  margin-top: 2rem;
+}
+
+article h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+}
+
+.etapes,
+.departs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapes li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  background: var(--blanc);
+}
+
+.numero {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--palmier);
+  color: var(--blanc);
+  font-weight: 700;
+}
+
+.etapes a {
+  color: var(--encre);
+  font: 700 1.05rem var(--police-titre);
+}
+
+.ville {
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+}
+
+.departs li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  background: var(--blanc);
+
+  &.complet {
+    background: #efe8da;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .avertissement {
+    margin-top: 0.6rem;
   }
 }
 
 .quand {
-  font-weight: 600;
+  font: 700 1.05rem var(--police-titre);
+}
 
-  // Seule la première lettre en majuscule (« Mercredi 9 décembre... »).
-  &::first-letter {
-    text-transform: uppercase;
+.guide {
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+}
+
+.droite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.statut.rouge {
+  background: var(--ocre-clair);
+  color: var(--ocre-fonce);
+}
+
+.description {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 60rem) {
+  .reservation {
+    flex: 1 1 100%;
   }
-}
-
-.avertissement {
-  color: #8a4b00;
-}
-
-.bouton {
-  display: inline-block;
-  margin-top: 0.25rem;
-  padding: 0.5rem 1rem;
-  color: #fff;
-  background: #7a3e1d;
-  border-radius: 4px;
-  text-decoration: none;
-
-  &:focus-visible {
-    outline: 3px solid #ffd479;
-    outline-offset: 2px;
-  }
-}
-
-.erreur {
-  color: #9b1c1c;
 }

@@ -4,13 +4,15 @@ import { CircuitBuilderStore } from '../../circuits/circuit-builder.store';
 import { StepsPicker } from '../../circuits/steps-picker/steps-picker';
 import { Ksar } from '../../ksour/ksar.model';
 import { KsarService } from '../../ksour/ksar.service';
+import { PageEntete } from '../../shared/page-entete/page-entete';
+import { PlanKsour } from '../../shared/plan-ksour/plan-ksour';
 import { DureePipe } from '../../shared/pipes/duree.pipe';
 import { PrixTndPipe } from '../../shared/pipes/prix-tnd.pipe';
 
 // Page /constructeur : charge les ksour via le service, l'état du circuit vit dans le store.
 @Component({
   selector: 'app-circuit-builder',
-  imports: [StepsPicker, DureePipe, PrixTndPipe, DecimalPipe],
+  imports: [StepsPicker, DureePipe, PrixTndPipe, DecimalPipe, PageEntete, PlanKsour],
   templateUrl: './circuit-builder.html',
   styleUrl: './circuit-builder.scss',
 })

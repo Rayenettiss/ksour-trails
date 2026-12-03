@@ -1,66 +1,58 @@
-// Styles partagés par les pages Connexion et Inscription.
-.auth {
-  max-width: 28rem;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-}
-
-.champ {
+// Styles partagés par les pages Connexion et Inscription : un panneau illustré à gauche, le formulaire à droite.
+.duo {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
 }
 
-label {
-  font-weight: 600;
-}
+.gauche {
+  position: relative;
+  flex: 1 1 24rem;
+  min-height: 16rem;
+  background: #2b2a3a;
 
-input {
-  padding: 0.5rem;
-  border: 1px solid #6b5b4b;
-  border-radius: 4px;
-  font: inherit;
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 1px;
+  .decor {
+    position: absolute;
+    inset: 0;
   }
 
-  &.ng-invalid.ng-touched {
-    border-color: #a11d1d;
-  }
-}
-
-.erreur {
-  margin: 0;
-  color: #a11d1d; // rouge sombre : contraste suffisant sur fond clair
-  font-size: 0.9rem;
-
-  &.serveur {
-    margin-bottom: 1rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #a11d1d;
-    border-radius: 4px;
+  h1 {
+    position: relative;
+    max-width: 22rem;
+    margin: 0;
+    padding: 2.5rem;
+    color: var(--blanc);
+    font-size: clamp(1.9rem, 5vw, 2.4rem);
   }
 }
 
-button {
-  padding: 0.6rem 1.2rem;
-  border: 0;
-  border-radius: 4px;
-  background: #7a3e1d;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
+.auth {
+  flex: 1 1 24rem;
+  padding: 2.5rem;
+  background: var(--blanc);
 
-  &:disabled {
-    background: #8a7d72;
-    cursor: not-allowed;
+  h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.8rem;
   }
 
-  &:focus-visible {
-    outline: 3px solid #ffd479;
-    outline-offset: 2px;
+  form {
+    max-width: 26rem;
+  }
+
+  button[type='submit'] {
+    min-height: 48px;
+  }
+}
+
+.bas {
+  margin: 0 0 1.4rem;
+  color: var(--texte-secondaire);
+
+  a {
+    color: var(--ocre);
+    font-weight: 600;
   }
 }

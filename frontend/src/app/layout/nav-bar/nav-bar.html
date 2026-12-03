@@ -1,26 +1,46 @@
-<nav aria-label="Navigation principale">
-  <a class="marque" routerLink="/">Ksour Trails</a>
+<header>
+  <div class="barre conteneur">
+    <a class="marque" routerLink="/" (click)="fermer()">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#2E4A3B" />
+        <path d="M6 26V17h6v-5h6v-4h5v9h5v9z" fill="#EFC27A" />
+        <path d="M13 26v-5a2 2 0 0 1 4 0v5z" fill="#2E4A3B" />
+      </svg>
+      Ksour Trails
+    </a>
 
-  <ul>
-    @for (lien of liens; track lien.chemin) {
-      <li>
-        <a [routerLink]="lien.chemin" routerLinkActive="actif">{{ lien.libelle }}</a>
-      </li>
-    }
-    @for (lien of liensSession(); track lien.chemin) {
-      <li>
-        <a [routerLink]="lien.chemin" routerLinkActive="actif">{{ lien.libelle }}</a>
-      </li>
-    }
-  </ul>
+    <!-- Bouton visible seulement sur petit écran : il ouvre ou replie le menu (signal « ouvert ») -->
+    <button type="button" class="menu-bouton" [attr.aria-expanded]="ouvert()" aria-controls="menu-principal" aria-label="Ouvrir le menu" (click)="basculer()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
 
-  <div class="compte">
-    @if (auth.estConnecte()) {
-      <span class="session" data-testid="session">{{ auth.utilisateur()?.nom }} ({{ auth.role() }})</span>
-      <button type="button" (click)="deconnecter()">Déconnexion</button>
-    } @else {
-      <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
-      <a routerLink="/inscription" routerLinkActive="actif">Inscription</a>
-    }
+    <div id="menu-principal" class="menu" [class.ouvert]="ouvert()">
+      <nav aria-label="Navigation principale">
+        <ul>
+          @for (lien of liens; track lien.chemin) {
+            <li>
+              <a [routerLink]="lien.chemin" routerLinkActive="actif" (click)="fermer()">{{ lien.libelle }}</a>
+            </li>
+          }
+          @for (lien of liensSession(); track lien.chemin) {
+            <li>
+              <a [routerLink]="lien.chemin" routerLinkActive="actif" (click)="fermer()">{{ lien.libelle }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="compte">
+        @if (auth.estConnecte()) {
+          <span class="session" data-testid="session">{{ auth.utilisateur()?.nom }} <span class="role">{{ auth.role() }}</span></span>
+          <button type="button" (click)="deconnecter()">Déconnexion</button>
+        } @else {
+          <a class="btn" routerLink="/connexion" (click)="fermer()">Connexion</a>
+          <a class="btn btn-plein" routerLink="/inscription" (click)="fermer()">Créer un compte</a>
+        }
+      </div>
+    </div>
   </div>
-</nav>
+</header>

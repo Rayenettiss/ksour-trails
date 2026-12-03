@@ -1,115 +1,43 @@
-:host {
-  display: block;
-  padding: 1rem 1.5rem;
-  max-width: 40rem;
-}
-
-h1,
-h2 {
-  color: #7a3e1d;
-}
-
-a {
-  color: #7a3e1d;
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 2px;
-  }
+.colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
 }
 
 .resume {
-  margin-bottom: 1.5rem;
-  padding: 0.75rem 1rem;
-  background: #fff;
-  border: 1px solid #e3d5c0;
-  border-radius: 8px;
+  flex: 1 1 24rem;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  background: var(--blanc);
 
   h2 {
-    margin-top: 0;
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+  }
+
+  dl {
+    margin: 0;
   }
 }
 
-dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.25rem 1rem;
-  margin: 0;
-}
+// Le formulaire est une carte avec ombre, comme le bloc « Réserver ce circuit » de la maquette.
+.formulaire {
+  flex: 0 1 24rem;
+  min-width: min(100%, 20rem);
+  padding: 1.6rem;
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
 
-dt {
-  font-weight: 600;
-}
-
-dd {
-  margin: 0;
-}
-
-.quand::first-letter {
-  text-transform: uppercase;
-}
-
-// Avertissement chaleur : non bloquant, mais bien visible (texte sombre sur fond clair).
-.avertissement {
-  margin: 0.75rem 0 0;
-  padding: 0.5rem 0.75rem;
-  color: #6b3a00;
-  background: #fff3d6;
-  border-left: 4px solid #c77700;
-}
-
-.champ {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
-}
-
-label {
-  font-weight: 600;
+  button[type='submit'] {
+    width: 100%;
+    min-height: 48px;
+  }
 }
 
 textarea {
-  padding: 0.5rem;
-  border: 1px solid #6b5b4b;
-  border-radius: 4px;
-  font: inherit;
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 1px;
-  }
-}
-
-.erreur {
-  margin: 0;
-  color: #a11d1d;
-  font-size: 0.9rem;
-
-  &.serveur {
-    margin-bottom: 1rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #a11d1d;
-    border-radius: 4px;
-  }
-}
-
-button[type='submit'] {
-  padding: 0.6rem 1.2rem;
-  border: 0;
-  border-radius: 4px;
-  background: #7a3e1d;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-
-  &:disabled {
-    background: #6f6359;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #ffd479;
-    outline-offset: 2px;
-  }
+  resize: vertical;
 }

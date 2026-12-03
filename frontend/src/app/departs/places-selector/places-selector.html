@@ -7,6 +7,7 @@
     step="1"
     inputmode="numeric"
     [value]="valeur()"
+    [attr.aria-invalid]="invalide()"
     (input)="saisie($event)"
     (blur)="quitte.emit()"
   />

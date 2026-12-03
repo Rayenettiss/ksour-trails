@@ -15,9 +15,11 @@ import { MessageService } from '../../shared/messages/message.service';
 
 // Page /mes-reservations : liste, annulation avec confirmation, bouton désactivé à moins de 24h.
 // Les données serveur arrivent par les services, puis vivent dans des signals.
+import { PageEntete } from '../../shared/page-entete/page-entete';
+
 @Component({
   selector: 'app-mes-reservations',
-  imports: [RouterLink, ReservationCard],
+  imports: [RouterLink, ReservationCard, PageEntete],
   templateUrl: './mes-reservations.html',
   styleUrl: './mes-reservations.scss',
 })

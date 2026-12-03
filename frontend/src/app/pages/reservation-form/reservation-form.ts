@@ -17,9 +17,11 @@ import { dateFuture } from '../../shared/validators/date-future';
 
 // Page /departs/:id/reserver : charge le départ, puis un formulaire réactif dont les règles
 // (capacité, date non passée) reprennent celles de l'API. L'API revalide de toute façon.
+import { PageEntete } from '../../shared/page-entete/page-entete';
+
 @Component({
   selector: 'app-reservation-form',
-  imports: [ReactiveFormsModule, RouterLink, DatePipe, DureePipe, PlacesSelector],
+  imports: [ReactiveFormsModule, RouterLink, DatePipe, DureePipe, PlacesSelector, PageEntete],
   templateUrl: './reservation-form.html',
   styleUrl: './reservation-form.scss',
 })

@@ -19,9 +19,11 @@ import { MessageService } from '../../shared/messages/message.service';
 
 // Page /guide/departs : planning du guide, création et modification d'un départ, voyageurs par départ.
 // La page orchestre : les services chargent, les signals gardent l'état, les composants affichent.
+import { PageEntete } from '../../shared/page-entete/page-entete';
+
 @Component({
   selector: 'app-guide-espace',
-  imports: [DatePipe, DepartForm, ReservationsDepart],
+  imports: [DatePipe, DepartForm, ReservationsDepart, PageEntete],
   templateUrl: './guide-espace.html',
   styleUrl: './guide-espace.scss',
 })

@@ -2,9 +2,11 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 // Coquille de /admin : sous-navigation (Ksour, Circuits, Guides) et zone où s'affiche la page enfant.
+import { PageEntete } from '../../shared/page-entete/page-entete';
+
 @Component({
   selector: 'app-admin-espace',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, PageEntete],
   templateUrl: './admin-espace.html',
   styleUrl: './admin-espace.scss',
 })

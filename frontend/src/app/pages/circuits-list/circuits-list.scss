@@ -1,53 +1,83 @@
-:host {
-  display: block;
-  padding: 1rem 1.5rem;
-}
-
-h1 {
-  color: #7a3e1d;
-}
-
-.filtres {
+.mise-en-page {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
 
-  div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+.filtres-bloc {
+  flex: 0 0 17.5rem;
+  padding: 1.4rem;
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  background: var(--blanc);
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
   }
 }
 
+.resultats {
+  display: flex;
+  flex: 1 1 32rem;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
 
-select,
-button {
-  padding: 0.5rem;
-  font: inherit;
-  border: 1px solid #b9a283;
-  border-radius: 4px;
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 2px;
+  p {
+    margin: 0;
   }
 }
 
-button {
-  background: #fff;
-  cursor: pointer;
-}
-
-.erreur {
-  color: #9b1c1c;
-}
-
-.grille {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.invitation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border: 1.5px dashed #c9b999;
+  border-radius: 18px;
+  background: var(--blanc);
+
+  strong {
+    font: 700 1.15rem var(--police-titre);
+  }
+
+  p {
+    margin-top: 0.3rem;
+    color: var(--texte-secondaire);
+  }
+}
+
+.carte-bloc {
+  flex: 0 0 21rem;
+  min-height: 32rem;
+  display: flex;
+}
+
+app-plan-ksour {
+  flex: 1;
+}
+
+// Petit écran : tout passe en une colonne, la carte vient après la liste.
+@media (max-width: 70rem) {
+  .filtres-bloc,
+  .carte-bloc {
+    flex: 1 1 100%;
+  }
+
+  .carte-bloc {
+    min-height: 28rem;
+  }
 }

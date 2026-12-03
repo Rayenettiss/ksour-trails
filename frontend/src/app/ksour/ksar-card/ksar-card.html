@@ -1,15 +1,24 @@
 <article>
-  <h2>{{ ksar.nom }}</h2>
-  <p class="meta">
-    @if (ksar.ville) {
-      <span>{{ ksar.ville }}</span>
+  <div class="visuel">
+    @if (ksar.photo_url) {
+      <img [src]="ksar.photo_url" [alt]="'Photo de ' + ksar.nom" loading="lazy" />
+    } @else {
+      <app-ksar-art [variante]="ksar.id" />
     }
-    @if (ksar.periode) {
-      <span class="periode">{{ ksar.periode }}</span>
+  </div>
+  <div class="corps">
+    <h2>{{ ksar.nom }}</h2>
+    <p class="meta">
+      @if (ksar.ville) {
+        <span>{{ ksar.ville }}</span>
+      }
+      @if (ksar.periode) {
+        <span class="periode">{{ ksar.periode }}</span>
+      }
+    </p>
+    @if (ksar.description) {
+      <p class="description">{{ ksar.description }}</p>
     }
-  </p>
-  @if (ksar.description) {
-    <p class="description">{{ ksar.description }}</p>
-  }
-  <button type="button" (click)="choisir()" [attr.aria-label]="'Voir la fiche de ' + ksar.nom">Voir la fiche</button>
+    <button type="button" class="principal" (click)="choisir()" [attr.aria-label]="'Voir la fiche de ' + ksar.nom">Voir la fiche</button>
+  </div>
 </article>

@@ -5,10 +5,11 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
 import { messageErreur, urlRetour } from '../../auth/auth-formulaire';
 import { motsDePasseIdentiques } from '../../shared/validators/mots-de-passe-identiques';
+import { KsarArt } from '../../shared/ksar-art/ksar-art';
 
 @Component({
   selector: 'app-inscription',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, KsarArt],
   templateUrl: './inscription.html',
   styleUrl: '../../auth/auth-formulaire.scss',
 })

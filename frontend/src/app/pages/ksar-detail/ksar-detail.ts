@@ -3,13 +3,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, of, switchMap, tap } from 'rxjs';
+import { KsarArt } from '../../shared/ksar-art/ksar-art';
 import { Ksar } from '../../ksour/ksar.model';
 import { KsarService } from '../../ksour/ksar.service';
 
 // Page fiche : lit le paramètre de route :id et charge le ksar correspondant.
 @Component({
   selector: 'app-ksar-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, KsarArt],
   templateUrl: './ksar-detail.html',
   styleUrl: './ksar-detail.scss',
 })

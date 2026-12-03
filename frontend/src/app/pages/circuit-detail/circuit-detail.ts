@@ -11,9 +11,12 @@ import { DureePipe } from '../../shared/pipes/duree.pipe';
 import { PrixTndPipe } from '../../shared/pipes/prix-tnd.pipe';
 
 // Page fiche : lit :id, charge le circuit (étapes incluses) puis ses départs.
+import { BadgeDifficulte } from '../../shared/badge-difficulte/badge-difficulte';
+import { KsarArt } from '../../shared/ksar-art/ksar-art';
+
 @Component({
   selector: 'app-circuit-detail',
-  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, PrixTndPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, PrixTndPipe, KsarArt, BadgeDifficulte],
   templateUrl: './circuit-detail.html',
   styleUrl: './circuit-detail.scss',
 })

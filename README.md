@@ -105,6 +105,7 @@ Les 28 Pull Requests ouvertes jusqu'ici (n° 1 à 5, 40 à 62 ; les autres numé
 | PR | Branche | Contenu |
 |---|---|---|
 | #63 | `fix/polish` | Finitions (prompt 031) : page Guides, README, journal, `docs/TESTS-VENDREDI.md` |
+| #65 | `feature/refonte-design` | Refonte du design d'après les maquettes (prompt 032) : styles, composants d'affichage, captures régénérées |
 
 Liste de contrôle pour le vendredi : [docs/TESTS-VENDREDI.md](docs/TESTS-VENDREDI.md).
 
@@ -126,6 +127,10 @@ npx ng serve
 ```
 
 Autres commandes du backend : `npm run seed` (rejoue le seed), `npm run create-admin` (crée ou met à jour le compte admin à partir de `ADMIN_EMAIL` et `ADMIN_PASSWORD`).
+
+## Polices
+
+L'interface utilise Space Grotesk et Inter, chargées depuis Google Fonts (lien dans `frontend/src/index.html`). Sans accès à Internet, le navigateur affiche des polices de remplacement : l'application reste utilisable, seule l'apparence change légèrement.
 
 ## Tests
 

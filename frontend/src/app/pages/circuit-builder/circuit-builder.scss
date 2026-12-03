@@ -1,82 +1,97 @@
-:host {
-  display: block;
-  padding: 1rem 1.5rem;
-}
-
-h1 {
-  color: #7a3e1d;
-}
-
 .colonnes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 1.5rem;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+.choix {
+  flex: 1 1 34rem;
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+  }
+}
+
+.apercu {
+  height: 16rem;
+  margin-top: 1.5rem;
+}
+
+.recap {
+  flex: 0 1 24rem;
+  min-width: min(100%, 20rem);
+  padding: 1.6rem;
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+  }
 }
 
 .parcours {
-  padding-left: 1.5rem;
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
 
   li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.3rem 0;
+    padding: 0.35rem 0;
   }
 
   .nom {
-    flex: 1 1 8rem;
-    font-weight: bold;
+    display: block;
+    font-weight: 600;
+  }
+
+  .boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+  }
+
+  button {
+    padding: 0 0.9rem;
+    font-size: 0.85rem;
   }
 }
 
-button {
-  padding: 0.4rem 0.7rem;
-  font: inherit;
-  background: #fff;
-  border: 1px solid #b9a283;
-  border-radius: 4px;
-  cursor: pointer;
-
-  &:disabled {
-    color: #6b6b6b;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 2px;
-  }
-}
-
-.regle {
-  padding: 0.5rem 0.75rem;
-  color: #7a1d1d;
-  background: #fbe9e7;
-  border-left: 4px solid #7a1d1d;
+.valide {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: var(--palmier-clair);
+  color: var(--palmier-hover);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .note {
-  color: #5c4a35;
-  font-size: 0.9rem;
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
 }
 
 .totaux {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  gap: 0.9rem;
   margin: 1rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bordure);
 
   dt {
-    color: #5c4a35;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
   dd {
-    margin: 0;
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #7a3e1d;
+    font: 700 1.35rem var(--police-titre);
   }
 }

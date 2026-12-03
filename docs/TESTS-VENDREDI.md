@@ -65,7 +65,7 @@ Cases à cocher :
 - [ ] **« Ce que j'ai compris / modifié »** dans chaque journal `docs/prompts/NNN-*.md` (laissé à compléter partout, y compris `031-finitions.md`).
 - [ ] **Photos des ksour** : l'application n'embarque aucune photo ; ajouter les siennes (champ `photo_url`) et citer la source.
 - [ ] **Tableau Kanban** : vérifier le tableau GitHub Projects « Suivi du projet - Ksour Trails » (les agents ne l'éditent pas).
-- [ ] **Captures** : les 18 captures citées par le README existent dans `docs/captures/`. Il manque : une capture d'accueil exploitable (`01-accueil.png` montre une page presque vide, non utilisée dans la présentation) et la courte vidéo de plan B du scénario (jamais enregistrée).
+- [ ] **Captures** : les 18 captures citées par le README existent dans `docs/captures/`. Elles ont été régénérées avec le nouveau design au prompt 032 (dont une vraie page d'accueil). Il manque : la courte vidéo de plan B du scénario (jamais enregistrée).
 - [ ] **Confirmer le démarrage Docker** : non vérifié : Docker indisponible. Sur une machine avec accès à Docker Hub : `cp .env.example .env`, `docker compose up --build`, ouvrir http://localhost:4200 et http://localhost:5000/api-docs, rejouer la section (b).
 - [ ] `docker compose down -v` puis relance à froid (`docker compose up --build`) ; vérifier que le seed recrée les données (non vérifié : Docker indisponible).
 - [ ] Fusionner la Pull Request du prompt 031 (#63), seule PR restante.

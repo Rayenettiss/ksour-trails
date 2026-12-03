@@ -15,7 +15,7 @@ Ce document décrit comment le projet Ksour Trails est réalisé avec des agents
 | Agent | Rôle | Périmètre | Prompts | Skills |
 |---|---|---|---|---|
 | `backend` | API Express, base, règles métier, auth, Swagger | `backend/` | 004 à 011 | api-crud-resource, swagger-openapi-docs, business-rules, auth-roles-jwt |
-| `frontend` | Application Angular | `frontend/` | 014 à 023 | angular-feature, angular-reactive-forms, angular-signals-store, angular-guards-interceptors |
+| `frontend` | Application Angular | `frontend/` | 014 à 023, 032 | angular-feature, angular-reactive-forms, angular-signals-store, angular-guards-interceptors |
 | `docker` | Conteneurisation et vérification à froid | fichiers Docker | 013, 025, 026, 030 | docker-compose-deploy |
 | `tests` | Tests unitaires | `backend/test/`, `*.spec.ts` | 012, 024 | api-testing, angular-testing, business-rules |
 | `docs` | README, rapport, présentation | `README.md`, `docs/`, `rapport/`, `presentation/` | 027 à 031 | readme-report, rapport-guide-projet, presentation-site, prompt-journal |

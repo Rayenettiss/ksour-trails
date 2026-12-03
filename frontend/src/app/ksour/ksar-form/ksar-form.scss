@@ -1,98 +1,22 @@
 :host {
   display: block;
   margin-bottom: 1.5rem;
-  padding: 0.75rem 1rem;
-  background: #fff;
-  border: 1px solid #e3d5c0;
-  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
 }
 
 h2 {
-  margin-top: 0;
-  color: #7a3e1d;
-  font-size: 1.2rem;
-}
-
-.champ {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
-}
-
-label {
-  font-weight: 600;
-}
-
-input,
-textarea,
-select,
-select {
-  padding: 0.5rem;
-  border: 1px solid #6b5b4b;
-  border-radius: 4px;
-  font: inherit;
-
-  &:focus-visible {
-    outline: 3px solid #7a3e1d;
-    outline-offset: 1px;
-  }
-
-  &[aria-invalid='true'] {
-    border-color: #a11d1d;
-  }
-}
-
-.erreur {
-  margin: 0;
-  color: #a11d1d;
-
-  &.serveur {
-    margin-bottom: 1rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #a11d1d;
-    border-radius: 4px;
-  }
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
-button {
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-radius: 4px;
-  font: inherit;
-  cursor: pointer;
-
-  &.principal {
-    background: #7a3e1d;
-    color: #fff;
-  }
-
-  &.secondaire {
-    background: #fff;
-    color: #3d3228;
-    border: 1px solid #6b5b4b;
-  }
-
-  &:disabled {
-    background: #6f6359;
-    color: #fff;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #ffd479;
-    outline-offset: 2px;
-  }
-}
-
-.ligne {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1rem;
+button[type="submit"] {
+  min-height: 48px;
 }

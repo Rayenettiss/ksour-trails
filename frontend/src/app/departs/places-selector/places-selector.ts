@@ -12,6 +12,7 @@ export class PlacesSelector {
   readonly valeur = input.required<number>();
   readonly max = input.required<number>(); // places restantes du départ
   readonly idChamp = input('nb-personnes'); // pour relier le <label> de la page à la saisie
+  readonly invalide = input(false); // la page indique si la valeur est refusée : bordure rouge + aria-invalid
   readonly valeurChange = output<number>();
   readonly quitte = output<void>(); // le champ perd le focus : la page marque le champ « touché »
 
