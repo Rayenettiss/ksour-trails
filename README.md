@@ -36,7 +36,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-> **Non vérifié ici.** Le démarrage avec Docker n'a pas pu être testé dans l'environnement où ce README a été rédigé (le registre Docker Hub y est inaccessible). Seule la validité du fichier `docker-compose.yml` a été contrôlée (`docker compose config`, prompt 026). Le lancement complet reste à confirmer par Mohamed sur une machine avec accès à Docker Hub. En attendant, le lancement sans Docker ci-dessous a, lui, été exécuté.
+> **Non vérifié : Docker indisponible.** Le démarrage avec Docker n'a pas pu être testé dans l'environnement où ce README a été rédigé (le registre Docker Hub y est inaccessible). Seule la validité du fichier `docker-compose.yml` a été contrôlée (`docker compose config`, prompt 026). Le lancement complet reste à confirmer par Mohamed sur une machine avec accès à Docker Hub. En attendant, le lancement sans Docker ci-dessous a, lui, été exécuté.
 
 Au démarrage, l'API applique les migrations puis crée les données de démonstration (5 ksour, 3 circuits, un guide, 3 départs, 3 comptes).
 

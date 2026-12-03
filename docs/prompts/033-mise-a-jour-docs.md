@@ -65,5 +65,9 @@ Non vérifié : le démarrage Docker ; le rendu du `.pptx` dans PowerPoint (seul
 - Les chiffres (43 et 23 tests, 29 endpoints, 5 ksour, 3 circuits, 2h33, 11,8 km, 35,90 TND, 10 places) viennent des tests, du seed et de l'application ; les durées et prix des maquettes ne sont pas repris.
 - Le schéma des composants d'affichage en Mermaid (flèches croisées) a été jugé illisible et remplacé par un tableau.
 
+## Revue
+Revue indépendante de l'agent `reviewer` (3 décembre 2026) : **Approuvé avec réserves**, aucun défaut bloquant ni important. Vérifié : aucun fichier de `frontend/` ni de `backend/` modifié, liens relatifs (42, 0 cassé), chiffres recoupés avec le code, légendes des captures 06, 16, 17 et 18 exactes, rapport de 40 pages sans page vide, présentation de 12 diapositives avec notes. Non vérifié par lui : Docker, rendu PowerPoint, rejeu des tests.
+Réserves mineures : la capture 19 (mobile) s'arrête dans le bloc de filtres et ne montre pas l'illustration du ksar ; les titres des captures sont en Inter et non en Space Grotesk (limite annoncée) ; ne pas régénérer le PDF du rapport à chaque PR (poids du dépôt) ; licence OFL de Space Grotesk absente des sources.
+
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
