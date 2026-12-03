@@ -178,3 +178,8 @@ Vérifie les messages d'erreur, les états vides et le responsive de base ; reli
 
 ### Prompt 032 — Refonte du design d'après les maquettes (`feature/refonte-design`)
 Refonte visuelle complète du frontend Angular d'après les maquettes validées (palette sable, vert palmier et ocre ; polices Space Grotesk et Inter ; hero avec illustration SVG de ksar ; boutons arrondis ; plan schématique des ksour ; responsive à 360 px). Aucune logique métier, aucun service, aucune route modifiés ; messages d'erreur identiques. Terminé quand : 23 tests réussis, `ng build` sans erreur, scénario de `docs/TESTS-VENDREDI.md` rejoué avec Chromium, captures de `docs/captures` régénérées. Texte exact : `docs/prompts/032-refonte-design.md`.
+
+## E16 — Mise à jour des documents après la refonte
+
+### Prompt 033 — Rapport, présentation et images à jour avec le nouveau design (`docs/regeneration-rapport-presentation`)
+Mise à jour de `rapport/rapport.md` et du PDF (guide d'utilisation avec les nouvelles captures, composants d'affichage, charte graphique), de `presentation/ksour-trails.pptx` et du PDF (12 diapositives dont une sur le processus de design), de `presentation/demo.md`, du README, de `docs/TESTS-VENDREDI.md`, des captures (dont une capture mobile à 360 px) et des schémas. Aucun code frontend ni backend modifié ; Docker non vérifié. Dépend de la PR #65 (prompt 032). Texte exact : `docs/prompts/033-mise-a-jour-docs.md`.
