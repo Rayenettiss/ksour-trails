@@ -40,6 +40,7 @@ Les étapes E0 à E14 ci-dessous gardent leur numérotation d'origine ; seule le
 | E12 | Jeu 3, soir | 028 |
 | E13 | Ven 4, matin | 029, 030 |
 | E14 | Ven 4, soir | 031 |
+| E15 | Ven 4, soir (ajout) | 032 |
 | — | Sam 5 | Marge : aucun nouveau développement |
 
 Déjà faits (E0 bis) : 001, 002 et 003, repris en détail ci-dessous.
@@ -172,3 +173,8 @@ Reprends le prompt 026 : clone propre, `docker compose up --build`, parcours com
 
 ### Prompt 031 — Finitions (`fix/polish`)
 Vérifie les messages d'erreur, les états vides et le responsive de base ; relis le README et le journal des prompts ; liste les Pull Requests restantes à fusionner dans le README ou `docs/`. Aucune nouvelle fonctionnalité. Terminé quand : `main` contient tout et démarre avec Docker.
+
+## E15 — Refonte du design
+
+### Prompt 032 — Refonte du design d'après les maquettes (`feature/refonte-design`)
+Refonte visuelle complète du frontend Angular d'après les maquettes validées (palette sable, vert palmier et ocre ; polices Space Grotesk et Inter ; hero avec illustration SVG de ksar ; boutons arrondis ; plan schématique des ksour ; responsive à 360 px). Aucune logique métier, aucun service, aucune route modifiés ; messages d'erreur identiques. Terminé quand : 23 tests réussis, `ng build` sans erreur, scénario de `docs/TESTS-VENDREDI.md` rejoué avec Chromium, captures de `docs/captures` régénérées. Texte exact : `docs/prompts/032-refonte-design.md`.
