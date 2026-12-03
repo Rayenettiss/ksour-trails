@@ -72,7 +72,7 @@ L'API documente ses 29 endpoints (Auth, Ksour, Circuits, Guides, Départs, Rése
 
 ## Captures de l'application
 
-Captures réelles, prises sans Docker sur les données de démonstration (navigateur Chromium sans interface, 1280 px de large). Elles sont dans [docs/captures/](docs/captures/) :
+Captures réelles du **nouveau design** (refonte du prompt 032), prises sans Docker sur les données de démonstration (navigateur Chromium sans interface, 1280 px de large, sauf la capture 19 en 360 px). Les polices Space Grotesk et Inter n'ont pas pu être téléchargées lors de la prise de vue : les titres y sont rendus en Inter. Elles sont dans [docs/captures/](docs/captures/) :
 
 | Écran | Fichier |
 |---|---|
@@ -94,18 +94,23 @@ Captures réelles, prises sans Docker sur les données de démonstration (naviga
 | Réservation : capacité dépassée (message et bouton bloqué) | `16-reservation-capacite.png` |
 | Espace guide : chevauchement de départs refusé | `17-depart-chevauchement.png` |
 | Mes réservations : annulation à moins de 24 h impossible | `18-annulation-24h.png` |
+| Accueil sur téléphone (360 px) | `19-accueil-mobile.png` |
+
+![Accueil](docs/captures/01-accueil.png)
 
 ![Constructeur de circuit](docs/captures/06-constructeur-circuit.png)
+
+Les maquettes d'origine du design sont rendues dans [docs/maquettes/](docs/maquettes/) ; les schémas d'architecture (Mermaid, SVG et PNG) sont dans [docs/schemas/](docs/schemas/).
 
 
 ## Pull Requests
 
-Les 28 Pull Requests ouvertes jusqu'ici (n° 1 à 5, 40 à 62 ; les autres numéros sont des Issues) sont toutes fusionnées (vérifié avec l'API GitHub : aucune PR ouverte avant celle de ce prompt). Reste à fusionner par Mohamed :
+Les 29 Pull Requests n° 1 à 5 et 40 à 63 (les autres numéros sont des Issues) sont fusionnées (vérifié avec l'API GitHub le 3 décembre 2026). Restent à fusionner par Mohamed, **dans cet ordre** :
 
 | PR | Branche | Contenu |
 |---|---|---|
-| #63 | `fix/polish` | Finitions (prompt 031) : page Guides, README, journal, `docs/TESTS-VENDREDI.md` |
 | #65 | `feature/refonte-design` | Refonte du design d'après les maquettes (prompt 032) : styles, composants d'affichage, captures régénérées |
+| #67 | `docs/regeneration-rapport-presentation` | Rapport, présentation, captures et schémas à jour avec le nouveau design (prompt 033) ; dépend de la #65, à fusionner après elle |
 
 Liste de contrôle pour le vendredi : [docs/TESTS-VENDREDI.md](docs/TESTS-VENDREDI.md).
 
@@ -128,9 +133,9 @@ npx ng serve
 
 Autres commandes du backend : `npm run seed` (rejoue le seed), `npm run create-admin` (crée ou met à jour le compte admin à partir de `ADMIN_EMAIL` et `ADMIN_PASSWORD`).
 
-## Polices
+## Design et polices
 
-L'interface utilise Space Grotesk et Inter, chargées depuis Google Fonts (lien dans `frontend/src/index.html`). Sans accès à Internet, le navigateur affiche des polices de remplacement : l'application reste utilisable, seule l'apparence change légèrement.
+Charte : fond sable `#F5EFE3`, vert palmier `#2E4A3B` (primaire), ocre `#A8481A` (accent), or `#EFC27A`, encre `#1F1B14` ; variables CSS déclarées dans `frontend/src/styles.scss`. L'interface utilise Space Grotesk (titres) et Inter (texte), chargées depuis Google Fonts (lien dans `frontend/src/index.html`). Sans accès à Internet, le navigateur affiche des polices de remplacement : l'application reste utilisable, seule l'apparence change légèrement. Détail et processus de design : chapitres 3.9 et 3.10 du [rapport](rapport/rapport.pdf).
 
 ## Tests
 
@@ -141,6 +146,15 @@ npx ng build                                    # dans frontend/ : compilation d
 ```
 
 Résultats lors de la rédaction : 43 tests backend réussis (règles métier et middleware d'authentification), 23 tests frontend réussis (service des circuits avec `HttpTestingController`, composant `circuit-card`, pipe `duree`, validateur `etapes-valides`), et `ng build` sans erreur.
+
+## Documents
+
+| Document | Fichier |
+|---|---|
+| Rapport et guide du projet (utilisation, architecture, installation) | [rapport/rapport.pdf](rapport/rapport.pdf), source [rapport/rapport.md](rapport/rapport.md) |
+| Présentation de soutenance (12 diapositives, notes d'orateur) | [presentation/ksour-trails.pptx](presentation/ksour-trails.pptx), PDF de secours [presentation/ksour-trails.pdf](presentation/ksour-trails.pdf) |
+| Scénario de démonstration minuté et plan B | [presentation/demo.md](presentation/demo.md) |
+| Liste de contrôle du vendredi | [docs/TESTS-VENDREDI.md](docs/TESTS-VENDREDI.md) |
 
 ## Structure du dépôt
 
@@ -157,10 +171,11 @@ frontend/               application Angular (+ Dockerfile, nginx.conf)
   src/app/pages/        une page par route
   src/app/ksour|circuits|departs|reservations|guides/   modèles, services, composants
   src/app/auth/         service de session, interceptor, guards
-  src/app/shared/       pipes, validateurs, composants réutilisables
-docs/                   cahier des charges, issues, prompts, captures, swagger.png
-rapport/                rapport (prompt 028)
-presentation/           support de soutenance (prompt 029)
+  src/app/shared/       pipes, validateurs, composants réutilisables et d'affichage (ksar-art, badge-difficulte, page-entete, plan-ksour)
+  src/app/layout/       barre de navigation, pied de page
+docs/                   cahier des charges, issues, prompts, captures, maquettes, schemas, swagger.png
+rapport/                rapport.md et rapport.pdf (prompts 028 et 033), rapport.css
+presentation/           ksour-trails.pptx et .pdf (12 diapositives), demo.md, outils/ (scripts de génération)
 docker-compose.yml      db, api, frontend
 .env.example            modèle de configuration
 ```
@@ -186,6 +201,7 @@ Bibliothèques et documentations utilisées (versions des fichiers `package.json
 - cors : https://github.com/expressjs/cors ; dotenv : https://github.com/motdotla/dotenv
 - swagger-jsdoc : https://github.com/Surnet/swagger-jsdoc ; swagger-ui-express : https://github.com/scottie1984/swagger-ui-express ; spécification OpenAPI 3.0 : https://spec.openapis.org/oas/v3.0.3
 - Docker et Docker Compose : https://docs.docker.com ; Nginx : https://nginx.org/en/docs/
-- Playwright (captures d'écran) : https://playwright.dev
+- Google Fonts : Space Grotesk https://fonts.google.com/specimen/Space+Grotesk et Inter https://fonts.google.com/specimen/Inter
+- Playwright (captures d'écran) : https://playwright.dev ; Mermaid (schémas) : https://mermaid.js.org
 
-Images : l'application n'embarque aucune photo ni illustration externe (police système, pas d'image dans `frontend/public` hors `favicon.ico`). Les captures de `docs/` sont des copies d'écran de l'application elle-même.
+Images : l'application n'embarque aucune photo ni image externe (pas d'image dans `frontend/public` hors `favicon.ico`) ; les illustrations de ksar et les plans sont des dessins SVG écrits dans le code (`frontend/src/app/shared/ksar-art/`, `plan-ksour/`). Les captures de `docs/captures/` sont des copies d'écran de l'application elle-même ; `docs/maquettes/` contient les rendus des maquettes de Mohamed.
