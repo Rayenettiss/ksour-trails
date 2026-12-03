@@ -33,5 +33,7 @@ Applique le skill `presentation-site`. Crée la présentation de soutenance qui 
 - La diapositive 5 utilise 3 captures (liste des ksour, constructeur, capacité refusée) plutôt que accueil, constructeur, réservation, car l'accueil est vide.
 - Le `.pptx` contenait des entrées de dossiers dans le zip (avertissement de `validate.py`) : supprimées avec `zip -d`.
 
+- Verdict du reviewer (lecture seule) : prêt à fusionner, aucun problème bloquant. Mineurs : « 12 personnes pour 8 places » (diapositive 5, capture 16) contre 10 places dans `demo.md` car une réservation précédente réduit les places ; critère « scénario rejoué » et « captures avec Docker » non atteint (Docker Hub inaccessible), à faire par Mohamed.
+
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
