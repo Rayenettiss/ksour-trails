@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
 
@@ -31,7 +31,19 @@ export class NavBar {
     return liens;
   });
 
+  // signal : le menu mobile s'ouvre et se replie sans manipuler le DOM.
+  protected readonly ouvert = signal(false);
+
+  protected basculer(): void {
+    this.ouvert.update((o) => !o);
+  }
+
+  protected fermer(): void {
+    this.ouvert.set(false);
+  }
+
   protected deconnecter(): void {
+    this.fermer();
     this.auth.deconnexion();
     this.router.navigateByUrl('/');
   }

@@ -1,34 +1,41 @@
-main {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 1.5rem;
+// Le pied de page reste en bas même quand la page est courte.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
+main {
+  flex: 1;
+}
+
+// Bandeau de message de l'application (erreur réseau, accès refusé...), au-dessus du contenu.
 .message {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  max-width: 64rem;
+  max-width: 80rem;
+  width: calc(100% - 2.5rem);
   margin: 1rem auto 0;
-  padding: 0.75rem 1rem;
-  border: 1px solid #1d4ed8;
-  border-radius: 0.5rem;
-  background: #eff6ff;
-  color: #1e3a8a;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--palmier);
+  border-radius: 12px;
+  background: var(--palmier-clair);
+  color: var(--palmier-hover);
 
   &.erreur {
-    border-color: #b91c1c;
-    background: #fef2f2;
-    color: #7f1d1d;
+    border-color: var(--erreur);
+    background: #fdecea;
+    color: #8c1d18;
   }
 
   button {
+    min-width: 44px;
+    padding: 0;
     border: 0;
-    background: none;
     color: inherit;
     font-size: 1.5rem;
     line-height: 1;
-    cursor: pointer;
   }
 }

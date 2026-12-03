@@ -1,74 +1,117 @@
-nav {
+header {
+  background: var(--sable);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.barre {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding: 0.75rem 1.5rem;
-  background: #7a3e1d; // terre cuite, contraste correct avec le texte blanc
-}
-
-a {
-  color: #fff;
-  text-decoration: none;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-
-  &:hover,
-  &.actif {
-    background: rgba(255, 255, 255, 0.2);
-  }
-
-  // Le focus clavier doit rester visible.
-  &:focus-visible {
-    outline: 3px solid #ffd479;
-    outline-offset: 2px;
-  }
+  padding-block: 0.75rem;
 }
 
 .marque {
-  font-weight: 700;
-  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--encre);
+  font: 700 1.4rem var(--police-titre);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
 }
 
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
+  gap: 0 1.75rem;
   margin: 0;
   padding: 0;
-  flex: 1;
+  list-style: none;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; // cible tactile
+  color: var(--encre);
+  font: 500 0.95rem var(--police-texte);
+  text-decoration: none;
+
+  &:hover,
+  &.actif {
+    color: var(--ocre);
+  }
+
+  &.actif {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
 }
 
 .compte {
   display: flex;
-  gap: 0.5rem;
-}
-
-.compte {
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.75rem;
 }
 
 .session {
-  color: #fff;
-  font-size: 0.95rem;
+  font-weight: 500;
 }
 
-button {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid #fff;
-  border-radius: 4px;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
+.role {
+  margin-left: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--palmier-clair);
+  color: var(--palmier-hover);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.2);
+.menu-bouton {
+  display: none;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--encre);
+}
+
+// Petit écran : le menu se replie sous la marque et s'ouvre avec le bouton.
+@media (max-width: 56rem) {
+  .menu-bouton {
+    display: inline-flex;
   }
 
-  &:focus-visible {
-    outline: 3px solid #ffd479;
-    outline-offset: 2px;
+  .menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 0.75rem;
+
+    &.ouvert {
+      display: flex;
+    }
+  }
+
+  ul {
+    flex-direction: column;
+  }
+
+  nav a {
+    width: 100%;
+    border-bottom: 1px solid var(--bordure);
   }
 }
