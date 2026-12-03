@@ -33,7 +33,7 @@ Clone neuf de `fix/final-check` (commit 4914e29) dans un dossier jetable, `cp .e
 | Étape 6 admin | `POST /ksour` voyageur : 403 ; admin : 201, 6 ksour ensuite |
 | Frontend statique (build servi sur :4200 par un petit serveur Python avec repli `index.html`, Chromium via Playwright) | liste des ksour, recherche, fiche, circuits, constructeur (35,90 TND pour 3 ksour), garde de connexion, connexion voyageur, capacité 12 refusée (message + bouton bloqué) puis 2 valide, réservation créée, annulation, guide : chevauchement refusé (message + bouton bloqué), admin : ksar ajouté ; aucune erreur console |
 | Secrets, arbre (`git grep`) | seules les valeurs factices de `.env.example` ; aucun `.env` suivi (`.gitignore` contient `.env`) |
-| Secrets, historique (199 révisions, toutes branches) | seul `.env.example` a été commité, jamais `.env` ; aucun jeton JWT, clé privée, clé AWS, jeton GitHub ; les seules URL de connexion sont `postgres://ksour:change_me@...` ; mots de passe trouvés : valeurs factices de `.env.example` et secret de test des tests unitaires |
+| Secrets, historique (199 révisions au moment du contrôle, toutes branches) | seul `.env.example` a été commité, jamais `.env` ; aucun jeton JWT, clé privée, clé AWS, jeton GitHub ; les seules URL de connexion sont `postgres://ksour:change_me@...` ; mots de passe trouvés : valeurs factices de `.env.example` et secret de test des tests unitaires |
 
 Non vérifié : Docker indisponible.
 - Build des images (`docker compose build`) : non vérifié : Docker indisponible.
@@ -45,6 +45,8 @@ Non vérifié : Docker indisponible.
 - Docker Hub reste bloqué : pas de contournement (ni miroir ni proxy), pas de `docker compose up`.
 - Dans l'interface, le validateur de chevauchement bloque le bouton avant tout envoi : la réponse 409 de l'API n'est donc visible que par curl ou Swagger ; les deux couches ont été vérifiées séparément.
 - Le serveur statique de test n'est pas Nginx : seule la lecture de `nginx.conf` couvre le routage Angular dans l'image.
+
+- Verdict du reviewer (lecture seule) : prêt à fusionner, aucun problème bloquant. Docker clairement « non vérifié ». Mineurs : nombre de révisions (199 au moment du contrôle, 201 ensuite avec les commits de journal) ; la base du clone est 4914e29 (docs seulement).
 
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
