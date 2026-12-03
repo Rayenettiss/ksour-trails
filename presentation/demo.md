@@ -2,7 +2,7 @@
 
 Durée totale : 4 minutes 30 (6 étapes). Le scénario suit les règles métier du cahier des charges (`docs/cahier-des-charges.md`) et les données du seed.
 
-> **État de vérification.** Ce scénario a été écrit à partir du dépôt et des captures existantes (`docs/captures/`). Il n'a **pas été rejoué de bout en bout avec Docker** : Docker Hub était inaccessible pendant le développement (voir `docs/prompts/BLOCAGES.md`). À répéter une fois avec `docker compose up --build` avant la soutenance (prompt 030).
+> **État de vérification.** Ce scénario a été écrit à partir du dépôt et des captures existantes (`docs/captures/`). Il n'a **pas été rejoué de bout en bout avec Docker** : Docker Hub était inaccessible pendant le développement (voir `docs/prompts/BLOCAGES.md`). Les étapes ont été rejouées sans Docker au prompt 030 (curl et Chromium sur le build statique). À répéter une fois avec `docker compose up --build` avant la soutenance : non vérifié, Docker indisponible.
 
 ## Avant la démonstration
 
