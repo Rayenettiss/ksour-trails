@@ -128,6 +128,10 @@ npx ng serve
 
 Autres commandes du backend : `npm run seed` (rejoue le seed), `npm run create-admin` (crée ou met à jour le compte admin à partir de `ADMIN_EMAIL` et `ADMIN_PASSWORD`).
 
+## Polices
+
+L'interface utilise Space Grotesk et Inter, chargées depuis Google Fonts (lien dans `frontend/src/index.html`). Sans accès à Internet, le navigateur affiche des polices de remplacement : l'application reste utilisable, seule l'apparence change légèrement.
+
 ## Tests
 
 ```bash

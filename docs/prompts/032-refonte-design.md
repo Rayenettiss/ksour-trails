@@ -69,7 +69,9 @@ Non vérifié : les polices Google se chargent dans le navigateur de l'utilisate
 Rapport (`rapport/rapport.md` et PDF : captures et textes décrivant l'ancien design) et présentation (`presentation/ksour-trails.pptx` et PDF). Non refaits ici, comme demandé. `rapport/rapport.md` mentionne par exemple « le départ du 3 décembre » de la capture 17, qui a changé.
 
 ## Revue
-Pull Request n° 65. L'agent `reviewer` n'a pas pu être appelé depuis la session de l'agent frontend (aucun outil de lancement d'agent disponible) : la revue indépendante reste à demander. Contrôle de l'agent frontend, non indépendant : aucun `any` dans `frontend/src`, aucun fichier de service, de route, de guard, d'interceptor ni de `backend/` modifié (`git diff main`), aucun secret ajouté, 23 tests et build réussis.
-
-## Ce que j'ai compris / modifié
-À compléter par l'étudiant.
+Pull Request n° 65. Revue indépendante de l'agent `reviewer` faite après coup (3 décembre 2026) : **Approuvé avec réserves**, aucun défaut bloquant.
+- Vérifié par le reviewer : `npm ci`, 23 tests réussis, `ng build` sans avertissement ; aucune modification de `backend/`, des services, modèles, routes, guards, interceptor ni validateurs ; specs inchangées ; messages d'erreur intacts ; accessibilité et responsive conformes à la lecture du code. Il n'a pas rejoué le scénario Chromium, les contrastes ni les débordements à 360 px (ces contrôles restent ceux de l'agent frontend).
+- Réserve 1 : polices Google chargées depuis un site externe (hors ligne, polices de repli ; `optimization.fonts.inline` désactivé). Mentionné dans le README.
+- Réserve 2 : la page d'accueil et la liste des circuits lisent désormais `CircuitService` et `KsarService` (affichage de la recherche, des filtres et du plan), annoncé dans la PR.
+- Réserve 3 : le rapport (md et PDF), la présentation (pptx et PDF) et une légende de capture décrivent l'ancien design : à régénérer avant le rendu.
+- Détails mineurs : dernier commit sans scope, `aria-label` du bouton de menu inchangé quand il est ouvert, pas de `prefers-reduced-motion`.
