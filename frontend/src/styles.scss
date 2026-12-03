@@ -1,7 +1,310 @@
-// Styles globaux simples ; les styles de chaque composant restent dans son fichier.
+// Styles globaux de Ksour Trails : variables (palette des maquettes), éléments de base
+// et petites classes réutilisées par toutes les pages (boutons, champs, cartes, alertes).
+// Les styles de mise en page propres à un composant restent dans son fichier .scss.
+:root {
+  --sable: #f5efe3; // fond de page
+  --encre: #1f1b14; // texte principal
+  --palmier: #2e4a3b; // couleur primaire
+  --palmier-hover: #1f3328;
+  --palmier-clair: #dce6dc;
+  --ocre: #a8481a; // accent : annulation, recherche
+  --sable-moyen: #eadfcb;
+  --bordure: #d8ccb4;
+  --texte-secondaire: #5c5446;
+  --dore: #efc27a;
+  --erreur: #b3261e;
+  --blanc: #fff;
+  --ocre-clair: #f3dcc6; // fond des badges « intermédiaire » et « complet »
+  --ocre-fonce: #6b2e10; // texte sur --ocre-clair
+  --alerte-fond: #fbefd6;
+  --alerte-bordure: #e4c98a;
+  --alerte-texte: #5c3a00;
+  --desactive-fond: #cfc6b3;
+  --desactive-texte: #4a443a;
+  --ombre: 0 12px 30px rgba(31, 27, 20, 0.1);
+  --police-titre: 'Space Grotesk', system-ui, sans-serif;
+  --police-texte: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #2b2118;
-  background: #fbf6ee;
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--sable);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--police-titre);
+  line-height: 1.15;
+  color: var(--encre);
+}
+
+a {
+  color: var(--palmier);
+}
+
+// Le focus clavier doit toujours rester visible.
+:focus-visible {
+  outline: 3px solid var(--ocre);
+  outline-offset: 2px;
+}
+
+// Largeur commune du contenu des pages.
+.conteneur {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+// ---------- Boutons (vrais <button> ou <a>) : arrondis, 44 px minimum ----------
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border: 1.5px solid var(--palmier);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--palmier);
+  font: 600 0.95rem/1.2 var(--police-texte);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--palmier-clair);
+  }
+
+  // Bouton plein (action principale) : submit, .principal, .btn-plein
+  &[type='submit'],
+  &.principal,
+  &.btn-plein {
+    background: var(--palmier);
+    border-color: var(--palmier);
+    color: var(--blanc);
+
+    &:hover {
+      background: var(--palmier-hover);
+    }
+  }
+
+  &.danger {
+    border-color: var(--ocre);
+    color: var(--ocre);
+
+    &:hover {
+      background: var(--ocre-clair);
+    }
+  }
+
+  &.btn-ocre {
+    background: var(--ocre);
+    border-color: var(--ocre);
+    color: var(--blanc);
+
+    &:hover {
+      background: var(--ocre-fonce);
+    }
+  }
+
+  &.btn-dore {
+    background: var(--dore);
+    border-color: var(--dore);
+    color: var(--encre);
+  }
+
+  &:disabled,
+  &[disabled] {
+    background: var(--desactive-fond);
+    border-color: var(--desactive-fond);
+    color: var(--desactive-texte);
+    cursor: not-allowed;
+  }
+}
+
+// ---------- Champs de formulaire ----------
+label {
+  font: 600 0.85rem var(--police-texte);
+  color: var(--texte-secondaire);
+}
+
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--sable);
+  color: var(--encre);
+  font: 400 0.95rem var(--police-texte);
+}
+
+textarea {
+  padding: 0.6rem 0.75rem;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--palmier);
+}
+
+// Champ invalide : bordure rouge de 2 px, comme sur les maquettes.
+input[aria-invalid='true'],
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border: 2px solid var(--erreur);
+  background: var(--blanc);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+// ---------- Messages ----------
+.erreur {
+  margin: 0;
+  color: var(--erreur);
+  font: 500 0.9rem var(--police-texte);
+}
+
+// Bandeaux d'alerte : erreur du serveur, information, avertissement (chaleur juin-août).
+.erreur.serveur,
+.info,
+.avertissement,
+.alerte {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--alerte-bordure);
+  border-radius: 12px;
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+  font: 400 0.9rem/1.45 var(--police-texte);
+}
+
+.erreur.serveur,
+.alerte.alerte-erreur {
+  border-color: var(--erreur);
+  background: #fdecea;
+  color: #8c1d18;
+}
+
+.info {
+  border-color: var(--bordure);
+  background: var(--blanc);
+  color: var(--encre);
+}
+
+.aide {
+  margin: 0.5rem 0 0;
+  color: #8a2a12; // texte d'aide (ex. annulation impossible)
+  font: 500 0.9rem var(--police-texte);
+}
+
+// ---------- Cartes et badges ----------
+.carte {
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  background: var(--blanc);
+
+  &.annulee,
+  &.refusee,
+  &.passe,
+  &.annule {
+    background: #efe8da;
+  }
+}
+
+.statut,
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--palmier-clair);
+  color: var(--palmier-hover);
+  font: 600 0.8rem/1.2 var(--police-texte);
+  white-space: nowrap;
+}
+
+// Première lettre en majuscule pour les dates (« jeudi 10 décembre » -> « Jeudi... »).
+.quand::first-letter {
+  text-transform: uppercase;
+}
+
+// Listes de description : libellé à gauche, valeur à droite.
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+}
+
+dt {
+  color: var(--texte-secondaire);
+  font-weight: 500;
+}
+
+dd {
+  margin: 0;
+}
+
+// Confirmation avant une action destructive (annulation, suppression).
+.confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--alerte-bordure);
+  border-radius: 12px;
+  background: var(--alerte-fond);
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--alerte-texte);
+  }
+
+  .danger {
+    background: var(--ocre);
+    color: var(--blanc);
+  }
+}
+
+// Texte réservé aux lecteurs d'écran.
+.sr-only {
+  position: absolute;
+  left: -9999px;
 }
