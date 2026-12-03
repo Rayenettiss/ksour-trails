@@ -1,0 +1,124 @@
+<section class="hero">
+  <div class="decor"><app-ksar-art mode="hero" /></div>
+  <div class="conteneur hero-texte">
+    <p class="surtitre">Sud tunisien · Circuits patrimoniaux</p>
+    <h1>Parcourez les ksour avec un guide local</h1>
+    <p class="intro">Composez un circuit, choisissez un départ et réservez votre place.</p>
+    <form class="recherche" role="search" (submit)="$event.preventDefault(); rechercher()">
+      <label class="sr-only" for="accueil-recherche">Rechercher un ksar</label>
+      <input id="accueil-recherche" type="search" [formControl]="recherche" placeholder="Rechercher un ksar" />
+      <button type="submit" class="btn-ocre">Rechercher</button>
+    </form>
+  </div>
+</section>
+
+<!-- Bloc de filtres : il chevauche le bas du hero -->
+<section class="conteneur filtres-zone" aria-label="Filtres">
+  <form class="filtres" (submit)="$event.preventDefault(); voirCircuits()">
+    <div class="champ">
+      <label for="accueil-difficulte">Difficulté</label>
+      <select id="accueil-difficulte" [formControl]="difficulte">
+        <option value="">Toutes</option>
+        @for (d of difficultes; track d.valeur) {
+          <option [value]="d.valeur">{{ d.libelle }}</option>
+        }
+      </select>
+    </div>
+    <div class="champ">
+      <label for="accueil-duree">Durée</label>
+      <select id="accueil-duree" [formControl]="dureeMax">
+        <option value="">Toutes</option>
+        @for (m of durees; track m) {
+          <option [value]="m">Jusqu'à {{ m | duree }}</option>
+        }
+      </select>
+    </div>
+    <button type="submit" class="principal">Voir les circuits</button>
+  </form>
+</section>
+
+<section class="conteneur">
+  <div class="titre-bloc">
+    <div>
+      <h2>Circuits à la une</h2>
+      <p>Des circuits à parcourir à pied avec un guide.</p>
+    </div>
+    <a class="btn" routerLink="/circuits">Tous les circuits</a>
+  </div>
+
+  @if (chargementCircuits()) {
+    <p role="status">Chargement des circuits...</p>
+  } @else if (erreurCircuits()) {
+    <p role="alert" class="erreur serveur">Impossible de charger les circuits. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+  } @else if (aLaUne().length === 0) {
+    <p role="status">Aucun circuit pour le moment.</p>
+  } @else {
+    <ul class="grille">
+      @for (c of aLaUne(); track c.id) {
+        <li><app-circuit-card [circuit]="c" (choisi)="ouvrirCircuit($event)" /></li>
+      }
+    </ul>
+  }
+</section>
+
+<section class="conteneur ksour-zone">
+  <div class="liste-ksour">
+    <h2>Les ksour</h2>
+    <p class="soustitre">Retrouvez-les sur le plan, ou ouvrez une fiche dans la liste.</p>
+    @if (chargementKsour()) {
+      <p role="status">Chargement des ksour...</p>
+    } @else if (erreurKsour()) {
+      <p role="alert" class="erreur serveur">Impossible de charger les ksour.</p>
+    } @else if (ksour().length === 0) {
+      <p role="status">Aucun ksar pour le moment.</p>
+    } @else {
+      <ol>
+        @for (k of ksour(); track k.id; let i = $index) {
+          <li>
+            <span class="numero" aria-hidden="true">{{ i + 1 }}</span>
+            <div>
+              <a class="nom" [routerLink]="['/ksour', k.id]">{{ k.nom }}</a>
+              @if (k.ville) {
+                <div class="detail">{{ k.ville }}</div>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    }
+  </div>
+  <app-plan-ksour class="plan" [ksour]="ksour()" description="Plan schématique des ksour reliés par un circuit" />
+</section>
+
+<section class="etapes-bande">
+  <div class="conteneur">
+    <h2>Comment ça marche</h2>
+    <div class="trois">
+      <div>
+        <span class="chiffre">1</span>
+        <h3>Composez votre circuit</h3>
+        <p>Choisissez au moins deux ksour : durée, distance et prix se calculent en direct.</p>
+      </div>
+      <div>
+        <span class="chiffre">2</span>
+        <h3>Réservez un départ</h3>
+        <p>Sélectionnez une date, indiquez le nombre de personnes, la place est à vous.</p>
+      </div>
+      <div>
+        <span class="chiffre">3</span>
+        <h3>Partez avec un guide local</h3>
+        <p>Annulation possible jusqu'à 24 h avant le départ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="appel">
+  <div class="conteneur appel-contenu">
+    <div>
+      <h2>Vous connaissez ces chemins ?</h2>
+      <p>Proposez vos départs et gérez vos réservations depuis votre espace guide.</p>
+    </div>
+    <a class="btn btn-dore" routerLink="/guide/departs">Espace guide</a>
+  </div>
+</section>
