@@ -23,6 +23,20 @@
     </g>
     <path d="M0 590C260 540 520 580 800 555S1260 580 1440 560V640H0z" fill="#6e3a25" />
   </svg>
+} @else if (mode() === 'bandeau') {
+  <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1440" height="280" fill="#2b2a3a" />
+    <rect y="70" width="1440" height="60" fill="#5b3a3f" />
+    <rect y="130" width="1440" height="50" fill="#a5533a" />
+    <rect y="180" width="1440" height="100" fill="#d98b4a" />
+    <circle cx="1180" cy="190" r="46" fill="#f6d79a" />
+    <path d="M0 230C300 190 600 240 900 215S1300 230 1440 210V280H0z" fill="#8a4b2f" />
+    <g fill="#3a2216">
+      <rect x="1000" y="205" width="260" height="40" />
+      <rect x="1030" y="176" width="70" height="29" />
+      <rect x="1130" y="160" width="80" height="45" />
+    </g>
+  </svg>
 } @else {
   <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="400" height="200" [attr.fill]="ciel().haut" />

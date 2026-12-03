@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 
 // Illustration d'un ksar au coucher du soleil, dessinée en SVG (aucune image externe).
-// Composant de présentation : « mode » choisit le grand décor (hero) ou la vignette (carte),
+// Composant de présentation : « mode » choisit le grand décor (hero), le bandeau des fiches ou la vignette (carte),
 // « variante » change les couleurs du ciel pour que les cartes ne se ressemblent pas toutes.
 const CIELS = [
   { haut: '#5b3a3f', milieu: '#a5533a', bas: '#efc27a', colline: '#8a4b2f' },
@@ -26,7 +26,7 @@ const CIELS = [
   `,
 })
 export class KsarArt {
-  readonly mode = input<'hero' | 'carte'>('carte');
+  readonly mode = input<'hero' | 'bandeau' | 'carte'>('carte');
   readonly variante = input(0);
 
   // computed : les couleurs suivent la variante sans code supplémentaire dans le gabarit.

@@ -1,36 +1,51 @@
-<p><a routerLink="/ksour">&larr; Retour à la liste des ksour</a></p>
-
 @if (chargement()) {
-  <p role="status">Chargement de la fiche...</p>
+  <div class="conteneur"><p role="status">Chargement de la fiche...</p></div>
 } @else if (introuvable()) {
-  <h1>Ksar introuvable</h1>
-  <p role="alert">Ce ksar n'existe pas ou a été supprimé.</p>
+  <div class="conteneur">
+    <h1>Ksar introuvable</h1>
+    <p role="alert">Ce ksar n'existe pas ou a été supprimé.</p>
+    <a class="btn" routerLink="/ksour">&larr; Retour à la liste des ksour</a>
+  </div>
 } @else if (erreur()) {
-  <p role="alert" class="erreur">Impossible de charger la fiche. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+  <div class="conteneur"><p role="alert" class="erreur serveur">Impossible de charger la fiche. Vérifiez que l'API est démarrée puis rechargez la page.</p></div>
 } @else if (ksar(); as k) {
-  <article>
-    <h1>{{ k.nom }}</h1>
-    <dl>
-      @if (k.ville) {
-        <dt>Ville</dt>
-        <dd>{{ k.ville }}</dd>
+  <section class="bandeau">
+    <div class="decor"><app-ksar-art mode="bandeau" /></div>
+    <div class="conteneur">
+      <p class="fil"><a routerLink="/ksour">&larr; Retour à la liste des ksour</a></p>
+      <h1>{{ k.nom }}</h1>
+      @if (k.ville || k.periode) {
+        <p class="sous">{{ k.ville }}{{ k.ville && k.periode ? ' · ' : '' }}{{ k.periode }}</p>
       }
-      @if (k.periode) {
-        <dt>Période</dt>
-        <dd>{{ k.periode }}</dd>
+    </div>
+  </section>
+
+  <div class="conteneur contenu">
+    <article>
+      @if (k.photo_url) {
+        <img [src]="k.photo_url" [alt]="'Photo de ' + k.nom" />
       }
-      @if (k.latitude !== null && k.longitude !== null) {
-        <dt>Coordonnées</dt>
-        <dd>{{ k.latitude }}, {{ k.longitude }}</dd>
+      @if (k.description) {
+        <p class="description">{{ k.description }}</p>
+      } @else {
+        <p>Aucune description pour le moment.</p>
       }
-    </dl>
-    @if (k.photo_url) {
-      <img [src]="k.photo_url" [alt]="'Photo de ' + k.nom" />
-    }
-    @if (k.description) {
-      <p class="description">{{ k.description }}</p>
-    } @else {
-      <p>Aucune description pour le moment.</p>
-    }
-  </article>
+    </article>
+    <aside class="infos" aria-label="Informations">
+      <dl>
+        @if (k.ville) {
+          <dt>Ville</dt>
+          <dd>{{ k.ville }}</dd>
+        }
+        @if (k.periode) {
+          <dt>Période</dt>
+          <dd>{{ k.periode }}</dd>
+        }
+        @if (k.latitude !== null && k.longitude !== null) {
+          <dt>Coordonnées</dt>
+          <dd>{{ k.latitude }}, {{ k.longitude }}</dd>
+        }
+      </dl>
+    </aside>
+  </div>
 }

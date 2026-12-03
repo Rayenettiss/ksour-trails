@@ -1,74 +1,95 @@
-<p><a routerLink="/circuits">&larr; Retour à la liste des circuits</a></p>
-
 @if (chargement()) {
-  <p role="status">Chargement du circuit...</p>
+  <div class="conteneur"><p role="status">Chargement du circuit...</p></div>
 } @else if (introuvable()) {
-  <h1>Circuit introuvable</h1>
-  <p role="alert">Ce circuit n'existe pas ou a été supprimé.</p>
+  <div class="conteneur">
+    <h1>Circuit introuvable</h1>
+    <p role="alert">Ce circuit n'existe pas ou a été supprimé.</p>
+    <a class="btn" routerLink="/circuits">&larr; Retour à la liste des circuits</a>
+  </div>
 } @else if (erreur()) {
-  <p role="alert" class="erreur">Impossible de charger le circuit. Vérifiez que l'API est démarrée puis rechargez la page.</p>
+  <div class="conteneur"><p role="alert" class="erreur serveur">Impossible de charger le circuit. Vérifiez que l'API est démarrée puis rechargez la page.</p></div>
 } @else if (circuit(); as c) {
-  <article>
-    <h1>{{ c.titre }}</h1>
-    <dl>
-      <dt>Difficulté</dt>
-      <dd class="difficulte">{{ c.difficulte }}</dd>
-      <dt>Durée</dt>
-      <dd>{{ c.duree_minutes | duree }}</dd>
-      <dt>Distance</dt>
-      <dd>{{ c.distance_km | number: '1.0-1' }} km</dd>
-      <dt>Prix</dt>
-      <dd>{{ c.prix_par_personne | prixTND }} par personne</dd>
-    </dl>
-    @if (c.description) {
-      <p class="description">{{ c.description }}</p>
-    }
+  <section class="bandeau">
+    <div class="decor"><app-ksar-art mode="bandeau" /></div>
+    <div class="conteneur">
+      <p class="fil"><a routerLink="/circuits">&larr; Retour à la liste des circuits</a></p>
+      <h1>{{ c.titre }}</h1>
+      <p class="sous">
+        {{ c.duree_minutes | duree }} · {{ c.distance_km | number: '1.0-1' }} km · <app-badge-difficulte [difficulte]="c.difficulte" /> ·
+        {{ c.prix_par_personne | prixTND }} par personne
+      </p>
+    </div>
+  </section>
 
-    <section aria-labelledby="titre-etapes">
-      <h2 id="titre-etapes">Étapes</h2>
-      <ol class="etapes">
-        @for (e of etapesOrdonnees(c); track e.ksar.id) {
-          <li>
-            <a [routerLink]="['/ksour', e.ksar.id]">{{ e.ksar.nom }}</a>
-            @if (e.ksar.ville) {
-              <span class="ville"> ({{ e.ksar.ville }})</span>
-            }
-          </li>
-        }
-      </ol>
-    </section>
+  <div class="conteneur contenu">
+    <article>
+      @if (c.description) {
+        <section>
+          <h2>À propos du circuit</h2>
+          <p class="description">{{ c.description }}</p>
+        </section>
+      }
 
-    <section aria-labelledby="titre-departs">
-      <h2 id="titre-departs">Prochains départs</h2>
-      @if (erreurDeparts()) {
-        <p role="alert" class="erreur">Impossible de charger les départs.</p>
-      } @else if (departs().length === 0) {
-        <p role="status">Aucun départ n'est planifié pour ce circuit.</p>
-      } @else {
-        <ul class="departs">
-          @for (d of departs(); track d.id) {
+      <section aria-labelledby="titre-etapes">
+        <h2 id="titre-etapes">Étapes</h2>
+        <ol class="etapes">
+          @for (e of etapesOrdonnees(c); track e.ksar.id; let i = $index) {
             <li>
-              <p class="quand">{{ d.date_heure | date: "EEEE d MMMM y 'à' HH'h'mm" }}</p>
-              <p>Guide : {{ d.guide_nom }}</p>
-              <p>
-                @if (d.statut === 'annule') {
-                  Départ annulé
-                } @else if (d.places_restantes === 0) {
-                  Complet
-                } @else {
-                  {{ d.places_restantes }} place{{ d.places_restantes > 1 ? 's' : '' }} restante{{ d.places_restantes > 1 ? 's' : '' }} sur {{ d.places_max }}
+              <span class="numero" aria-hidden="true">{{ i + 1 }}</span>
+              <div>
+                <a [routerLink]="['/ksour', e.ksar.id]">{{ e.ksar.nom }}</a>
+                @if (e.ksar.ville) {
+                  <div class="ville">{{ e.ksar.ville }}</div>
                 }
-              </p>
-              @if (d.avertissement) {
-                <p class="avertissement">{{ d.avertissement }}</p>
-              }
-              @if (reservable(d)) {
-                <a class="bouton" [routerLink]="['/departs', d.id, 'reserver']">Réserver</a>
-              }
+              </div>
             </li>
           }
-        </ul>
-      }
-    </section>
-  </article>
+        </ol>
+      </section>
+
+      <section aria-labelledby="titre-departs">
+        <h2 id="titre-departs">Prochains départs</h2>
+        @if (erreurDeparts()) {
+          <p role="alert" class="erreur serveur">Impossible de charger les départs.</p>
+        } @else if (departs().length === 0) {
+          <p role="status">Aucun départ n'est planifié pour ce circuit.</p>
+        } @else {
+          <ul class="departs">
+            @for (d of departs(); track d.id) {
+              <li [class.complet]="d.statut === 'annule' || d.places_restantes === 0">
+                <div class="quand-bloc">
+                  <p class="quand">{{ d.date_heure | date: "EEEE d MMMM y 'à' HH'h'mm" }}</p>
+                  <p class="guide">Guide : {{ d.guide_nom }}</p>
+                  @if (d.avertissement) {
+                    <p class="avertissement">{{ d.avertissement }}</p>
+                  }
+                </div>
+                <div class="droite">
+                  <span class="statut" [class.rouge]="d.statut === 'annule' || d.places_restantes === 0">
+                    @if (d.statut === 'annule') {
+                      Départ annulé
+                    } @else if (d.places_restantes === 0) {
+                      Complet
+                    } @else {
+                      {{ d.places_restantes }} place{{ d.places_restantes > 1 ? 's' : '' }} restante{{ d.places_restantes > 1 ? 's' : '' }} sur {{ d.places_max }}
+                    }
+                  </span>
+                  @if (reservable(d)) {
+                    <a class="btn principal" [routerLink]="['/departs', d.id, 'reserver']">Réserver</a>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </article>
+
+    <aside class="reservation" aria-label="Réservation">
+      <h2>Réserver ce circuit</h2>
+      <p class="prix">{{ c.prix_par_personne | prixTND }} <span>par personne</span></p>
+      <p>Choisissez un départ dans la liste, puis indiquez le nombre de personnes.</p>
+      <p class="note">Annulation possible jusqu'à 24 h avant le départ.</p>
+    </aside>
+  </div>
 }
