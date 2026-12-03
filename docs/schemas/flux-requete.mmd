@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant C as Angular<br/>composant + service
+  participant I as authInterceptor
+  participant A as Express<br/>authentifier, exigerRole
+  participant R as Route + règles
+  participant D as PostgreSQL
+  C->>I: POST /reservations (HttpClient)
+  I->>A: + Authorization: Bearer jeton
+  A-->>I: 401 jeton invalide, 403 mauvais rôle
+  A->>R: req.utilisateur (id, role)
+  R->>D: SQL paramétré (places, statut)
+  D-->>R: lignes
+  R-->>I: 201, 400 ou 409 + message JSON
+  I-->>C: réponse (401, 403, 5xx traités ici)
