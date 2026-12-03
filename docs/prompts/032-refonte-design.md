@@ -57,7 +57,7 @@ Environnement : PostgreSQL 16 local jetable (port 5433, supprimé à la fin), AP
 | Captures `docs/captures/01` à `18` | régénérées (1280 px, facteur 2, mêmes noms) |
 | Docker | non vérifié : Docker indisponible |
 
-Non vérifié : les polices Google se chargent dans le navigateur de l'utilisateur ; elles n'ont pas pu être téléchargées dans l'environnement des agents (403), les captures utilisent donc la police de repli du système si Inter n'était pas installée localement ; le rendu sur d'autres navigateurs que Chromium.
+Non vérifié : les polices Google se chargent dans le navigateur de l'utilisateur ; elles n'ont pas pu être téléchargées dans l'environnement des agents (403), les captures utilisent les polices installées localement (Inter l'était) ; le rendu sur d'autres navigateurs que Chromium.
 
 ## Difficultés et décisions
 - Les gabarits utilisaient déjà un vocabulaire de classes commun : le plus simple et le plus lisible était de définir ce vocabulaire une fois dans `styles.scss` et de supprimer les doublons des 25 fichiers `.scss`, plutôt que de modifier chaque gabarit.
@@ -69,7 +69,7 @@ Non vérifié : les polices Google se chargent dans le navigateur de l'utilisate
 Rapport (`rapport/rapport.md` et PDF : captures et textes décrivant l'ancien design) et présentation (`presentation/ksour-trails.pptx` et PDF). Non refaits ici, comme demandé. `rapport/rapport.md` mentionne par exemple « le départ du 3 décembre » de la capture 17, qui a changé.
 
 ## Revue
-(verdict du reviewer : voir la PR)
+Pull Request n° 65. L'agent `reviewer` n'a pas pu être appelé depuis la session de l'agent frontend (aucun outil de lancement d'agent disponible) : la revue indépendante reste à demander. Contrôle de l'agent frontend, non indépendant : aucun `any` dans `frontend/src`, aucun fichier de service, de route, de guard, d'interceptor ni de `backend/` modifié (`git diff main`), aucun secret ajouté, 23 tests et build réussis.
 
 ## Ce que j'ai compris / modifié
 À compléter par l'étudiant.
